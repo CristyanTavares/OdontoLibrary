@@ -6,16 +6,16 @@ Site editorial da **OdontoLibrary** preparado para arquitetura multi-páginas, c
 
 | Arquivo / Pasta | Função |
 | --- | --- |
-| `index.html` | Home completa: cabeçalho, abertura animada, hero, especialidades, carrossel de lançamentos, benefícios, trilhas, próximos lançamentos + sugestão, acesso completo + FAQ, rodapé e modal do acervo/leitor. |
-| `content.js` | Configuração central (`siteConfig`), traduções nos 3 idiomas (`pt`, `es`, `en`), catálogo (`books`), lançamentos, trilhas (`tracks`), roadmap (`upcoming`), chips de sugestão e FAQ (`faqItems`). |
-| `styles.css` | Identidade visual (`--ink`, `--blue`, tons pastel), fontes locais Poppins e Inter, sistema de unidades (`--canvas`, `--unit`, `--gutter`, `--phone`), responsividade completa, abertura, carrossel full-bleed, novas seções e leitor com zoom/arraste. |
-| `app.js` | Regra multi-páginas da abertura, idioma sincronizado, busca, favoritos locais, carrossel com swipe/teclado/autoplay pausável, arraste (drag-to-pan) no leitor ampliado, formulário de sugestões e rastreamento de ofertas (`buildOfferUrl` e `trackEvent`). |
-| `vercel.json` | Configuração estática da Vercel (`cleanUrls`, `trailingSlash`, cache imutável de fontes/artes, headers de segurança e `rewrites` prontos para LPs no mesmo domínio). |
-| `assets/art/` | Avatar animado em WebP, pose inicial e ilustrações do hero. |
-| `assets/art/especialidades/` | Imagens transparentes dos cartões e miniaturas do acervo (`<id-do-livro>.webp`) e retrato de “Por onde começar?” (`avatar.webp`). |
-| `assets/amostras/` | Páginas reais de amostra em WebP usadas no modal, no leitor e na composição visual do carrossel. |
-| `assets/fonts/` | Fontes locais Poppins e Inter (`.woff`) com licenças OFL. |
-| `assets/marca.svg` | Símbolo vetorial da marca OdontoLibrary. |
+| `public/index.html` | Home completa: cabeçalho, abertura animada, hero, especialidades, carrossel de lançamentos, benefícios, trilhas, próximos lançamentos + sugestão, acesso completo + FAQ, rodapé e modal do acervo/leitor. |
+| `public/content.js` | Configuração central (`siteConfig`), traduções nos 3 idiomas (`pt`, `es`, `en`), catálogo (`books`), lançamentos, trilhas (`tracks`), roadmap (`upcoming`), chips de sugestão e FAQ (`faqItems`). |
+| `public/styles.css` | Identidade visual (`--ink`, `--blue`, tons pastel), fontes locais Poppins e Inter, sistema de unidades (`--canvas`, `--unit`, `--gutter`, `--phone`), responsividade completa, abertura, carrossel full-bleed, novas seções e leitor com zoom/arraste. |
+| `public/app.js` | Regra multi-páginas da abertura, idioma sincronizado, busca, favoritos locais, carrossel com swipe/teclado/autoplay pausável, arraste (drag-to-pan) no leitor ampliado, formulário de sugestões e rastreamento de ofertas (`buildOfferUrl` e `trackEvent`). |
+| `vercel.json` | Configuração estática da Vercel (`outputDirectory: "public"`, `cleanUrls`, `trailingSlash`, cache imutável de fontes/artes, headers de segurança e `rewrites` prontos para LPs no mesmo domínio). Apenas `public/` é publicado no domínio. |
+| `public/assets/art/` | Avatar animado em WebP, pose inicial e ilustrações do hero. |
+| `public/assets/art/especialidades/` | Imagens transparentes dos cartões e miniaturas do acervo (`<id-do-livro>.webp`) e retrato de “Por onde começar?” (`avatar.webp`). |
+| `public/assets/amostras/` | Páginas reais de amostra em WebP usadas no modal, no leitor e na composição visual do carrossel. |
+| `public/assets/fonts/` | Fontes locais Poppins e Inter (`.woff`) com licenças OFL. |
+| `public/assets/marca.svg` | Símbolo vetorial da marca OdontoLibrary. |
 
 ## Seções da Home (`index.html`)
 
@@ -124,10 +124,10 @@ No arquivo `vercel.json`, substitua `"rewrites": []` apontando cada rota públic
 
 ## Prévia local
 
-Abra `index.html` diretamente no navegador (`file://`) ou suba um servidor estático local na pasta do projeto:
+Abra `public/index.html` diretamente no navegador (`file://`) ou suba um servidor estático local servindo a pasta `public`:
 
 ```powershell
-python -m http.server 8080
+python -m http.server 8080 -d public
 ```
 
 Depois acesse `http://localhost:8080`.

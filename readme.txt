@@ -6,15 +6,15 @@ Site editorial da **OdontoLibrary** (arquitetura preparada para múltiplas pági
 
 | Arquivo | Função |
 | --- | --- |
-| `index.html` | Home completa: cabeçalho, abertura animada, hero, especialidades, carrossel de lançamentos, benefícios, trilhas, próximos lançamentos com sugestão, acesso completo + FAQ, rodapé e modal do acervo/leitor. |
-| `content.js` | Configuração central (`siteConfig`), textos da interface nos 3 idiomas (`pt`, `es`, `en`), catálogo (`books`), lançamentos, trilhas, roadmap e FAQ. |
-| `styles.css` | Tokens visuais, fontes locais, responsividade (mobile, tablet retrato e desktop), abertura, carrossel full-bleed e componentes. |
-| `app.js` | Regra multi-páginas da abertura, buscas, menus, idioma, favoritos, carrossel, leitor com zoom/arraste, sugestões e rastreamento de métricas. |
-| `vercel.json` | Configuração de deploy na Vercel (`cleanUrls`, cache de assets e espaço pronto para `rewrites` de LPs no mesmo domínio). |
-| `assets/art/` | Avatar em WebP animado com transparência, pose inicial, ilustrações e miniaturas. |
-| `assets/marca.svg` | Símbolo vetorial da marca. O nome ao lado é texto. |
-| `assets/amostras/` | Páginas de amostra dos materiais em WebP. |
-| `assets/fonts/` | Fontes locais Poppins e Inter (`.woff`) e respectivas licenças. *(Opcional futuro: converter para `.woff2` para reduzir ~30% o peso.)* |
+| `public/index.html` | Home completa: cabeçalho, abertura animada, hero, especialidades, carrossel de lançamentos, benefícios, trilhas, próximos lançamentos com sugestão, acesso completo + FAQ, rodapé e modal do acervo/leitor. |
+| `public/content.js` | Configuração central (`siteConfig`), textos da interface nos 3 idiomas (`pt`, `es`, `en`), catálogo (`books`), lançamentos, trilhas, roadmap e FAQ. |
+| `public/styles.css` | Tokens visuais, fontes locais, responsividade (mobile, tablet retrato e desktop), abertura, carrossel full-bleed e componentes. |
+| `public/app.js` | Regra multi-páginas da abertura, buscas, menus, idioma, favoritos, carrossel, leitor com zoom/arraste, sugestões e rastreamento de métricas. |
+| `vercel.json` | Configuração de deploy na Vercel (`outputDirectory: "public"`, `cleanUrls`, cache de assets e espaço pronto para `rewrites` de LPs no mesmo domínio). Apenas `public/` vai para o ar. |
+| `public/assets/art/` | Avatar em WebP animado com transparência, pose inicial, ilustrações e miniaturas (`especialidades/`). |
+| `public/assets/marca.svg` | Símbolo vetorial da marca. O nome ao lado é texto. |
+| `public/assets/amostras/` | Páginas de amostra dos materiais em WebP. |
+| `public/assets/fonts/` | Fontes locais Poppins e Inter (`.woff`) e respectivas licenças. *(Opcional futuro: converter para `.woff2` para reduzir ~30% o peso.)* |
 
 ## Seções da Home (`index.html`)
 
@@ -31,7 +31,7 @@ Site editorial da **OdontoLibrary** (arquitetura preparada para múltiplas pági
 
 Toda atualização editorial acontece em `content.js`:
 
-1. **Novo lançamento no carrossel** — Adicione o novo livro em `books` (com `release.featured = true` e `release.order` no topo), coloque a miniatura em `assets/art/especialidades/ID.webp` e as amostras em `assets/amostras/ID-1.webp`, `ID-2.webp`, etc. O carrossel atualiza automaticamente em PT, ES e EN.
+1. **Novo lançamento no carrossel** — Adicione o novo livro em `books` (com `release.featured = true` e `release.order` no topo), coloque a miniatura em `public/assets/art/especialidades/ID.webp` e as amostras em `public/assets/amostras/ID-1.webp`, `ID-2.webp`, etc. O carrossel atualiza automaticamente em PT, ES e EN.
    - Se quiser uma arte exclusiva no slide do carrossel, preencha `release.bannerImage`. Se deixar vazio, o site monta automaticamente a composição com a miniatura e as páginas de amostra.
 2. **Links de venda (Hotmart / LPs):**
    - Preencha `buyUrl` (LP dedicada do livro) e opcionalmente `checkoutUrl` (checkout direto Hotmart) em cada item de `books`.
