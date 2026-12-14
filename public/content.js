@@ -1,15 +1,19 @@
-// Ordem dos idiomas em cada linha: português, espanhol e inglês [pt, es, en].
-// Edite aqui a configuração central, os textos, o catálogo, lançamentos, trilhas, roadmap e FAQ.
+// Ordem dos idiomas em cada tupla: português, espanhol e inglês [pt, es, en].
+// Arquivo central de configuração editorial, especialidades, infoprodutos, perfis, roadmap e FAQ.
 const languages = ['pt', 'es', 'en'];
 
 const siteConfig = {
   utmSource: 'odontolibrary',
   utmMedium: 'site',
-  bundleUrl: '#oferta-combo', // Troque pela URL oficial do Combo / Acervo Completo na Hotmart
-  memberAreaUrl: '',          // Opcional: URL da área de membros (Hotmart Club) — ativa o link "Já sou aluno" no rodapé
-  suggestionEndpoint: '',     // Opcional: URL para receber sugestões da Seção 5 via POST JSON (ex.: Formspree, Web3Forms ou webhook)
-  suggestionWhatsapp: '',     // Opcional: número com DDI (ex.: '5511999999999') ou link wa.me como alternativa de envio
-  metaPixelId: '',            // Opcional: ID do Meta Pixel (preencha para ativar rastreamento na Meta)
+  // Quando as LPs estiverem conectadas via rewrites no vercel.json (com barra final '/'),
+  // basta preencher o lpUrl de cada produto abaixo (ex.: '/endodontia/' ou 'https://sua-lp.vercel.app/').
+  bundleUrl: '',              // Em construção — quando pronto, preencha com a URL da oferta do Combo Completo
+  bundleStatus: 'building',   // 'building' exibe selo e comentário "Em construção"
+  memberAreaUrl: '',          // Opcional: URL da área de membros — ativa o link "Já sou aluno" no rodapé
+  suggestionEndpoint: '',     // Opcional: endpoint POST JSON para sugestões/lista de espera
+  suggestionWhatsapp: '',     // Opcional: número com DDI (ex.: '5511999999999') ou link wa.me
+  metaPixelId: '',            // Opcional: Pixel institucional do Hub (o Hub NUNCA dispara InitiateCheckout; só PageView/ViewContent)
+  utmifyScriptUrl: '',        // Opcional: ex. 'https://cdn.utmify.com.br/scripts/utms/latest.js'
   links: {
     contact: '',              // Ex.: 'mailto:contato@odontolibrary.com'
     instagram: '',            // Ex.: 'https://instagram.com/odontolibrary'
@@ -27,34 +31,49 @@ const copy = {
   catalog: ['Acervo', 'Biblioteca', 'Library'],
   areas: ['Especialidades', 'Especialidades', 'Specialties'],
   releases: ['Lançamentos', 'Lanzamientos', 'Releases'],
-  tracksNav: ['Trilhas', 'Rutas', 'Paths'],
+  profilesNav: ['Seu momento', 'Tu momento', 'Your stage'],
   upcomingNav: ['Próximos', 'Próximos', 'Upcoming'],
   faqNav: ['FAQ', 'FAQ', 'FAQ'],
-  fullAccessNav: ['Acesso completo', 'Acceso completo', 'Full access'],
+  fullAccessNav: ['Combo completo', 'Combo completo', 'Full bundle'],
   about: ['Sobre', 'Acerca de', 'About'],
   language: ['Idioma', 'Idioma', 'Language'],
   saved: ['Meus livros', 'Mis libros', 'My books'],
-  tag: ['Biblioteca digital', 'Biblioteca digital', 'Digital library'],
+  tag: ['Editora visual de odontologia', 'Editorial visual de odontología', 'Visual dental publishing'],
   title1: ['O que vamos', '¿Qué vamos', 'What shall we'],
   title2: ['estudar hoje?', 'a estudiar hoy?', 'study today?'],
-  subtitle: ['Atlas e guias ilustrados para estudar cada detalhe.', 'Atlas y guías ilustradas para estudiar cada detalle.', 'Illustrated atlases and guides to study every detail.'],
+  subtitle: [
+    'Atlas e guias ilustrados por especialidade para estudar anatomia, técnica e conduta clínica com clareza.',
+    'Atlas y guías ilustradas por especialidad para estudiar anatomía, técnica y conducta clínica con claridad.',
+    'Illustrated atlases and guides by specialty to master anatomy, technique, and clinical decisions with clarity.'
+  ],
   art: ['Molar sobre um atlas ilustrado aberto', 'Molar sobre un atlas ilustrado abierto', 'Molar above an open illustrated atlas'],
   explore: ['Explorar acervo', 'Explorar biblioteca', 'Browse library'],
+  seeReleases: ['Ver últimos lançamentos', 'Ver últimos lanzamientos', 'See latest releases'],
   all: ['Ver todas', 'Ver todas', 'View all'],
-  preview: ['Ver amostra', 'Ver muestra', 'View sample'],
-  buy: ['Adquirir material', 'Adquirir material', 'Get material'],
-  buyComplete: ['Adquirir acervo completo', 'Adquirir biblioteca completa', 'Get full library'],
-  buyLastPage: ['Adquirir material completo', 'Adquirir material completo', 'Get full material'],
+  knowOffer: ['Conhecer oferta', 'Conocer oferta', 'View offer'],
+  knowFullOffer: ['Conhecer oferta completa', 'Conocer oferta completa', 'View full offer'],
+  seeSpecialtyMaterials: ['Ver materiais da especialidade', 'Ver materiales de la especialidad', 'View specialty titles'],
+  seeAllInArea: ['Ver toda a especialidade', 'Ver toda la especialidad', 'See full specialty'],
+  notifyMe: ['Avise-me no lançamento', 'Avísame en el lanzamiento', 'Notify me at launch'],
+  comingSoon: ['Em breve', 'Próximamente', 'Coming soon'],
+  underConstruction: ['Em construção', 'En construcción', 'Under construction'],
+  comboBuildingNote: [
+    'Em construção — em breve você poderá reunir todos os volumes da OdontoLibrary em um único acesso com condição especial.',
+    'En construcción — pronto podrás reunir todos los volúmenes de OdontoLibrary en un único acceso con condición especial.',
+    'Under construction — soon you will be able to bundle every OdontoLibrary volume into a single access pass.'
+  ],
+  comboBuildingCta: ['Em construção · Quero ser avisado', 'En construcción · Quiero aviso', 'Under construction · Notify me'],
   start1: ['Por onde', '¿Por dónde', 'Where to'],
   start2: ['começar?', 'empezar?', 'start?'],
-  help: ['Me ajude a escolher', 'Ayúdame a elegir', 'Help me choose'],
-  endodontia: ['Endodontia', 'Endodoncia', 'Endodontics'],
-  cirurgia: ['Cirurgia', 'Cirugía', 'Surgery'],
-  protese: ['Prótese', 'Prótesis', 'Prosthetics'],
-  odontopediatria: ['Odontopediatria', 'Odontopediatría', 'Pediatric dentistry'],
+  help: ['Escolher meu atlas', 'Elegir mi atlas', 'Pick my atlas'],
   skip: ['Ir ao conteúdo', 'Ir al contenido', 'Skip to content'],
   replay: ['Rever abertura', 'Repetir inicio', 'Replay welcome'],
   search: ['Buscar no acervo', 'Buscar en la biblioteca', 'Search library'],
+  searchPlaceholder: [
+    'Busque por especialidade, volume ou tema (ex.: Trauma, Endodontia, Vol. 2...)',
+    'Busca por especialidad, volumen o tema (ej.: Trauma, Endodoncia, Vol. 2...)',
+    'Search by specialty, volume, or topic (e.g. Trauma, Endodontics, Vol. 2...)'
+  ],
   close: ['Fechar', 'Cerrar', 'Close'],
   back: ['Voltar', 'Volver', 'Back'],
   save: ['Salvar', 'Guardar', 'Save'],
@@ -62,99 +81,88 @@ const copy = {
   added: ['Salvo', 'Guardado', 'Saved'],
   inBrowser: ['Sua seleção fica salva neste navegador.', 'Tu selección se guarda en este navegador.', 'Your selection is saved in this browser.'],
   inMemory: ['Seu navegador permite salvar apenas nesta sessão.', 'Tu navegador solo permite guardar durante esta sesión.', 'Your browser can only save books for this session.'],
-  empty: ['Toque no marcador de um livro para guardá-lo aqui.', 'Pulsa el marcador de un libro para guardarlo aquí.', 'Select a bookmark to keep a book here.'],
-  noMatches: ['Nenhum resultado. Tente outra especialidade.', 'Sin resultados. Prueba otra especialidad.', 'No results. Try another specialty.'],
-  choose: ['O que você quer estudar primeiro?', '¿Qué quieres estudiar primero?', 'What would you like to study first?'],
+  empty: ['Toque no marcador de qualquer volume para guardá-lo na sua estante.', 'Pulsa el marcador de cualquier volumen para guardarlo en tu estantería.', 'Tap the bookmark on any volume to keep it on your shelf.'],
+  noMatches: ['Nenhum resultado encontrado. Tente outro termo ou explore as especialidades.', 'Sin resultados. Prueba otro término o explora las especialidades.', 'No results found. Try another keyword or browse specialties.'],
   description: [
-    'A OdontoLibrary reúne atlas e guias ilustrados de odontologia. Escolha uma especialidade, folheie uma amostra e salve os materiais que quer estudar depois.',
-    'OdontoLibrary reúne atlas y guías ilustradas de odontología. Elige una especialidad, hojea una muestra y guarda los materiales que quieras estudiar después.',
-    'OdontoLibrary brings together illustrated dental atlases and guides. Choose a specialty, browse a sample and save books to study later.'
+    'A OdontoLibrary é uma editora digital dedicada a atlas visuais e guias clínicos ilustrados de odontologia. Escolha sua especialidade, compare os volumes e acesse a página completa de cada obra.',
+    'OdontoLibrary es una editorial digital dedicada a atlas visuales y guías clínicas ilustradas de odontología. Elige tu especialidad, compara los volúmenes y accede a la página completa de cada obra.',
+    'OdontoLibrary is a digital publisher dedicated to visual dental atlases and illustrated clinical guides. Pick your specialty, compare volumes, and open each edition’s complete page.'
   ],
-  sampleLanguage: ['Idioma da amostra', 'Idioma de la muestra', 'Sample language'],
-  next: ['Próxima página', 'Página siguiente', 'Next page'],
-  prev: ['Página anterior', 'Página anterior', 'Previous page'],
-  zoom: ['Ampliar ou ajustar a página', 'Ampliar o ajustar la página', 'Zoom or fit page'],
-  page: ['Página', 'Página', 'Page'],
   studentArea: ['Já sou aluno', 'Ya soy alumno', 'Member area'],
-  offerPlaceholderNotice: [
-    'Link de oferta em configuração. Explore abaixo os formatos de acesso ou folheie uma amostra gratuita.',
-    'Enlace de oferta en configuración. Explora abajo los formatos de acceso o consulta una muestra gratuita.',
-    'Offer link is being configured. Explore the access options below or browse a free sample.'
-  ],
-  offerComboNotice: [
-    'Configure a URL oficial do Combo na Hotmart em siteConfig.bundleUrl no arquivo content.js.',
-    'Configura la URL oficial del Combo en Hotmart en siteConfig.bundleUrl dentro de content.js.',
-    'Set your official Hotmart Bundle URL in siteConfig.bundleUrl inside content.js.'
+  offerPendingNotice: [
+    'A página oficial desta oferta está sendo finalizada. Você pode explorar os detalhes da especialidade ou deixar seu e-mail para ser avisado.',
+    'La página oficial de esta oferta se está preparando. Puedes explorar la especialidad o dejar tu correo para recibir aviso.',
+    'This edition’s dedicated offer page is being finalized. Explore the specialty details or leave your email to get notified.'
   ],
   linkSoonNotice: [
     'Este link institucional pode ser configurado em siteConfig.links no arquivo content.js.',
     'Este enlace institucional puede configurarse en siteConfig.links dentro de content.js.',
     'This institutional link can be configured in siteConfig.links inside content.js.'
   ],
-  releasesTag: ['Destaques do acervo', 'Destacados del catálogo', 'Library highlights'],
+  releasesTag: ['Destaques do acervo', 'Destacados del catálogo', 'Catalog highlights'],
   releasesTitle: ['Últimos lançamentos', 'Últimos lanzamientos', 'Latest releases'],
   carouselLabel: ['Carrossel de últimos lançamentos', 'Carrusel de últimos lanzamientos', 'Latest releases carousel'],
   prevSlide: ['Lançamento anterior', 'Lanzamiento anterior', 'Previous release'],
   nextSlide: ['Próximo lançamento', 'Siguiente lanzamiento', 'Next release'],
   goToSlide: ['Ir para o lançamento', 'Ir al lanzamiento', 'Go to release'],
-  slideOf: ['de', 'de', 'of'],
-  benefitsTag: ['Estudo com clareza', 'Estudio con claridad', 'Study with clarity'],
-  benefitsTitle: ['Como a OdontoLibrary ajuda no estudo', 'Cómo OdontoLibrary te ayuda a estudiar', 'How OdontoLibrary supports your study'],
+  benefitsTag: ['Padrão editorial OdontoLibrary', 'Estándar editorial OdontoLibrary', 'OdontoLibrary editorial standard'],
+  benefitsTitle: ['Por que estudar com nossos atlas visuais', 'Por qué estudiar con nuestros atlas visuales', 'Why study with our visual atlases'],
   benefitsLead: [
-    'Materiais organizados para enxergar a anatomia com clareza, revisar protocolos com rapidez e estudar com leveza.',
-    'Materiales organizados para ver la anatomía con claridad, repasar protocolos con rapidez y estudiar con fluidez.',
-    'Materials designed to clarify anatomy, speed up protocol reviews, and make studying effortless.'
+    'Cada obra é diagramada para transformar temas densos em referência visual limpa, memorável e pronta para a rotina clínica.',
+    'Cada obra está diagramada para transformar temas densos en una referencia visual limpia, memorable y lista para la rutina clínica.',
+    'Every volume is designed to turn dense topics into crisp, memorable visual references ready for clinical practice.'
   ],
-  benefit1Title: ['Aprendizado visual', 'Aprendizaje visual', 'Visual learning'],
+  benefit1Title: ['Pranchas de alta clareza', 'Láminas de alta claridad', 'High-clarity plates'],
   benefit1Desc: [
-    'Atlas e ilustrações anatômicas claras no lugar de blocos infinitos de texto.',
-    'Atlas e ilustraciones anatómicas claras en lugar de bloques interminables de texto.',
-    'Clear anatomical atlases and illustrations instead of endless walls of text.'
+    'Ilustrações anatômicas e sequências operatórias organizadas para enxergar cada estrutura sem paredes de texto.',
+    'Ilustraciones anatómicas y secuencias operatorias organizadas para ver cada estructura sin muros de texto.',
+    'Anatomical illustrations and procedural workflows built to clarify every landmark without endless walls of text.'
   ],
-  benefit2Title: ['Consulta rápida', 'Consulta rápida', 'Quick reference'],
+  benefit2Title: ['Consulta em segundos', 'Consulta en segundos', 'Reference in seconds'],
   benefit2Desc: [
-    'Revisões e checklists práticos para consultar antes da prova ou da clínica.',
-    'Repasos y listas prácticas para consultar antes del examen o de la clínica.',
-    'Practical summaries and checklists ready right before exams or clinic.'
+    'Módulos objetivos, mapas visuais e guias de bancada para revisar antes da prova, do plantão ou do atendimento.',
+    'Módulos objetivos, mapas visuales y guías rápidas para repasar antes del examen, la guardia o la clínica.',
+    'Focused modules, visual maps, and chairside guides built for rapid checks before exams, shifts, or clinic.'
   ],
-  benefit3Title: ['Sua estante pessoal', 'Tu estantería personal', 'Your personal shelf'],
+  benefit3Title: ['Coleções por volume', 'Colecciones por volumen', 'Structured by volume'],
   benefit3Desc: [
-    'Salve materiais em Meus livros e retome sua leitura quando quiser.',
-    'Guarda materiales en Mis libros y retoma tu lectura cuando quieras.',
-    'Save titles in My books and pick up your studies whenever you want.'
+    'Especialidades estruturadas em volumes progressivos — do fundamento ambulatorial às cirurgias e casos avançados.',
+    'Especialidades estructuradas en volúmenes progresivos — desde los fundamentos ambulatorios hasta cirugía avanzada.',
+    'Specialties structured into progressive volumes — from outpatient fundamentals to advanced surgical management.'
   ],
-  benefit4Title: ['Conforto em qualquer tela', 'Comodidad en cualquier pantalla', 'Comfort on any screen'],
+  benefit4Title: ['Leitura em qualquer tela', 'Lectura en cualquier pantalla', 'Comfortable on any screen'],
   benefit4Desc: [
-    'Leitura e zoom pensados para celular, tablet e computador.',
-    'Lectura y zoom pensados para móvil, tableta y ordenador.',
-    'Reading and zoom crafted for phone, tablet, and desktop.'
+    'PDFs em alta resolução pensados para tablet, celular e computador, com nitidez total ao dar zoom.',
+    'PDFs en alta resolución pensados para tableta, móvil y ordenador, con nitidez total al hacer zoom.',
+    'High-resolution digital editions built for tablet, phone, and desktop with sharp detail at every zoom level.'
   ],
-  tracksTag: ['Por onde começar', 'Por dónde empezar', 'Where to start'],
-  tracksTitle: ['Trilhas por objetivo de estudo', 'Rutas según tu objetivo de estudio', 'Study paths by course stage'],
-  tracksLead: [
-    'Escolha o momento mais próximo da sua rotina para abrir os materiais recomendados e montar seu plano de revisão.',
-    'Elige el momento más cercano a tu rutina para abrir los materiales recomendados y armar tu plan de repaso.',
-    'Choose the stage closest to your routine to open recommended volumes and build your study flow.'
+  // Seletor Rápido por Perfil (substitui Trilhas)
+  profilesTag: ['Recomendação inteligente', 'Recomendación inteligente', 'Smart recommendation'],
+  profilesTitle: ['Encontre o atlas certo para o seu momento', 'Encuentra el atlas ideal para tu momento', 'Find the right atlas for your stage'],
+  profilesLead: [
+    'Selecione o perfil mais próximo da sua rotina hoje para ver exatamente quais volumes fazem mais diferença agora.',
+    'Selecciona el perfil más cercano a tu rutina actual para ver exactamente qué volúmenes te aportan más hoy.',
+    'Select the profile closest to your current routine to see exactly which volumes will help you most right now.'
   ],
-  recommendedBooks: ['Materiais recomendados', 'Materiales recomendados', 'Recommended titles'],
-  trackBuyCta: ['Adquirir material', 'Adquirir material', 'Get material'],
-  trackSampleCta: ['Ver amostra', 'Ver muestra', 'View sample'],
+  profilesTablistLabel: ['Perfis de estudo e atuação', 'Perfiles de estudio y práctica', 'Study and practice profiles'],
+  profileRecommendedLabel: ['Volumes recomendados para este perfil', 'Volúmenes recomendados para este perfil', 'Recommended volumes for this profile'],
+  // Próximos lançamentos + Sugestão
   upcomingTag: ['Roadmap editorial', 'Hoja de ruta editorial', 'Editorial roadmap'],
-  upcomingTitle: ['Próximos lançamentos', 'Próximos lanzamientos', 'Upcoming releases'],
+  upcomingTitle: ['Próximas especialidades', 'Próximas especialidades', 'Upcoming specialties'],
   upcomingLead: [
-    'Novas especialidades ilustradas já estão em produção para expandir o acervo da OdontoLibrary.',
-    'Nuevas especialidades ilustradas ya están en producción para ampliar el catálogo de OdontoLibrary.',
-    'New illustrated specialties are already in production to expand the OdontoLibrary catalog.'
+    'Novas especialidades ilustradas e novos volumes já estão em produção para expandir o acervo da OdontoLibrary.',
+    'Nuevas especialidades ilustradas y nuevos volúmenes ya están en producción para ampliar el catálogo de OdontoLibrary.',
+    'New illustrated specialties and volumes are already in production to expand the OdontoLibrary catalog.'
   ],
   inProduction: ['Em produção', 'En producción', 'In production'],
-  suggestTitle: ['Sugira a próxima especialidade', 'Sugiere la próxima especialidad', 'Suggest the next specialty'],
+  suggestTitle: ['Sugira o próximo lançamento', 'Sugiere el próximo lanzamiento', 'Suggest the next release'],
   suggestLead: [
-    'Toque em um tema abaixo ou escreva a disciplina que mais ajudaria seus estudos agora.',
-    'Pulsa un tema abajo o escribe la asignatura que más ayudaría a tus estudios ahora.',
-    'Tap a quick topic below or write the subject that would help your studies most right now.'
+    'Toque em um tema abaixo ou escreva a especialidade que mais ajudaria seus estudos agora — ou deixe seu e-mail para ser avisado.',
+    'Pulsa un tema abajo o escribe la especialidad que más ayudaría a tus estudios — o deja tu correo para recibir aviso.',
+    'Tap a quick topic below or write the specialty that would help you most — or leave your email for launch alerts.'
   ],
-  suggestTopicLabel: ['Especialidade ou tema desejado', 'Especialidad o tema deseado', 'Desired specialty or topic'],
-  suggestTopicPlaceholder: ['Ex.: Dentística, Periodontia, Anestesiologia...', 'Ej.: Operatoria, Periodoncia, Anestesiología...', 'e.g. Operative dentistry, Periodontics, Anesthesia...'],
+  suggestTopicLabel: ['Especialidade, volume ou tema desejado', 'Especialidad, volumen o tema deseado', 'Desired specialty, volume, or topic'],
+  suggestTopicPlaceholder: ['Ex.: Bucomaxilo Vol. 3, Dentística, Periodontia...', 'Ej.: Maxilofacial Vol. 3, Operatoria, Periodoncia...', 'e.g. OMFS Vol. 3, Operative Dentistry, Periodontics...'],
   suggestEmailLabel: ['E-mail para ser avisado (opcional)', 'Correo para recibir aviso (opcional)', 'Email for launch alerts (optional)'],
   suggestEmailPlaceholder: ['voce@exemplo.com', 'tu@ejemplo.com', 'you@example.com'],
   suggestSubmit: ['Enviar sugestão', 'Enviar sugerencia', 'Send suggestion'],
@@ -170,65 +178,113 @@ const copy = {
     'Enter a valid email address or leave this field blank.'
   ],
   suggestSuccessLocal: [
-    'Sugestão registrada com carinho! Obrigado por ajudar a definir os próximos lançamentos.',
-    '¡Sugerencia registrada! Gracias por ayudar a definir los próximos lanzamientos.',
-    'Suggestion recorded! Thank you for helping shape our next releases.'
+    'Interesse registrado! Obrigado por ajudar a definir os próximos lançamentos da OdontoLibrary.',
+    '¡Interés registrado! Gracias por ayudar a definir los próximos lanzamientos de OdontoLibrary.',
+    'Interest recorded! Thank you for helping shape the next OdontoLibrary releases.'
   ],
   suggestSuccessRemote: [
-    'Sugestão enviada com sucesso! Avisaremos assim que houver novidades.',
-    '¡Sugerencia enviada con éxito! Te avisaremos en cuanto haya novedades.',
-    'Suggestion sent successfully! We will let you know when updates arrive.'
+    'Enviado com sucesso! Avisaremos assim que houver novidades.',
+    '¡Enviado con éxito! Te avisaremos en cuanto haya novedades.',
+    'Sent successfully! We will let you know as soon as there is news.'
   ],
   suggestErrorRemote: [
-    'Não foi possível enviar agora, mas deixamos sua sugestão salva neste navegador.',
-    'No fue posible enviarla ahora, pero dejamos tu sugerencia guardada en este navegador.',
+    'Não foi possível enviar ao servidor agora, mas deixamos sua sugestão salva neste navegador.',
+    'No fue posible enviarlo ahora, pero dejamos tu sugerencia guardada en este navegador.',
     'Could not reach the server right now, so we saved your suggestion in this browser.'
   ],
   suggestWhatsappCta: ['Enviar no WhatsApp', 'Enviar por WhatsApp', 'Send via WhatsApp'],
   suggestWhatsappText: [
-    'Olá! Gostaria de sugerir este tema para a OdontoLibrary:',
-    '¡Hola! Me gustaría sugerir este tema para OdontoLibrary:',
-    'Hi! I would like to suggest this topic for OdontoLibrary:'
+    'Olá! Gostaria de sugerir / receber aviso sobre este material da OdontoLibrary:',
+    '¡Hola! Me gustaría sugerir / recibir aviso sobre este material de OdontoLibrary:',
+    'Hi! I would like to suggest / be notified about this OdontoLibrary title:'
   ],
-  offerTag: ['Acesso ao acervo', 'Acceso a la biblioteca', 'Library access'],
-  offerTitle: ['Escolha o formato ideal para sua rotina', 'Elige el formato ideal para tu rutina', 'Choose the format that fits your study'],
+  // Acesso / Combo
+  offerTag: ['Formatos de acesso', 'Formatos de acceso', 'Access formats'],
+  offerTitle: ['Escolha como montar sua biblioteca', 'Elige cómo armar tu biblioteca', 'Choose how to build your library'],
   offerLead: [
-    'Comece pela especialidade que você precisa hoje ou garanta todos os materiais atuais juntos em uma única oferta.',
-    'Empieza por la especialidad que necesitas hoy o asegura todos los materiales actuales juntos en una única oferta.',
-    'Start with the single specialty you need today or unlock all current titles together in one bundle.'
+    'Comece hoje pelos volumes da especialidade que você precisa — enquanto preparamos o acesso unificado da coleção completa.',
+    'Empieza hoy por los volúmenes de la especialidad que necesitas — mientras preparamos el acceso unificado de la colección completa.',
+    'Start today with the specialty volumes you need most — while we prepare the unified full-collection pass.'
   ],
-  singleBadge: ['Por especialidade', 'Por especialidad', 'By specialty'],
-  singleTitle: ['Material avulso', 'Material individual', 'Single material'],
+  singleBadge: ['Disponível agora', 'Disponible ahora', 'Available now'],
+  singleTitle: ['Por especialidade ou volume', 'Por especialidad o volumen', 'By specialty or volume'],
   singleDesc: [
-    'Adquira apenas a especialidade que precisa agora e comece a revisar imediatamente.',
-    'Adquiere solo la especialidad que necesitas ahora y comienza a repasar de inmediato.',
-    'Get only the specialty you need right now and start reviewing right away.'
+    'Navegue por especialidade, compare os volumes disponíveis e acesse a página completa de cada obra com amostras e bônus.',
+    'Navega por especialidad, compara los volúmenes disponibles y accede a la página completa de cada obra con muestras y bonos.',
+    'Browse by specialty, compare available volumes, and visit each edition’s full page with samples and companion guides.'
   ],
-  singleP1: ['Ideal para focar na disciplina do semestre atual', 'Ideal para enfocarte en la asignatura del semestre actual', 'Ideal for focusing on your current semester subject'],
-  singleP2: ['Amostra gratuita liberada para conhecer antes de adquirir', 'Muestra gratuita disponible para conocer antes de adquirir', 'Free sample available to preview before buying'],
-  singleP3: ['Acesso imediato para estudar no celular, tablet ou computador', 'Acceso inmediato para estudiar en móvil, tableta u ordenador', 'Instant access to study on phone, tablet, or desktop'],
-  singleCta: ['Explorar materiais avulsos', 'Explorar materiales individuales', 'Browse single titles'],
+  singleP1: ['Escolha exatamente o volume da área que está estudando ou atendendo', 'Elige exactamente el volumen del área que estás estudiando o atendiendo', 'Pick the exact volume for the subject or clinic you are focused on'],
+  singleP2: ['Cada página de oferta traz preview completo de páginas e guias inclusos', 'Cada página de oferta incluye vista previa completa de páginas y guías', 'Every offer page includes full page previews and companion guides'],
+  singleP3: ['Acesso digital imediato para celular, tablet e computador', 'Acceso digital inmediato para móvil, tableta y ordenador', 'Instant digital access across phone, tablet, and desktop'],
+  singleCta: ['Explorar todas as especialidades', 'Explorar todas las especialidades', 'Browse all specialties'],
   comboBadge: ['Acervo completo', 'Biblioteca completa', 'Full library'],
-  comboTitle: ['Combo OdontoLibrary', 'Combo OdontoLibrary', 'OdontoLibrary Bundle'],
+  comboTitle: ['Combo OdontoLibrary', 'Combo OdontoLibrary', 'OdontoLibrary Full Bundle'],
   comboDesc: [
-    'Todos os materiais atuais juntos em um único acesso com condição especial na Hotmart.',
-    'Todos los materiales actuales juntos en un único acceso con condición especial en Hotmart.',
-    'All current materials together in one access pass with a special offer on Hotmart.'
+    'Reunirá todas as especialidades e volumes da OdontoLibrary em uma única assinatura/combo especial.',
+    'Reunirá todas las especialidades y volúmenes de OdontoLibrary en un único acceso especial.',
+    'Will bring together every OdontoLibrary specialty and volume under one special access pass.'
   ],
-  comboP1: ['Inclui Endodontia, Cirurgia, Prótese e Odontopediatria', 'Incluye Endodoncia, Cirugía, Prótesis y Odontopediatría', 'Includes Endodontics, Surgery, Prosthetics, and Pediatric Dentistry'],
-  comboP2: ['Acesso unificado em uma única compra, pronto para consulta', 'Acceso unificado en una sola compra, listo para consultar', 'Unified access in a single checkout, ready whenever you need it'],
-  comboP3: ['Condição especial em relação à aquisição separada', 'Condición especial frente a la adquisición por separado', 'Special bundle savings compared to separate purchases'],
+  comboP1: ['Incluirá Bucomaxilofacial, Odontopediatria, Endodontia e Prótese', 'Incluirá Maxilofacial, Odontopediatría, Endodoncia y Prótesis', 'Will include OMFS, Pediatric Dentistry, Endodontics, and Prosthodontics'],
+  comboP2: ['Acesso unificado para consulta rápida em todas as disciplinas', 'Acceso unificado para consulta rápida en todas las asignaturas', 'Unified access for rapid reference across every discipline'],
+  comboP3: ['Condição exclusiva de lançamento para quem entrar na lista', 'Condición exclusiva de lanzamiento para quienes se registren', 'Exclusive launch offer for early subscribers'],
+  // FAQ
   faqTag: ['Dúvidas comuns', 'Dudas frecuentes', 'Common questions'],
   faqTitle: ['Perguntas frequentes', 'Preguntas frecuentes', 'Frequently asked questions'],
   faqLead: [
-    'Tudo o que você precisa saber sobre acesso, dispositivos, idiomas e o funcionamento da biblioteca.',
-    'Todo lo que necesitas saber sobre acceso, dispositivos, idiomas y el funcionamiento de la biblioteca.',
-    'Everything you need to know about access, devices, languages, and how the library works.'
+    'Como funciona a navegação pelo acervo, acesso aos volumes, idiomas e dispositivos compatíveis.',
+    'Cómo funciona la navegación del catálogo, acceso a los volúmenes, idiomas y dispositivos compatibles.',
+    'How browsing works, how digital volumes are delivered, supported languages, and devices.'
   ],
+  // Página /especialidades
+  catalogPageTitle: ['Todas as especialidades', 'Todas las especialidades', 'All specialties'],
+  catalogPageEyebrow: ['Acervo OdontoLibrary', 'Catálogo OdontoLibrary', 'OdontoLibrary catalog'],
+  catalogPageLead: [
+    'Escolha uma especialidade abaixo para ver todos os volumes, edições ilustradas e guias práticos disponíveis nessa área.',
+    'Elige una especialidad abajo para ver todos los volúmenes, ediciones ilustradas y guías prácticas disponibles en esa área.',
+    'Choose a specialty below to explore every volume, illustrated atlas, and practical guide in that field.'
+  ],
+  filterAll: ['Todas', 'Todas', 'All'],
+  filterAvailable: ['Disponíveis', 'Disponibles', 'Available'],
+  filterUpcoming: ['Em breve', 'Próximamente', 'Coming soon'],
+  volumesCountSingle: ['volume', 'volumen', 'volume'],
+  volumesCountPlural: ['volumes', 'volúmenes', 'volumes'],
+  activeAreasTitle: ['Especialidades disponíveis', 'Especialidades disponibles', 'Available specialties'],
+  upcomingAreasTitle: ['Em produção na editora', 'En producción editorial', 'In editorial production'],
+  matchingProductsTitle: ['Volumes encontrados na busca', 'Volúmenes encontrados en la búsqueda', 'Matching volumes'],
+  // Página /especialidades/:slug
+  breadcrumbHome: ['Início', 'Inicio', 'Home'],
+  breadcrumbSpecialties: ['Especialidades', 'Especialidades', 'Specialties'],
+  progressionTitle: ['Progressão da coleção', 'Progresión de la colección', 'Collection progression'],
+  progressionLead: [
+    'Cada volume aprofunda um nível clínico diferente — clique para ir direto à ficha da edição.',
+    'Cada volumen profundiza un nivel clínico diferente — pulsa para ir directo a la ficha de la edición.',
+    'Each volume covers a distinct clinical stage — jump straight to any edition below.'
+  ],
+  idealForLabel: ['Indicado para', 'Indicado para', 'Best suited for'],
+  insideLabel: ['O que você domina neste volume', 'Qué dominas en este volumen', 'What you master in this volume'],
+  languagesLabel: ['Idiomas da obra', 'Idiomas de la obra', 'Edition languages'],
+  otherSpecialtiesTitle: ['Explore outras especialidades', 'Explora otras especialidades', 'Explore other specialties'],
+  otherSpecialtiesLead: [
+    'Continue navegando pelo catálogo visual da OdontoLibrary.',
+    'Sigue explorando el catálogo visual de OdontoLibrary.',
+    'Continue exploring the OdontoLibrary visual catalog.'
+  ],
+  specialtyNotFoundTitle: ['Especialidade não encontrada', 'Especialidad no encontrada', 'Specialty not found'],
+  specialtyNotFoundLead: [
+    'Não encontramos essa área no acervo. Veja todas as especialidades disponíveis.',
+    'No encontramos esa área en el catálogo. Consulta todas las especialidades disponibles.',
+    'We could not find that specialty. Browse all available areas below.'
+  ],
+  editionLanguageNotice: [
+    'Obra disponível em',
+    'Obra disponible en',
+    'Edition available in'
+  ],
+  // Rodapé
   footerPurpose: [
-    'Atlas visuais e guias práticos de odontologia criados para transformar o estudo clínico e anatômico.',
-    'Atlas visuales y guías prácticas de odontología creados para transformar el estudio clínico y anatómico.',
-    'Visual dental atlases and practical guides built to make anatomical and clinical studying clearer.'
+    'Editora digital de atlas visuais e guias clínicos ilustrados de odontologia, feitos para estudo claro e consulta rápida.',
+    'Editorial digital de atlas visuales y guías clínicas ilustradas de odontología, creadas para estudio claro y consulta rápida.',
+    'Digital publisher of visual dental atlases and illustrated clinical guides crafted for clear study and rapid reference.'
   ],
   footerNavTitle: ['Navegação', 'Navegación', 'Navigation'],
   footerAccessTitle: ['Acesso e idioma', 'Acceso e idioma', 'Access & language'],
@@ -243,156 +299,614 @@ const copy = {
   ]
 };
 
-const books = [
+// Especialidades (Camada 2 -> Camada 3: /especialidades/:slug)
+const specialties = [
   {
-    id: 'endodontia',
-    lang: 'PT-BR',
-    pages: 3,
-    name: ['Atlas Visual de Endodontia Clínica', 'Atlas visual de endodoncia clínica', 'Visual Atlas of Clinical Endodontics'],
-    topic: ['Polpa e canais radiculares', 'Pulpa y conductos radiculares', 'Pulp and root canals'],
-    terms: 'anatomia dente canal polpa dental dentina dentin root pulp',
-    buyUrl: '#oferta-endodontia', // Ex.: 'https://odontolibrary.com/endodontia' ou link Hotmart
-    checkoutUrl: '',              // Opcional: checkout direto Hotmart (se vazio, usa buyUrl)
-    release: {
-      featured: true,
-      order: 1,
-      badge: ['Lançamento em destaque', 'Lanzamiento destacado', 'Featured release'],
-      pitch: [
-        'Visualize câmara pulpar, canais radiculares e sequência clínica passo a passo em pranchas didáticas de alta nitidez.',
-        'Visualiza cámara pulpar, conductos radiculares y secuencia clínica paso a paso en láminas didácticas de gran nitidez.',
-        'Visualize the pulp chamber, root canals, and step-by-step clinical sequence in crisp educational plates.'
-      ],
-      highlights: [
-        ['Cortes longitudinais, vista oclusal e microanatomia apical', 'Cortes longitudinales, vista oclusal y microanatomía apical', 'Longitudinal sections, occlusal views, and apical microanatomy'],
-        ['Sequência clínica visual com cuidados e considerações', 'Secuencia clínica visual con cuidados y consideraciones', 'Visual clinical workflow with key precautions'],
-        ['Ideal para revisar antes de provas e atendimentos', 'Ideal para repasar antes de exámenes y clínica', 'Built for fast review before exams and clinic']
-      ],
-      theme: 'endodontia',
-      bannerImage: ''
-    }
-  },
-  {
-    id: 'cirurgia',
-    lang: 'PT-BR',
-    pages: 3,
-    name: ['Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1', 'Atlas visual de cirugía y traumatología maxilofacial · Vol. 1', 'Visual Atlas of Oral and Maxillofacial Surgery · Vol. 1'],
-    topic: ['Cirurgia bucomaxilofacial', 'Cirugía maxilofacial', 'Oral and maxillofacial surgery'],
-    terms: 'ctbmf mandibula cranio cirurgia bucal maxilar trauma',
-    buyUrl: '#oferta-cirurgia',
-    checkoutUrl: '',
-    release: {
-      featured: true,
-      order: 2,
-      badge: ['Novo volume', 'Nuevo volumen', 'New volume'],
-      pitch: [
-        '10 módulos e 120 pranchas clínicas para dominar a anatomia cirúrgica maxilofacial e planejar condutas com segurança.',
-        '10 módulos y 120 láminas clínicas para dominar la anatomía quirúrgica maxilofacial y planificar conductas con seguridad.',
-        '10 modules and 120 clinical plates to master maxillofacial surgical anatomy and plan procedures confidently.'
-      ],
-      highlights: [
-        ['10 módulos estruturados e 120 pranchas clínicas ilustradas', '10 módulos estructurados y 120 láminas clínicas ilustradas', '10 structured modules and 120 illustrated clinical plates'],
-        ['Referências anatômicas claras de mandíbula, maxila e crânio', 'Referencias anatómicas claras de mandíbula, maxilar y cráneo', 'Clear anatomical landmarks across mandible, maxilla, and skull'],
-        ['Consulta ágil para clínica integrada e CTBMF', 'Consulta ágil para clínica integrada y cirugía', 'Fast consultation for integrated clinic and oral surgery']
-      ],
-      theme: 'cirurgia',
-      bannerImage: ''
-    }
-  },
-  {
-    id: 'protese',
-    lang: 'ES',
-    pages: 2,
-    name: ['35 listas de revisão de próteses sobre implantes', '35 listas de comprobación para la revisión de prótesis', '35 Implant Prosthodontics Review Checklists'],
-    topic: ['Próteses e implantes', 'Prótesis e implantes', 'Prostheses and implants'],
-    terms: 'coroa reabilitacao implantes proteses checklist implant',
-    buyUrl: '#oferta-protese',
-    checkoutUrl: '',
-    release: {
-      featured: true,
-      order: 3,
-      badge: ['Guia prático · ES', 'Guía práctica · ES', 'Practical guide · ES'],
-      pitch: [
-        '35 listas de verificação objetivas para testar seu domínio em reabilitação implantossuportada ponto a ponto.',
-        '35 listas de verificación objetivas para comprobar tu dominio en rehabilitación implantosoportada punto por punto.',
-        '35 structured review checklists to test your grasp of implant prosthodontics step by step.'
-      ],
-      highlights: [
-        ['35 checklists práticos dos fundamentos à fase protética', '35 listas prácticas desde los fundamentos hasta la fase protésica', '35 practical checklists from fundamentals to prosthetic phases'],
-        ['Autoavaliação de domínio para identificar pontos de revisão', 'Autoevaluación de dominio para detectar puntos de repaso', 'Built-in mastery self-check to spot review gaps'],
-        ['Formato enxuto pensado para revisão ativa antes da clínica', 'Formato ágil pensado para repaso activo antes de la clínica', 'Focused layout built for active recall before clinic']
-      ],
-      theme: 'protese',
-      bannerImage: ''
-    }
+    id: 'bucomaxilofacial',
+    slug: 'bucomaxilofacial',
+    theme: 'cirurgia',
+    artImage: '/assets/art/especialidades/cirurgia.webp',
+    name: ['Bucomaxilofacial', 'Cirugía Maxilofacial', 'Oral & Maxillofacial Surgery'],
+    shortName: ['Bucomaxilo', 'Maxilofacial', 'OMFS'],
+    tagline: [
+      'Da cirurgia ambulatorial ao trauma hospitalar e reconstrução avançada.',
+      'De la cirugía ambulatoria al trauma hospitalario y reconstrucción avanzada.',
+      'From outpatient surgery to facial trauma and advanced reconstruction.'
+    ],
+    description: [
+      'A coleção mais completa de Cirurgia e Traumatologia Bucomaxilofacial em formato visual: estruturada em 3 volumes progressivos que acompanham o estudante da graduação à residência e à prática hospitalar.',
+      'La colección visual más completa de Cirugía y Traumatología Maxilofacial: estructurada en 3 volúmenes progresivos desde el pregrado hasta la residencia y la práctica hospitalaria.',
+      'Our most comprehensive visual Oral & Maxillofacial Surgery series: structured across 3 progressive volumes guiding you from dental school through residency and hospital practice.'
+    ],
+    stats: [
+      ['3 volumes na série', '3 volúmenes en la serie', '3-volume series'],
+      ['500+ páginas ilustradas', '500+ páginas ilustradas', '500+ illustrated pages'],
+      ['340+ pranchas clínicas', '340+ láminas clínicas', '340+ clinical plates']
+    ],
+    terms: 'ctbmf cirurgia bucomaxilofacial buco maxilo mandibula cranio trauma ortognatica atm exodontia sisos'
   },
   {
     id: 'odontopediatria',
-    lang: 'PT-BR',
-    pages: 3,
-    name: ['Atlas Visual de Odontopediatria', 'Atlas visual de odontopediatría', 'Visual Atlas of Pediatric Dentistry'],
-    topic: ['Anatomia dos dentes de leite', 'Anatomía de los dientes de leche', 'Anatomy of primary teeth'],
-    terms: 'deciduo leite infantil crianca pediatria pedodontia ninos child',
-    buyUrl: '#oferta-odontopediatria',
-    checkoutUrl: '',
-    release: {
-      featured: true,
-      order: 4,
-      badge: ['Edição ilustrada', 'Edición ilustrada', 'Illustrated edition'],
-      pitch: [
-        'Entenda por que o dente decíduo não é um permanente em miniatura, com comparações morfológicas claras e dicas de atlas.',
-        'Comprende por qué el diente temporal no es un permanente en miniatura, con comparaciones morfológicas claras y consejos clínicos.',
-        'Understand why primary teeth are not miniature permanent teeth, with clear morphological comparisons and atlas tips.'
-      ],
-      highlights: [
-        ['Espessura de tecidos, câmara pulpar e rizólise em foco', 'Espesor de tejidos, cámara pulpar y rizólisis en foco', 'Tissue thickness, pulp chamber, and root resorption in focus'],
-        ['Anatomia comparada entre dentição decídua e permanente', 'Anatomía comparada entre dentición temporal y permanente', 'Comparative anatomy between primary and permanent dentition'],
-        ['Notas clínicas diretas para preparos e abordagem infantil', 'Notas clínicas directas para preparaciones y enfoque pediátrico', 'Concise clinical tips for preparations and pediatric care']
-      ],
-      theme: 'odontopediatria',
-      bannerImage: ''
-    }
+    slug: 'odontopediatria',
+    theme: 'odontopediatria',
+    artImage: '/assets/art/especialidades/odontopediatria.webp',
+    name: ['Odontopediatria', 'Odontopediatría', 'Pediatric Dentistry'],
+    shortName: ['Odontopediatria', 'Odontopediatría', 'Pediatric'],
+    tagline: [
+      'Anatomia decídua, manejo infantil e protocolos pediátricos de bancada.',
+      'Anatomía temporal, manejo infantil y protocolos pediátricos prácticos.',
+      'Primary tooth anatomy, behavior guidance, and chairside pediatric protocols.'
+    ],
+    description: [
+      'Materiais ilustrados dedicados ao atendimento infantil seguro: diferenças morfológicas reais dos dentes decíduos, terapia pulpar, manejo comportamental e guias práticos para o consultório.',
+      'Materiales ilustrados dedicados a la atención infantil segura: diferencias morfológicas reales de los dientes temporales, terapia pulpar, manejo conductual y guías de consulta.',
+      'Illustrated volumes dedicated to confident pediatric care: primary tooth morphology, pulp therapy, child communication playbooks, and chairside clinic protocols.'
+    ],
+    stats: [
+      ['199 páginas no atlas', '199 páginas en el atlas', '199 atlas pages'],
+      ['9 módulos ilustrados', '9 módulos ilustrados', '9 illustrated modules'],
+      ['+ 3 guias práticos', '+ 3 guías prácticas', '+ 3 practical guides']
+    ],
+    terms: 'odontopediatria pediatria crianca infantil deciduo dente de leite rizolise pulpotomia pedodontia'
+  },
+  {
+    id: 'endodontia',
+    slug: 'endodontia',
+    theme: 'endodontia',
+    artImage: '/assets/art/especialidades/endodontia.webp',
+    name: ['Endodontia', 'Endodoncia', 'Endodontics'],
+    shortName: ['Endodontia', 'Endodoncia', 'Endodontics'],
+    tagline: [
+      'Anatomia interna, canais radiculares, instrumentação e prevenção de erros.',
+      'Anatomía interna, conductos radiculares, instrumentación y prevención de errores.',
+      'Internal anatomy, root canals, instrumentation, and procedural error prevention.'
+    ],
+    description: [
+      'Pranchas visuais de alta nitidez para visualizar câmara pulpar, acessos, odontometria, irrigação, obturação e resolução de acidentes clínicos sem depender de blocos intermináveis de texto.',
+      'Láminas visuales de alta nitidez para dominar cámara pulpar, accesos, odontometría, irrigación, obturación y manejo de accidentes clínicos sin bloques interminables de texto.',
+      'Crisp visual plates to master pulp chamber anatomy, access cavities, working length, irrigation, obturation, and complication management without dense walls of text.'
+    ],
+    stats: [
+      ['+120 pranchas visuais', '+120 láminas visuales', '120+ visual plates'],
+      ['+ 3 bônus clínicos', '+ 3 bonos clínicos', '+ 3 clinical bonuses'],
+      ['PT · ES · EN', 'PT · ES · EN', 'PT · ES · EN']
+    ],
+    terms: 'endodontia canal polpa radicular dentina lima obturacao acesso irrigacao endo root canal'
+  },
+  {
+    id: 'protese',
+    slug: 'protese',
+    theme: 'protese',
+    artImage: '/assets/art/especialidades/protese.webp',
+    name: ['Prótese sobre Implantes', 'Prótesis sobre Implantes', 'Implant Prosthodontics'],
+    shortName: ['Prótese', 'Prótesis', 'Prosthodontics'],
+    tagline: [
+      'Mapas visuais, componentes protéticos e prevenção de complicações.',
+      'Mapas visuales, listas de revisión, componentes y prevención de complicaciones.',
+      'Visual maps, prosthetic components, and complication prevention.'
+    ],
+    description: [
+      'Referência visual objetiva para reabilitação implantossuportada: seleção de pilares e componentes, moldagem, oclusão, revisão passo a passo e diagnóstico de erros protéticos.',
+      'Referencia visual objetiva para rehabilitación implantosoportada: selección de pilares y componentes, toma de impresiones, oclusión, listas de revisión y diagnóstico de errores.',
+      'Focused visual reference for implant-supported rehabilitation: abutment selection, impression workflows, occlusion, step-by-step checklists, and troubleshooting prosthetic errors.'
+    ],
+    stats: [
+      ['+120 mapas visuais', '35 listas · +120 mapas', '120+ visual maps'],
+      ['+ 3 guias bônus', '+ guías prácticas', '+ 3 bonus guides'],
+      ['PT-BR · ES', 'PT-BR · ES', 'PT-BR · ES']
+    ],
+    terms: 'protese implante reabilitacao coroa pilar componente oclusao moldagem implant prosthodontics'
   }
 ];
 
-const tracks = [
+// Infoprodutos / Volumes (Camada 3 -> LP da Oferta)
+// Para conectar cada produto à sua LP via proxy no mesmo domínio (ex.: '/endodontia/'),
+// configure o rewrite correspondente no vercel.json e preencha lpUrl abaixo.
+const products = [
   {
-    id: 'ciclo-basico',
-    step: ['Trilha 01', 'Ruta 01', 'Path 01'],
-    title: ['Ciclo básico e anatomia', 'Ciclo básico y anatomía', 'Foundations & anatomy'],
-    description: [
-      'Para construir base sólida em morfologia dental, câmara pulpar e diferenças entre dentição decídua e permanente.',
-      'Para construir una base sólida en morfología dental, cámara pulpar y diferencias entre dentición temporal y permanente.',
-      'Build a strong foundation in dental morphology, pulp anatomy, and primary vs. permanent tooth structure.'
+    id: 'buco-vol-2',
+    specialtyId: 'bucomaxilofacial',
+    theme: 'cirurgia',
+    volume: 2,
+    status: 'available',
+    featured: true,
+    releaseOrder: 1, // #1 no Carrossel de Últimos Lançamentos
+    coverImage: '/assets/capas/buco-vol2-3d.webp',
+    coverStyle: '3d',
+    spreads: ['/assets/amostras/buco-vol2-1.webp', '/assets/amostras/buco-vol2-2.webp'],
+    languagesAvailable: ['PT-BR'],
+    lpUrl: {
+      pt: '', // Ex.: '/bucomaxilo-vol2/' ou URL pública da LP do Vol. 2 (Fase 2)
+      es: '',
+      en: ''
+    },
+    volumeLabel: ['Volume 02', 'Volumen 02', 'Volume 02'],
+    releaseBadge: ['Último lançamento', 'Último lanzamiento', 'Latest release'],
+    stageLabel: ['Trauma, Acessos & Hospitalar', 'Trauma, Accesos y Hospitalario', 'Trauma, Approaches & Hospital'],
+    name: [
+      'Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2',
+      'Atlas Visual de Cirugía y Traumatología Maxilofacial · Vol. 2',
+      'Visual Atlas of Oral & Maxillofacial Surgery · Vol. 2'
     ],
-    bookIds: ['endodontia', 'odontopediatria'],
-    primaryBookId: 'endodontia',
-    theme: 'endodontia'
+    subtitle: [
+      'Trauma Facial, Acessos Cirúrgicos e Patologia / Infecções Hospitalares',
+      'Trauma Facial, Accesos Quirúrgicos y Patología / Infecciones Hospitalarias',
+      'Facial Trauma, Surgical Approaches, and Hospital Pathology & Infections'
+    ],
+    pitch: [
+      'O volume avançado de CTBMF para dominar fraturas faciais, acessos cirúrgicos passo a passo e infecções graves em ambiente hospitalar.',
+      'El volumen avanzado de cirugía maxilofacial para dominar fracturas faciales, accesos quirúrgicos paso a paso e infecciones hospitalarias.',
+      'The advanced OMFS volume built to master facial fractures, step-by-step surgical approaches, and severe hospital infections.'
+    ],
+    idealFor: [
+      'Residentes em CTBMF, plantonistas de pronto-socorro e cirurgiões que atuam em trauma e ambiente hospitalar.',
+      'Residentes de cirugía maxilofacial, profesionales de guardia y cirujanos enfocados en trauma hospitalario.',
+      'OMFS residents, on-call clinicians, and surgeons managing facial trauma and hospital cases.'
+    ],
+    comparisonNote: [
+      'Continuação natural do Vol. 1 com foco 100% em trauma, acessos e conduta hospitalar — também pode ser adquirido de forma independente.',
+      'Continuación natural del Vol. 1 con foco 100% en trauma, accesos y manejo hospitalario — también puede adquirirse de forma independiente.',
+      'Natural continuation of Vol. 1 focused on trauma, surgical approaches, and hospital care — can also be studied independently.'
+    ],
+    specs: [
+      ['253 páginas', '253 páginas', '253 pages'],
+      ['10 módulos', '10 módulos', '10 modules'],
+      ['120 pranchas clínicas', '120 láminas clínicas', '120 clinical plates'],
+      ['PDF alta resolução', 'PDF alta resolución', 'High-res PDF']
+    ],
+    highlights: [
+      ['Fraturas de mandíbula, zigoma, órbita, NOE e terço médio facial', 'Fracturas de mandíbula, cigoma, órbita, NOE y tercio medio facial', 'Mandible, zygoma, orbital, NOE, and midface fractures'],
+      ['Acessos cirúrgicos ilustrados camada por camada com zonas de risco neural', 'Accesos quirúrgicos ilustrados capa por capa con zonas de riesgo neural', 'Layer-by-layer surgical approaches with neural danger zones'],
+      ['Infecções odontogênicas profundas, espaços fasciais e conduta hospitalar', 'Infecciones odontogénicas profundas, espacios fasciales y manejo hospitalario', 'Deep odontogenic infections, fascial spaces, and hospital protocols']
+    ],
+    terms: 'bucomaxilo buco vol 2 volume 2 trauma fratura mandibula orbita zigoma acessos cirurgicos infeccoes hospitalar residencia ctbmf'
   },
   {
-    id: 'clinica-cirurgia',
-    step: ['Trilha 02', 'Ruta 02', 'Path 02'],
-    title: ['Clínica integrada e cirurgia', 'Clínica integrada y cirugía', 'Integrated clinic & surgery'],
-    description: [
-      'Para ganhar segurança nos atendimentos combinando referências de cirurgia bucomaxilofacial e condutas em endodontia.',
-      'Para ganar seguridad en clínica combinando referencias de cirugía maxilofacial y protocolos de endodoncia.',
-      'Gain clinical confidence by pairing oral and maxillofacial surgery references with endodontic workflows.'
+    id: 'odontopediatria-vol-1',
+    specialtyId: 'odontopediatria',
+    theme: 'odontopediatria',
+    volume: 1,
+    status: 'available',
+    featured: true,
+    releaseOrder: 2, // #2 no Carrossel de Últimos Lançamentos
+    coverImage: '/assets/capas/odontopediatria-vol1-3d.webp',
+    coverStyle: '3d',
+    spreads: ['/assets/amostras/odontopediatria-1.webp', '/assets/amostras/odontopediatria-2.webp'],
+    languagesAvailable: ['PT-BR'],
+    lpUrl: {
+      pt: '', // Ex.: '/odontopediatria/' (após conectar rewrite no vercel.json)
+      es: '',
+      en: ''
+    },
+    volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
+    releaseBadge: ['Lançamento recente', 'Lanzamiento reciente', 'Recent release'],
+    stageLabel: ['Clínica Pediátrica Completa', 'Clínica Pediátrica Completa', 'Complete Pediatric Clinic'],
+    name: [
+      'Atlas Visual de Odontopediatria Clínica · Vol. 1',
+      'Atlas Visual de Odontopediatría Clínica · Vol. 1',
+      'Visual Atlas of Clinical Pediatric Dentistry · Vol. 1'
     ],
-    bookIds: ['cirurgia', 'endodontia'],
-    primaryBookId: 'cirurgia',
-    theme: 'cirurgia'
+    subtitle: [
+      'Anatomia Decídua, Terapia Pulpar, Manejo Infantil + 3 Guias Práticos',
+      'Anatomía Temporal, Terapia Pulpar, Manejo Infantil + 3 Guías Prácticas',
+      'Primary Anatomy, Pulp Therapy, Behavior Guidance + 3 Practical Guides'
+    ],
+    pitch: [
+      'Entenda por que o dente decíduo não é um permanente em miniatura e conduza atendimentos infantis com segurança do diagnóstico ao manejo.',
+      'Comprende por qué el diente temporal no es un permanente en miniatura y conduce la clínica infantil con seguridad.',
+      'Understand why primary teeth are not miniature permanent teeth and lead pediatric appointments with clinical confidence.'
+    ],
+    idealFor: [
+      'Estudantes de graduação em Odontopediatria, clínicos gerais que atendem crianças e pós-graduandos.',
+      'Estudiantes de odontopediatría, odontólogos generales que atienden niños y alumnos de posgrado.',
+      'Dental students in pediatric rotations, general dentists treating children, and postgraduate trainees.'
+    ],
+    comparisonNote: [
+      'Edição principal de Odontopediatria — na página da oferta você também confere a coleção com os 3 Guias Práticos de consultório.',
+      'Edición principal de Odontopediatría — en la página de oferta también verás la colección con las 3 Guías Prácticas.',
+      'Core Pediatric Dentistry volume — visit the offer page to see the full collection including 3 chairside guides.'
+    ],
+    specs: [
+      ['199 páginas (atlas)', '199 páginas (atlas)', '199 pages (atlas)'],
+      ['9 módulos', '9 módulos', '9 modules'],
+      ['+ 3 Guias Práticos', '+ 3 Guías Prácticas', '+ 3 Practical Guides'],
+      ['270 págs. na coleção', '270 págs. en colección', '270 pp. full set']
+    ],
+    highlights: [
+      ['Anatomia comparada decíduo × permanente, câmara pulpar e rizólise', 'Anatomía comparada temporal × permanente, cámara pulpar y rizólisis', 'Comparative primary vs. permanent anatomy, pulp chambers, and resorption'],
+      ['Terapia pulpar, trauma em dentes de leite e dentística pediátrica', 'Terapia pulpar, trauma en dientes temporales y operatoria pediátrica', 'Pulp therapy, primary dental trauma, and pediatric restorative care'],
+      ['Acompanha opção com Manual de Bancada, Playbook de Comunicação e Kit Consultório', 'Incluye opción con Manual de Consulta, Playbook de Comunicación y Kit Clínica', 'Available with Chairside Manual, Communication Playbook, and Clinic Kit']
+    ],
+    terms: 'odontopediatria pediatria vol 1 deciduo leite crianca infantil pulpotomia manejo comportamento guia'
   },
   {
-    id: 'reabilitacao',
-    step: ['Trilha 03', 'Ruta 03', 'Path 03'],
-    title: ['Reabilitação e prática clínica', 'Rehabilitación y práctica clínica', 'Rehabilitation & clinical practice'],
-    description: [
-      'Para revisar fluxos de prótese sobre implantes e consolidar o planejamento cirúrgico-protético do dia a dia.',
-      'Para repasar flujos de prótesis sobre implantes y consolidar la planificación quirúrgico-protésica diaria.',
-      'Review implant prosthodontics workflows and sharpen everyday surgical-prosthetic planning.'
+    id: 'buco-vol-1',
+    specialtyId: 'bucomaxilofacial',
+    theme: 'cirurgia',
+    volume: 1,
+    status: 'available',
+    featured: true,
+    releaseOrder: 3, // #3 no Carrossel de Últimos Lançamentos
+    coverImage: '/assets/capas/buco-vol1-3d.webp',
+    coverStyle: '3d',
+    spreads: ['/assets/amostras/cirurgia-1.webp', '/assets/amostras/cirurgia-2.webp'],
+    languagesAvailable: ['PT-BR', 'EN'],
+    lpUrl: {
+      pt: '', // Ex.: '/bucomaxilo/' (após conectar rewrite no vercel.json)
+      es: '',
+      en: ''  // Ex.: '/omfs/' (projeto Bucomaxilofacial.en)
+    },
+    volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
+    releaseBadge: ['Mais procurado', 'Más buscado', 'Most popular'],
+    stageLabel: ['Fundamentos & Cirurgia Ambulatorial', 'Fundamentos y Cirugía Ambulatoria', 'Foundations & Outpatient Surgery'],
+    name: [
+      'Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1',
+      'Atlas Visual de Cirugía y Traumatología Maxilofacial · Vol. 1',
+      'Visual Atlas of Oral & Maxillofacial Surgery · Vol. 1'
     ],
-    bookIds: ['protese', 'cirurgia'],
-    primaryBookId: 'protese',
-    theme: 'protese'
+    subtitle: [
+      'Anatomia Cirúrgica, Exodontias, Terceiros Molares e Condutas + 3 Guias',
+      'Anatomía Quirúrgica, Exodoncias, Terceros Molares y Conductas + 3 Guías',
+      'Surgical Anatomy, Extractions, Third Molars, and Clinical Workflows + 3 Guides'
+    ],
+    pitch: [
+      '10 módulos e 120 temas em página dupla para dominar a anatomia cirúrgica maxilofacial, anestesia, exodontias complexas e pós-operatório.',
+      '10 módulos y 120 temas en doble página para dominar la anatomía quirúrgica maxilofacial, anestesia, exodoncias complejas y posoperatorio.',
+      '10 modules and 120 double-page spreads to master surgical anatomy, anesthesia, impacted extractions, and postoperative management.'
+    ],
+    idealFor: [
+      'Estudantes de graduação em Cirurgia, recém-formados e dentistas que operam em consultório.',
+      'Estudiantes de cirugía, recién graduados y odontólogos que realizan cirugía en consultorio.',
+      'Dental students in oral surgery, early-career dentists, and outpatient clinicians.'
+    ],
+    comparisonNote: [
+      'Ponto de partida ideal da trilogia Bucomaxilofacial — cobre toda a base anatômica e cirurgia ambulatorial antes do Vol. 2.',
+      'Punto de partida ideal de la trilogía Maxilofacial — cubre toda la base anatómica y cirugía ambulatoria antes del Vol. 2.',
+      'Ideal starting point of the OMFS trilogy — covers foundational anatomy and outpatient surgery before Vol. 2.'
+    ],
+    specs: [
+      ['253 páginas', '253 páginas', '253 pages'],
+      ['10 módulos · 120 temas', '10 módulos · 120 temas', '10 modules · 120 spreads'],
+      ['+ 3 Guias (442 págs.)', '+ 3 Guías (442 págs.)', '+ 3 Guides (442 pp.)'],
+      ['PT-BR · EN', 'PT-BR · EN', 'PT-BR · EN']
+    ],
+    highlights: [
+      ['Anatomia cirúrgica detalhada de mandíbula, maxila, nervos e vasos', 'Anatomía quirúrgica detallada de mandíbula, maxilar, nervios y vasos', 'Detailed surgical anatomy of mandible, maxilla, nerves, and vessels'],
+      ['Técnicas de retalhos, osteotomia, odontosecção e terceiros molares inclusos', 'Técnicas de colgajos, osteotomía, odontosección y terceros molares incluidos', 'Flap designs, osteotomy, tooth sectioning, and impacted third molars'],
+      ['Disponível com 3 Guias: Farmacologia, Emergências Cirúrgicas e Instrumental', 'Disponible con 3 Guías: Farmacología, Emergencias Quirúrgicas e Instrumental', 'Available with 3 Guides: Pharmacology, Surgical Emergencies, and Instruments']
+    ],
+    terms: 'bucomaxilo buco vol 1 volume 1 cirurgia ambulatorial exodontia siso terceiro molar anestesia retalho ctbmf omfs'
+  },
+  {
+    id: 'endodontia-vol-1',
+    specialtyId: 'endodontia',
+    theme: 'endodontia',
+    volume: 1,
+    status: 'available',
+    featured: true,
+    releaseOrder: 4, // #4 no Carrossel de Últimos Lançamentos
+    coverImage: '/assets/capas/endodontia-vol1.webp',
+    coverStyle: '2d', // Provisória 2D — trocar para mockup 3D quando chegar
+    spreads: ['/assets/amostras/endodontia-1.webp', '/assets/amostras/endodontia-2.webp'],
+    languagesAvailable: ['PT-BR', 'ES', 'EN'],
+    lpUrl: {
+      pt: '', // Ex.: '/endodontia/'
+      es: '', // Ex.: '/es/endodontia/'
+      en: ''  // Ex.: '/en/endodontics/'
+    },
+    volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
+    releaseBadge: ['Clássico do acervo', 'Clásico del catálogo', 'Catalog bestseller'],
+    stageLabel: ['Endodontia Clínica Completa', 'Endodoncia Clínica Completa', 'Complete Clinical Endodontics'],
+    name: [
+      '+120 Atlas Visuais de Endodontia Clínica',
+      '+120 Atlas Visuales de Endodoncia Clínica',
+      '120+ Visual Atlases of Clinical Endodontics'
+    ],
+    subtitle: [
+      'Anatomia Pulpar, Sequência Clínica + 3 Bônus Exclusivos',
+      'Anatomía Pulpar, Secuencia Clínica + 3 Bonos Exclusivos',
+      'Pulp Anatomy, Clinical Workflow + 3 Exclusive Bonuses'
+    ],
+    pitch: [
+      'Visualize câmara pulpar, canais radiculares, instrumentação e prevenção de erros clínicos em mais de 120 pranchas didáticas diretas ao ponto.',
+      'Visualiza cámara pulpar, conductos radiculares, instrumentación y prevención de errores en más de 120 láminas didácticas.',
+      'Visualize pulp chambers, root canals, instrumentation, and error prevention across 120+ crisp clinical plates.'
+    ],
+    idealFor: [
+      'Estudantes de graduação, clínicos gerais e dentistas que buscam revisão visual rápida antes de atendimentos e provas.',
+      'Estudiantes de pregrado, clínicos generales y odontólogos que buscan repaso visual rápido antes de clínica o exámenes.',
+      'Dental students, general practitioners, and clinicians seeking fast visual review before clinic or board exams.'
+    ],
+    comparisonNote: [
+      'Edição completa traduzida em múltiplos idiomas, acompanhada de 3 bônus de consulta clínica rápida.',
+      'Edición completa traducida en varios idiomas, acompañada de 3 bonos de consulta clínica rápida.',
+      'Complete multi-language edition paired with 3 quick-reference clinical bonuses.'
+    ],
+    specs: [
+      ['+120 pranchas visuais', '+120 láminas visuales', '120+ visual plates'],
+      ['+ 3 Bônus inclusos', '+ 3 Bonos incluidos', '+ 3 Included bonuses'],
+      ['50 Mapas de Bolso', '50 Mapas de Bolsillo', '50 Pocket Maps'],
+      ['PT · ES · EN', 'PT · ES · EN', 'PT · ES · EN']
+    ],
+    highlights: [
+      ['Cortes longitudinais, vista oclusal, abertura coronária e anatomia apical', 'Cortes longitudinales, vista oclusal, apertura coronaria y anatomía apical', 'Longitudinal sections, occlusal access, and apical microanatomy'],
+      ['Inclui Atlas de Erros e Acidentes + Guia Visual de Instrumental', 'Incluye Atlas de Errores y Accidentes + Guía Visual de Instrumental', 'Includes Errors & Complications Atlas + Visual Instrument Guide'],
+      ['Acompanha 50 Mapas de Bolso prontos para revisão rápida no celular', 'Acompaña 50 Mapas de Bolsillo listos para repaso rápido en móvil', 'Includes 50 Pocket Maps built for rapid mobile review']
+    ],
+    terms: 'endodontia canal polpa radicular dentina lima irrigacao obturacao abertura erros acidentes mapas bolso endo'
+  },
+  {
+    id: 'protese-vol-1',
+    specialtyId: 'protese',
+    theme: 'protese',
+    volume: 1,
+    status: 'available',
+    featured: false,
+    releaseOrder: 5,
+    coverImage: '/assets/capas/protese-vol1.webp',
+    coverStyle: '2d', // Provisória 2D — trocar para mockup 3D quando chegar
+    spreads: ['/assets/amostras/protese-pt-1.webp', '/assets/amostras/protese-pt-2.webp'],
+    spreadsByLang: {
+      pt: ['/assets/amostras/protese-pt-1.webp', '/assets/amostras/protese-pt-2.webp'],
+      es: ['/assets/amostras/protese-1.webp', '/assets/amostras/protese-2.webp'],
+      en: ['/assets/amostras/protese-pt-1.webp', '/assets/amostras/protese-pt-2.webp']
+    },
+    languagesAvailable: ['PT-BR', 'ES'],
+    lpUrl: {
+      pt: '', // Ex.: '/protese/'
+      es: '',
+      en: ''
+    },
+    volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
+    releaseBadge: ['Reabilitação visual', 'Rehabilitación visual', 'Visual rehabilitation'],
+    stageLabel: ['Prótese sobre Implantes', 'Prótesis sobre Implantes', 'Implant Prosthodontics'],
+    name: [
+      '+120 Mapas Visuais de Prótese sobre Implantes',
+      '35 listas de revisión de prótesis sobre implantes',
+      '120+ Visual Maps of Implant Prosthodontics'
+    ],
+    subtitle: [
+      'Componentes Protéticos, Fluxo Reabilitador e Erros Clínicos + 3 Bônus',
+      'Checklists paso a paso para rehabilitación implantosoportada sin errores',
+      'Prosthetic Components, Rehabilitation Workflows & Clinical Errors + 3 Bonuses'
+    ],
+    pitch: [
+      'Domine conexões protéticas, seleção de pilares, moldagem, oclusão e resolução de complicações em prótese sobre implantes com mapas visuais claros.',
+      '35 listas de comprobación objetivas y mapas visuales para revisar cada fase de la rehabilitación implantosoportada sin olvidar ningún detalle.',
+      'Master implant connections, abutment selection, impression techniques, occlusion, and troubleshooting with crisp visual maps.'
+    ],
+    idealFor: [
+      'Clínicos gerais, implantodontistas, protesistas e estudantes de reabilitação oral.',
+      'Clínicos generales, implantólogos, rehabilitadores y estudiantes de prótesis.',
+      'General dentists, implantologists, prosthodontists, and oral rehabilitation trainees.'
+    ],
+    comparisonNote: [
+      'Material focado no fluxo protético completo sobre implantes, da escolha do componente à entrega final.',
+      'Material enfocado en el flujo protésico completo sobre implantes, desde el pilar hasta la entrega final.',
+      'Focused on the complete implant prosthetic sequence, from component selection to final delivery.'
+    ],
+    specs: [
+      ['+120 mapas visuais', '35 listas · mapas', '120+ visual maps'],
+      ['Guia de Componentes', 'Guía de Componentes', 'Components Guide'],
+      ['Erros & Complicações', 'Errores y Complicaciones', 'Errors & Complications'],
+      ['50 Mapas de Bolso', '50 Mapas de Bolsillo', '50 Pocket Maps']
+    ],
+    highlights: [
+      ['Seleção visual de pilares, conexões (HE, HI, Cone Morse) e parafusos', 'Selección visual de pilares, conexiones y componentes protésicos', 'Visual selection of abutments, connections, and prosthetic components'],
+      ['Atlas de Erros e Complicações Protéticas para evitar retrabalho em clínica', 'Atlas de Errores y Complicaciones Protésicas para evitar retrabajos', 'Prosthetic Errors & Complications Atlas to prevent clinical remakes'],
+      ['50 Mapas de Bolso para revisão ágil antes da moldagem e instalação', '50 Mapas de Bolsillo para repaso ágil antes de la impresión e instalación', '50 Pocket Maps for fast reference before impressions and delivery']
+    ],
+    terms: 'protese implantes mapas visuais listas revisao reabilitacao pilar cone morse componentes erros complicacoes'
+  },
+  {
+    id: 'buco-vol-3',
+    specialtyId: 'bucomaxilofacial',
+    theme: 'cirurgia',
+    volume: 3,
+    status: 'upcoming', // Em breve!
+    featured: false,
+    releaseOrder: 6,
+    coverImage: '/assets/capas/buco-vol3.webp',
+    coverStyle: '2d',
+    spreads: [],
+    languagesAvailable: ['PT-BR'],
+    lpUrl: {
+      pt: '',
+      es: '',
+      en: ''
+    },
+    volumeLabel: ['Volume 03', 'Volumen 03', 'Volume 03'],
+    releaseBadge: ['Em breve', 'Próximamente', 'Coming soon'],
+    stageLabel: ['Ortognática, ATM & Reconstrução', 'Ortognática, ATM y Reconstrucción', 'Orthognathic, TMJ & Reconstruction'],
+    name: [
+      'Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3',
+      'Atlas Visual de Cirugía y Traumatología Maxilofacial · Vol. 3',
+      'Visual Atlas of Oral & Maxillofacial Surgery · Vol. 3'
+    ],
+    subtitle: [
+      'Cirurgia Ortognática, ATM e Reconstrução Maxilofacial Avançada',
+      'Cirugía Ortognática, ATM y Reconstrucción Maxilofacial Avanzada',
+      'Orthognathic Surgery, TMJ, and Advanced Maxillofacial Reconstruction'
+    ],
+    pitch: [
+      'O volume que encerra a trilogia CTBMF: planejamento virtual em ortognática, cirurgia da ATM, enxertos e reconstruções complexas.',
+      'El volumen que cierra la trilogía maxilofacial: planificación en ortognática, cirugía de ATM, injertos y reconstrucción avanzada.',
+      'The closing volume of our OMFS trilogy: orthognathic planning, TMJ surgery, grafting, and complex reconstruction.'
+    ],
+    idealFor: [
+      'Residentes avançados, especialistas em CTBMF e cirurgiões focados em deformidades dentofaciais e reconstrução.',
+      'Residentes avanzados, especialistas en cirugía maxilofacial y cirujanos de deformidades dentofaciales.',
+      'Senior residents, OMFS specialists, and surgeons focused on dentofacial deformities and reconstruction.'
+    ],
+    comparisonNote: [
+      'Fechamento da trilogia Bucomaxilofacial (Vol. 1 → Vol. 2 → Vol. 3). Cadastre seu interesse para ser avisado no lançamento.',
+      'Cierre de la trilogía Maxilofacial (Vol. 1 → Vol. 2 → Vol. 3). Registra tu interés para recibir aviso en el lanzamiento.',
+      'Completes the OMFS trilogy (Vol. 1 → Vol. 2 → Vol. 3). Join the list to be notified as soon as it launches.'
+    ],
+    specs: [
+      ['10 módulos avançados', '10 módulos avanzados', '10 advanced modules'],
+      ['100 pranchas clínicas', '100 láminas clínicas', '100 clinical plates'],
+      ['200 figuras ilustrativas', '200 figuras ilustrativas', '200 illustrations'],
+      ['Em breve', 'Próximamente', 'Coming soon']
+    ],
+    highlights: [
+      ['Osteotomias Le Fort I, BSSO, mentoplastia e planejamento cirúrgico', 'Osteotomías Le Fort I, BSSO, mentoplastia y planificación quirúrgica', 'Le Fort I, BSSO, genioplasty, and virtual surgical planning'],
+      ['Abordagem cirúrgica da ATM, artrocentese, artroscopia e próteses', 'Abordaje quirúrgico de ATM, artrocentesis, artroscopia y prótesis', 'TMJ surgical management, arthrocentesis, arthroscopy, and prostheses'],
+      ['Reconstrução de defeitos ósseos, enxertos e planejamento reconstrutivo', 'Reconstrucción de defectos óseos, injertos y planificación reconstructiva', 'Bone defect reconstruction, grafting, and reconstructive planning']
+    ],
+    terms: 'bucomaxilo buco vol 3 volume 3 ortognatica atm reconstrucao le fort bsso enxerto em breve ctbmf'
+  }
+];
+
+// Seletor Rápido por Perfil (substitui a antiga seção Trilhas na Home)
+const profiles = [
+  {
+    id: 'graduacao',
+    icon: 'book',
+    theme: 'endodontia',
+    label: ['Graduação', 'Pregrado', 'Dental School'],
+    headline: [
+      'Construa base visual sólida para provas, pré-clínica e primeiros atendimentos.',
+      'Construye una base visual sólida para exámenes, preclínica y tus primeros pacientes.',
+      'Build a rock-solid visual foundation for exams, pre-clinic, and early patient care.'
+    ],
+    recommendations: [
+      {
+        productId: 'endodontia-vol-1',
+        reason: [
+          'Domine anatomia interna, abertura e sequência endodôntica sem decorar texto solto.',
+          'Domina anatomía interna, apertura y secuencia endodóntica sin memorizar texto denso.',
+          'Master pulp anatomy, access design, and endodontic steps without rote text memorization.'
+        ]
+      },
+      {
+        productId: 'odontopediatria-vol-1',
+        reason: [
+          'Enxergue na hora o que muda nos dentes decíduos e ganhe segurança na clínica infantil.',
+          'Ve al instante qué cambia en los dientes temporales y gana seguridad en clínica infantil.',
+          'Spot every primary-tooth difference instantly and approach pediatric clinic calmly.'
+        ]
+      },
+      {
+        productId: 'buco-vol-1',
+        reason: [
+          'Base anatômica completa e passo a passo visual de exodontias e terceiros molares.',
+          'Base anatómica completa y paso a paso visual de exodoncias y terceros molares.',
+          'Complete surgical anatomy plus step-by-step visuals for extractions and third molars.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'clinica-geral',
+    icon: 'devices',
+    theme: 'odontopediatria',
+    label: ['Clínica Geral', 'Clínica General', 'General Practice'],
+    headline: [
+      'Consulta de bancada em segundos para atender casos variados com mais previsibilidade.',
+      'Consulta rápida en segundos para resolver casos variados con mayor previsibilidad.',
+      'Chairside reference in seconds to handle diverse daily cases with predictability.'
+    ],
+    recommendations: [
+      {
+        productId: 'endodontia-vol-1',
+        reason: [
+          'Pranchas objetivas + guia de erros e acidentes para consultar antes de cada sessão.',
+          'Láminas objetivas + guía de errores y accidentes para revisar antes de cada sesión.',
+          'Crisp plates + procedural error guide ready to check before every appointment.'
+        ]
+      },
+      {
+        productId: 'protese-vol-1',
+        reason: [
+          'Identifique componentes protéticos e evite complicações na reabilitação sobre implantes.',
+          'Identifica componentes protésicos y evita complicaciones en rehabilitación sobre implantes.',
+          'Select prosthetic components accurately and prevent implant rehabilitation remakes.'
+        ]
+      },
+      {
+        productId: 'odontopediatria-vol-1',
+        reason: [
+          'Protocolos rápidos e comunicação pediátrica para atender crianças sem improviso.',
+          'Protocolos rápidos y comunicación pediátrica para atender niños sin improvisar.',
+          'Rapid protocols and pediatric communication scripts for stress-free child visits.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'cirurgia-residencia',
+    icon: 'layers',
+    theme: 'cirurgia',
+    label: ['Cirurgia & Residência', 'Cirugía y Residencia', 'Surgery & Residency'],
+    headline: [
+      'A trilogia completa de Bucomaxilofacial — do consultório ao trauma hospitalar e reconstrução.',
+      'La trilogía completa de Cirugía Maxilofacial — del consultorio al trauma hospitalario y reconstrucción.',
+      'The complete Oral & Maxillofacial Surgery trilogy — from clinic to hospital trauma and reconstruction.'
+    ],
+    recommendations: [
+      {
+        productId: 'buco-vol-1',
+        reason: [
+          'Vol. 1: anatomia cirúrgica, retalhos, terceiros molares e 3 guias de bancada.',
+          'Vol. 1: anatomía quirúrgica, colgajos, terceros molares y 3 guías prácticas.',
+          'Vol. 1: surgical anatomy, flaps, impacted molars, and 3 companion guides.'
+        ]
+      },
+      {
+        productId: 'buco-vol-2',
+        reason: [
+          'Vol. 2: fraturas faciais, acessos cirúrgicos camada a camada e infecções hospitalares.',
+          'Vol. 2: fracturas faciales, accesos quirúrgicos capa por capa e infecciones hospitalarias.',
+          'Vol. 2: facial fractures, layer-by-layer surgical approaches, and hospital infections.'
+        ]
+      },
+      {
+        productId: 'buco-vol-3',
+        reason: [
+          'Vol. 3 (Em breve): cirurgia ortognática, ATM e reconstrução avançada.',
+          'Vol. 3 (Próximamente): cirugía ortognática, ATM y reconstrucción avanzada.',
+          'Vol. 3 (Coming soon): orthognathic surgery, TMJ, and advanced reconstruction.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'revisao-provas',
+    icon: 'bolt',
+    theme: 'protese',
+    label: ['Revisão & Provas', 'Repaso y Exámenes', 'Review & Exams'],
+    headline: [
+      'Condense semanas de leitura pesada em mapas visuais de alta retenção antes de provas e concursos.',
+      'Condensa semanas de lectura pesada en mapas visuales de alta retención antes de exámenes.',
+      'Condense weeks of heavy reading into high-retention visual maps before boards and exams.'
+    ],
+    recommendations: [
+      {
+        productId: 'endodontia-vol-1',
+        reason: [
+          '+120 pranchas + 50 Mapas de Bolso para revisão ativa rápida no celular.',
+          '+120 láminas + 50 Mapas de Bolsillo para repaso activo rápido en el móvil.',
+          '120+ plates + 50 Pocket Maps built for fast active recall on your phone.'
+        ]
+      },
+      {
+        productId: 'buco-vol-1',
+        reason: [
+          '120 temas em página dupla para fixar anatomia, anestesia e técnica cirúrgica.',
+          '120 temas en doble página para fijar anatomía, anestesia y técnica quirúrgica.',
+          '120 double-page spreads to lock in anatomy, anesthesia, and surgical technique.'
+        ]
+      },
+      {
+        productId: 'buco-vol-2',
+        reason: [
+          '120 pranchas de trauma facial, acessos e espaços fasciais muito cobrados em residências.',
+          '120 láminas de trauma facial, accesos y espacios fasciales muy evaluados en residencias.',
+          '120 plates covering facial trauma, approaches, and fascial spaces heavily tested in boards.'
+        ]
+      }
+    ]
   }
 ];
 
@@ -402,51 +916,51 @@ const upcoming = [
     icon: 'spark',
     theme: 'endodontia',
     name: ['Dentística', 'Operatoria dental', 'Operative dentistry'],
-    focus: ['Restaurações estéticas e adesão', 'Restauraciones estéticas y adhesión', 'Esthetic restorations & adhesion']
+    focus: ['Restaurações estéticas, estratificação e adesão', 'Restauraciones estéticas, estratificación y adhesión', 'Esthetic restorations, layering & adhesion']
   },
   {
     id: 'periodontia',
     icon: 'layers',
     theme: 'cirurgia',
     name: ['Periodontia', 'Periodoncia', 'Periodontics'],
-    focus: ['Tecidos periodontais e raspagem', 'Tejidos periodontales y raspado', 'Periodontal tissues & scaling']
+    focus: ['Tecidos periodontais, classificação e cirurgia plástica', 'Tejidos periodontales, clasificación y cirugía plástica', 'Periodontal tissues, staging & plastic surgery']
   },
   {
     id: 'radiologia',
     icon: 'eye',
     theme: 'protese',
     name: ['Radiologia', 'Radiología', 'Dental radiology'],
-    focus: ['Interpretação radiográfica e achados', 'Interpretación radiográfica y hallazgos', 'Radiographic interpretation & findings']
+    focus: ['Interpretação radiográfica, TCFC e achados', 'Interpretación radiográfica, CBCT y hallazgos', 'Radiographic interpretation, CBCT & findings']
   },
   {
     id: 'ortodontia',
     icon: 'grid',
     theme: 'odontopediatria',
     name: ['Ortodontia', 'Ortodoncia', 'Orthodontics'],
-    focus: ['Oclusão, cefalometria e movimentação', 'Oclusión, cefalometría y movimiento', 'Occlusion, cephalometrics & movement']
+    focus: ['Oclusão, cefalometria e biomecânica visual', 'Oclusión, cefalometría y biomecánica visual', 'Occlusion, cephalometrics & visual biomechanics']
   }
 ];
 
 const suggestionChips = [
+  ['Bucomaxilo Vol. 3', 'Maxilofacial Vol. 3', 'OMFS Vol. 3'],
   ['Dentística', 'Operatoria dental', 'Operative dentistry'],
   ['Periodontia', 'Periodoncia', 'Periodontics'],
   ['Radiologia', 'Radiología', 'Dental radiology'],
   ['Ortodontia', 'Ortodoncia', 'Orthodontics'],
-  ['Anestesiologia', 'Anestesiología', 'Anesthesiology'],
-  ['Estomatologia', 'Estomatología', 'Oral medicine']
+  ['Anestesiologia', 'Anestesiología', 'Anesthesiology']
 ];
 
 const faqItems = [
   {
     q: [
-      'Como recebo o acesso após adquirir um material?',
-      '¿Cómo recibo el acceso después de adquirir un material?',
-      'How do I receive access after purchasing a material?'
+      'Como funciona o portal da OdontoLibrary?',
+      '¿Cómo funciona el portal de OdontoLibrary?',
+      'How does the OdontoLibrary portal work?'
     ],
     a: [
-      'Assim que a compra é confirmada na Hotmart, você recebe o acesso automaticamente no e-mail cadastrado e pode abrir seu material de imediato.',
-      'En cuanto se confirma la compra en Hotmart, recibes el acceso automáticamente en tu correo electrónico y puedes abrir tu material de inmediato.',
-      'As soon as your purchase is confirmed on Hotmart, access is sent automatically to your email so you can open your material right away.'
+      'Aqui você navega por todas as especialidades, compara os volumes de cada área e escolhe a obra ideal. Ao clicar em um infoproduto, você vai direto para a página oficial da oferta com amostras interativas, bônus e compra segura.',
+      'Aquí navegas por todas las especialidades, comparas los volúmenes de cada área y eliges la obra ideal. Al pulsar en un producto, vas directo a su página oficial con muestras interactivas, bonos y compra segura.',
+      'Here you browse every specialty, compare volumes within each discipline, and pick the edition you need. Clicking any title takes you directly to its official offer page with interactive previews, bonuses, and secure checkout.'
     ]
   },
   {
@@ -456,9 +970,21 @@ const faqItems = [
       'Can I study on my phone, tablet, and computer?'
     ],
     a: [
-      'Sim. Tanto o site quanto os materiais digitais foram pensados para leitura confortável em telas pequenas e grandes, com zoom detalhado nas pranchas.',
-      'Sí. Tanto el sitio como los materiales digitales están pensados para una lectura cómoda en pantallas pequeñas y grandes, con zoom detallado en las láminas.',
-      'Yes. Both the site and digital volumes are built for comfortable reading on small and large screens, with crisp zoom on every plate.'
+      'Sim. Todos os atlas e guias da OdontoLibrary são digitais em alta resolução, pensados para leitura confortável e zoom nítido no celular, iPad/tablet ou computador.',
+      'Sí. Todos los atlas y guías de OdontoLibrary son digitales en alta resolución, pensados para una lectura cómoda y zoom nítido en móvil, tableta u ordenador.',
+      'Yes. Every OdontoLibrary atlas and guide is delivered in high-resolution digital format built for crisp zoom and comfortable reading on phone, tablet, or desktop.'
+    ]
+  },
+  {
+    q: [
+      'Preciso comprar o Volume 1 antes do Volume 2 em Bucomaxilofacial?',
+      '¿Necesito comprar el Volumen 1 antes del Volumen 2 en Maxilofacial?',
+      'Do I need Volume 1 before Volume 2 in Oral & Maxillofacial Surgery?'
+    ],
+    a: [
+      'Não obrigatoriamente. O Vol. 1 foca em anatomia cirúrgica e cirurgia ambulatorial, enquanto o Vol. 2 foca em trauma facial, acessos cirúrgicos e ambiente hospitalar. Eles se complementam, mas podem ser adquiridos separadamente.',
+      'No obligatoriamente. El Vol. 1 se enfoca en anatomía quirúrgica y cirugía ambulatoria, mientras que el Vol. 2 aborda trauma facial, accesos quirúrgicos y manejo hospitalario. Se complementan, pero pueden adquirirse por separado.',
+      'Not necessarily. Vol. 1 focuses on surgical anatomy and outpatient procedures, while Vol. 2 focuses on facial trauma, surgical approaches, and hospital care. They complement each other and can be purchased independently.'
     ]
   },
   {
@@ -468,33 +994,21 @@ const faqItems = [
       'Which languages are the materials available in?'
     ],
     a: [
-      'A interface da OdontoLibrary funciona em português, espanhol e inglês, e cada volume indica claramente o idioma do conteúdo (como PT-BR ou ES) na amostra e nos detalhes.',
-      'La interfaz de OdontoLibrary funciona en portugués, español e inglés, y cada volumen indica claramente el idioma del contenido (como PT-BR o ES) en la muestra y en los detalles.',
-      'The OdontoLibrary interface works in Portuguese, Spanish, and English, and each title clearly shows its edition language (such as PT-BR or ES) in the details and sample.'
+      'O portal detecta seu idioma automaticamente (PT, ES ou EN), e cada volume exibe claramente os idiomas disponíveis na sua ficha — como Endodontia (PT, ES e EN) e Bucomaxilofacial Vol. 1 (PT e EN).',
+      'El portal detecta tu idioma automáticamente (PT, ES o EN), y cada volumen muestra claramente los idiomas disponibles en su ficha — como Endodoncia (PT, ES y EN) y Maxilofacial Vol. 1 (PT y EN).',
+      'The portal automatically detects your language (PT, ES, or EN), and each edition clearly lists its available languages — such as Endodontics (PT, ES, EN) and OMFS Vol. 1 (PT, EN).'
     ]
   },
   {
     q: [
-      'Posso comprar uma especialidade separada ou o combo completo?',
-      '¿Puedo comprar una especialidad por separado o el combo completo?',
-      'Can I buy a single specialty or the complete bundle?'
+      'O Combo OdontoLibrary Completo já está disponível?',
+      '¿El Combo OdontoLibrary Completo ya está disponible?',
+      'Is the Full OdontoLibrary Bundle available yet?'
     ],
     a: [
-      'Você escolhe livremente: pode adquirir apenas o volume avulso da especialidade que precisa agora ou optar pelo Combo Acervo Completo com condição especial.',
-      'Tú eliges libremente: puedes adquirir solo el volumen individual de la especialidad que necesitas ahora u optar por el Combo Biblioteca Completa con condición especial.',
-      'You can choose either way: buy only the individual specialty title you need today or pick the Full Library Bundle with a special offer.'
-    ]
-  },
-  {
-    q: [
-      'Como funciona a função "Meus livros"?',
-      '¿Cómo funciona la función "Mis libros"?',
-      'How does the "My books" feature work?'
-    ],
-    a: [
-      'Ao clicar no ícone de marcador de qualquer material, ele fica salvo na sua estante local dentro deste navegador para você consultar e abrir amostras rapidamente sempre que voltar.',
-      'Al pulsar el icono de marcador de cualquier material, queda guardado en tu estantería local dentro de este navegador para consultar y abrir muestras rápidamente cada vez que vuelvas.',
-      'Clicking the bookmark icon on any title saves it to your local shelf in this browser so you can revisit and open samples quickly whenever you return.'
+      'O Combo Completo está em construção. Por enquanto você pode adquirir qualquer volume ou coleção individualmente pela página de cada especialidade e deixar seu e-mail para ser avisado quando o combo abrir.',
+      'El Combo Completo está en construcción. Mientras tanto puedes adquirir cualquier volumen o colección individualmente desde cada especialidad y dejar tu correo para recibir aviso cuando abra.',
+      'The Full Bundle is currently under construction. In the meantime, you can get any individual volume or specialty set and leave your email to be notified when the full bundle opens.'
     ]
   }
 ];

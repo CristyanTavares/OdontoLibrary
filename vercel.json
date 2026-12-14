@@ -4,7 +4,6 @@
   "buildCommand": null,
   "outputDirectory": "public",
   "cleanUrls": true,
-  "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
@@ -16,11 +15,11 @@
       ]
     },
     {
-      "source": "/assets/art/(.*)",
+      "source": "/assets/(capas|art|amostras)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },
@@ -38,5 +37,15 @@
       ]
     }
   ],
-  "rewrites": []
+  "redirects": [],
+  "rewrites": [
+    {
+      "source": "/especialidades/:slug",
+      "destination": "/especialidade.html"
+    },
+    {
+      "source": "/especialidades/:slug/",
+      "destination": "/especialidade.html"
+    }
+  ]
 }

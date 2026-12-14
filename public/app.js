@@ -1,1028 +1,924 @@
-'use strict';
 (() => {
-  const $ = selector => document.querySelector(selector);
-  const root = document.documentElement;
-  const panel = $('#panel');
-  const content = $('#panel-content');
-  const heading = $('#panel-title');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-  const escapeHtml = str => String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  'use strict';
 
-  const store = {
-    available: true,
-    read(key, fallback) {
-      try { return JSON.parse(localStorage.getItem('odonto.' + key)) ?? fallback; }
-      catch { this.available = false; return fallback; }
-    },
-    write(key, value) {
-      try { localStorage.setItem('odonto.' + key, JSON.stringify(value)); }
-      catch { this.available = false; }
-    }
+  const O = window.Odonto;
+  if (!O) return;
+
+  const {
+    $, $$, root, store, pageType,
+    escapeHtml, normalizeText,
+    assetUrl, homeUrl, specialtiesUrl, specialtyUrl,
+    t, pick, getLangCode, onLanguageChange,
+    specialtyBySlug, productById, productsBySpecialty, featuredReleases,
+    buildProductCta, bookmarkButton,
+    trackEvent, showToast
+  } = O;
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Ajusta links de navegação estáticos no HTML para funcionar tanto na Vercel quanto em preview .html/file://
+  const syncStaticNavLinks = () => {
+    $$('[data-nav="home"]').forEach(a => { a.href = homeUrl(); });
+    $$('[data-nav="specialties"]').forEach(a => { a.href = specialtiesUrl(); });
+    $$('[data-nav="suggest"]').forEach(a => { a.href = homeUrl('#proximos'); });
   };
 
-  function markIntroSeen() {
-    try {
-      sessionStorage.setItem('odonto.seen', '1');
-      sessionStorage.removeItem('odonto.fromSubpage');
-    } catch {}
-  }
+  // Helper de contagem de volumes ("1 volume" / "3 volumes")
+  const formatVolumesCount = count => `${count} ${t(count === 1 ? 'volumesCountSingle' : 'volumesCountPlural')}`;
 
-  // Rastreamento opcional do Meta Pixel (ativo somente se metaPixelId for preenchido ou fbq já existir).
-  function initMetaPixel() {
-    const pixelId = (siteConfig.metaPixelId || '').trim();
-    if (!pixelId || typeof window.fbq === 'function') return;
-    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
-    try {
-      const f = window;
-      const b = document;
-      const n = f.fbq = function () {
-        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-      };
-      if (!f._fbq) f._fbq = n;
-      n.push = n;
-      n.loaded = true;
-      n.version = '2.0';
-      n.queue = [];
-      const script = b.createElement('script');
-      script.async = true;
-      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-      b.head.appendChild(script);
-      window.fbq('init', pixelId);
-      window.fbq('track', 'PageView');
-    } catch {}
-  }
+  // =========================================================================
+  // PÁGINA 1: HOME (/)
+  // =========================================================================
+  const initHomePage = () => {
+    let activeSlide = 0;
+    let carouselTimer = 0;
+    let carouselPauseUntil = 0;
+    let carouselHover = false;
+    let carouselFocus = false;
+    let carouselVisible = true;
+    const AUTOPLAY_MS = 6500;
 
-  function trackEvent(eventName, params = {}) {
-    try {
-      if (typeof window.fbq !== 'function') return;
-      const standard = ['PageView', 'ViewContent', 'InitiateCheckout', 'Lead', 'Purchase'];
-      window.fbq(standard.includes(eventName) ? 'track' : 'trackCustom', eventName, params);
-    } catch {}
-  }
+    let activeProfileId = profiles[0]?.id || 'graduacao';
 
-  function isHttpUrl(value) {
-    if (!value || typeof value !== 'string') return false;
-    try {
-      const parsed = new URL(value.trim());
-      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-    } catch {
-      return false;
-    }
-  }
+    // --- Especialidades na Home (4 cards linkando para /especialidades/:slug) ---
+    const renderHomeSpecialties = () => {
+      const container = $('#home-specialties-tiles');
+      if (!container) return;
+      const homeOrder = ['endodontia', 'bucomaxilofacial', 'protese', 'odontopediatria'];
+      container.innerHTML = homeOrder.map(slug => {
+        const spec = specialtyBySlug(slug);
+        if (!spec) return '';
+        const count = productsBySpecialty(spec.id).length;
+        const multiTag = count > 1 ? `<em class="tile-count">${escapeHtml(formatVolumesCount(count))}</em>` : '';
+        return `
+          <a class="tile ${escapeHtml(spec.theme)}" href="${escapeHtml(specialtyUrl(spec.slug))}">
+            <img src="${escapeHtml(assetUrl(spec.artImage))}" alt="" loading="lazy">
+            <span>${escapeHtml(pick(spec.shortName || spec.name))}</span>
+            ${multiTag}
+          </a>`;
+      }).join('');
+    };
 
-  // Separação de métricas (Hotmart src + UTMs) preservando query strings existentes.
-  function buildOfferUrl(baseUrl, placement, itemId) {
-    const raw = (baseUrl || '').trim();
-    if (!isHttpUrl(raw)) return raw || '#acesso-completo';
-    const url = new URL(raw);
-    url.searchParams.set('utm_source', siteConfig.utmSource || 'odontolibrary');
-    url.searchParams.set('utm_medium', siteConfig.utmMedium || 'site');
-    url.searchParams.set('utm_campaign', itemId);
-    url.searchParams.set('utm_content', placement);
-    url.searchParams.set('src', `site_${placement}_${itemId}`);
-    return url.toString();
-  }
+    // --- Carrossel de Últimos Lançamentos (Autoplay + Progresso + Controles Manuais Desktop/Mobile) ---
+    const updateCarouselUI = () => {
+      const list = featuredReleases();
+      const total = list.length;
+      const counter = $('#carousel-counter');
+      if (counter && total) {
+        counter.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+      $$('#releases-dots .release-dot').forEach((dot, idx) => {
+        const isCurrent = idx === activeSlide;
+        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+        // Reinicia a barra de progresso animada no dot ativo
+        if (isCurrent) {
+          dot.classList.remove('is-progressing');
+          void dot.offsetWidth;
+          if (!motion.matches && total > 1) dot.classList.add('is-progressing');
+        } else {
+          dot.classList.remove('is-progressing');
+        }
+      });
+    };
 
-  const bookOfferBase = book => (book?.checkoutUrl || '').trim() || (book?.buyUrl || '').trim() || '#acesso-completo';
+    const pauseCarousel = (ms = 10000) => {
+      carouselPauseUntil = Math.max(carouselPauseUntil, Date.now() + ms);
+    };
 
-  function offerLinkMarkup({ baseUrl, placement, itemId, label, className = 'primary with-icon', iconName = 'bag' }) {
-    const href = buildOfferUrl(baseUrl, placement, itemId);
-    const external = isHttpUrl(baseUrl);
-    const attrs = external
-      ? 'target="_blank" rel="noopener noreferrer"'
-      : 'data-offer-placeholder="1"';
-    return `<a class="${className}" href="${escapeHtml(href)}" data-offer-placement="${escapeHtml(placement)}" data-offer-item="${escapeHtml(itemId)}" ${attrs}>${iconName ? icon(iconName) : ''}<span>${escapeHtml(label)}</span></a>`;
-  }
+    const goToSlide = (index, smooth = true) => {
+      const track = $('#releases-track');
+      const total = featuredReleases().length;
+      if (!track || !total) return;
+      activeSlide = ((index % total) + total) % total;
+      track.scrollTo({
+        left: activeSlide * track.clientWidth,
+        behavior: smooth && !motion.matches ? 'smooth' : 'auto'
+      });
+      updateCarouselUI();
+    };
 
-  // Toast acessível para links placeholder e avisos sutis.
-  let toastTimer;
-  function showToast(message) {
-    const toast = $('#toast');
-    if (!toast) return;
-    clearTimeout(toastTimer);
-    toast.textContent = message;
-    toast.hidden = false;
-    toastTimer = setTimeout(() => { toast.hidden = true; }, 4400);
-  }
+    const startCarouselAutoplay = () => {
+      clearInterval(carouselTimer);
+      if (motion.matches || featuredReleases().length < 2) return;
+      carouselTimer = setInterval(() => {
+        const panel = $('#panel');
+        if (
+          motion.matches ||
+          (panel && panel.open) ||
+          document.hidden ||
+          carouselHover ||
+          carouselFocus ||
+          !carouselVisible ||
+          root.classList.contains('opening') ||
+          Date.now() < carouselPauseUntil
+        ) return;
+        goToSlide(activeSlide + 1, true);
+      }, AUTOPLAY_MS);
+    };
 
-  const persisted = store.read('saved', []);
-  const saved = new Set(Array.isArray(persisted) ? persisted : []);
-  let language = 0;
-  const t = key => copy[key]?.[language] ?? copy[key]?.[0] ?? '';
+    const renderReleases = () => {
+      const track = $('#releases-track');
+      const dots = $('#releases-dots');
+      if (!track || !dots) return;
+      const list = featuredReleases();
+      if (activeSlide >= list.length) activeSlide = 0;
 
-  const bookById = id => books.find(book => book.id === id);
-  const bookArtURL = book => `assets/art/especialidades/${encodeURIComponent(book.id)}.webp`;
-  const pageURL = (book, index) => `assets/amostras/${book.id}-${index}.webp`;
-  const featuredBooks = () => books
-    .filter(book => book.release && book.release.featured)
-    .sort((a, b) => (a.release.order ?? 99) - (b.release.order ?? 99));
+      track.innerHTML = list.map((product, index) => {
+        const spec = specialtyBySlug(product.specialtyId);
+        const loadingAttr = index === 0 ? 'eager' : 'lazy';
+        const highlights = (product.highlights || []).map(item =>
+          `<li><svg><use href="#check"/></svg><span>${escapeHtml(pick(item))}</span></li>`
+        ).join('');
 
-  // Estado do carrossel de lançamentos (Seção 2).
-  let activeSlide = 0;
-  let carouselTimer = null;
-  let carouselHover = false;
-  let carouselFocus = false;
-  let carouselVisible = false;
-  let carouselPauseUntil = 0;
-  let carouselScrollRaf = 0;
-  let lastSuggestFeedback = null;
+        const spreads = (product.spreadsByLang && product.spreadsByLang[getLangCode()]) || (Array.isArray(product.spreads) ? product.spreads : []);
+        const spread1 = spreads[0] ? assetUrl(spreads[0]) : '';
+        const spread2 = spreads[1] ? assetUrl(spreads[1]) : '';
+        const coverSrc = assetUrl(product.coverImage);
+        const is3d = product.coverStyle === '3d';
 
-  function formatCounter(index, total) {
-    const pad = n => String(n).padStart(2, '0');
-    return `${pad(index + 1)} / ${pad(total)}`;
-  }
-
-  function updateCarouselUI() {
-    const items = featuredBooks();
-    const total = items.length || 1;
-    activeSlide = Math.max(0, Math.min(activeSlide, total - 1));
-    const counter = $('#carousel-counter');
-    if (counter) counter.textContent = formatCounter(activeSlide, total);
-    document.querySelectorAll('#releases-dots .release-dot').forEach((dot, idx) => {
-      dot.setAttribute('aria-current', idx === activeSlide ? 'true' : 'false');
-    });
-  }
-
-  function goToSlide(index, smooth = true) {
-    const track = $('#releases-track');
-    const items = featuredBooks();
-    if (!track || !items.length) return;
-    const total = items.length;
-    activeSlide = ((index % total) + total) % total;
-    const targetLeft = activeSlide * track.clientWidth;
-    track.scrollTo({ left: targetLeft, behavior: smooth && !motion.matches ? 'smooth' : 'auto' });
-    updateCarouselUI();
-  }
-
-  function stopCarouselAutoplay() {
-    clearInterval(carouselTimer);
-    carouselTimer = null;
-  }
-
-  function startCarouselAutoplay() {
-    stopCarouselAutoplay();
-    if (motion.matches || featuredBooks().length < 2) return;
-    carouselTimer = setInterval(() => {
-      if (motion.matches || panel.open || document.hidden || carouselHover || carouselFocus || !carouselVisible || root.classList.contains('opening')) return;
-      if (Date.now() < carouselPauseUntil) return;
-      goToSlide(activeSlide + 1, true);
-    }, 7500);
-  }
-
-  function renderReleases() {
-    const track = $('#releases-track');
-    const dots = $('#releases-dots');
-    if (!track || !dots) return;
-    const items = featuredBooks();
-    if (!items.length) return;
-    activeSlide = Math.min(activeSlide, items.length - 1);
-
-    track.innerHTML = items.map((book, idx) => {
-      const rel = book.release;
-      const theme = rel.theme || book.id;
-      const page1 = pageURL(book, 1);
-      const page2 = pageURL(book, Math.min(2, book.pages));
-      const loadingAttr = idx === 0 ? 'eager' : 'lazy';
-      const visual = rel.bannerImage
-        ? `<img class="slide-banner" src="${escapeHtml(rel.bannerImage)}" alt="${escapeHtml(book.name[language])}" loading="${loadingAttr}">`
-        : `<div class="collage" aria-hidden="true">
-            <img class="collage-page back" src="${escapeHtml(page2)}" alt="" loading="${loadingAttr}">
-            <img class="collage-page front" src="${escapeHtml(page1)}" alt="" loading="${loadingAttr}">
-            <div class="collage-thumb theme-${escapeHtml(theme)}">
-              <img src="${bookArtURL(book)}" alt="" loading="${loadingAttr}">
-            </div>
+        const visual = `
+          <div class="release-stage ${is3d ? 'is-3d' : 'is-2d'}">
+            ${spread2 ? `<img class="stage-spread spread-back" src="${escapeHtml(spread2)}" alt="" loading="${loadingAttr}">` : ''}
+            ${spread1 ? `<img class="stage-spread spread-mid" src="${escapeHtml(spread1)}" alt="" loading="${loadingAttr}">` : ''}
+            <figure class="stage-cover ${is3d ? 'cover-3d' : 'cover-2d'}">
+              <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(pick(product.name))}" loading="${loadingAttr}">
+            </figure>
           </div>`;
 
-      const highlights = (rel.highlights || []).map(item =>
-        `<li>${icon('check')}<span>${escapeHtml(item[language])}</span></li>`
-      ).join('');
+        const primaryCta = buildProductCta(product, 'carrossel', 'knowOffer', 'primary');
+        const areaLink = spec
+          ? `<a class="secondary with-icon" href="${escapeHtml(specialtyUrl(spec.slug))}"><span>${escapeHtml(t('seeAllInArea'))}</span><svg><use href="#external"/></svg></a>`
+          : '';
 
-      return `
-        <article class="release-slide theme-${escapeHtml(theme)}" role="group" aria-roledescription="slide" aria-label="${idx + 1} ${escapeHtml(t('slideOf'))} ${items.length} · ${escapeHtml(book.name[language])}">
-          <div class="slide-inner">
-            <div class="slide-copy">
-              <div class="slide-meta">
-                <span class="slide-badge">${escapeHtml(rel.badge[language])}</span>
-                <span class="slide-lang">${escapeHtml(book.lang)}</span>
-                <span class="slide-area">${escapeHtml(t(book.id))}</span>
+        return `
+          <article class="release-slide theme-${escapeHtml(product.theme)}" data-slide-index="${index}">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <div class="slide-meta">
+                  <span class="slide-badge">${escapeHtml(pick(product.releaseBadge))}</span>
+                  <span class="slide-lang">${escapeHtml(pick(product.volumeLabel))}</span>
+                  <span class="slide-lang">${escapeHtml((product.languagesAvailable || ['PT-BR']).join(' · '))}</span>
+                  ${spec ? `<span class="slide-area">${escapeHtml(pick(spec.name))}</span>` : ''}
+                </div>
+                <h3 class="slide-title">${escapeHtml(pick(product.name))}</h3>
+                <p class="slide-pitch">${escapeHtml(pick(product.pitch))}</p>
+                <ul class="slide-highlights">${highlights}</ul>
+                <div class="slide-actions">
+                  ${primaryCta}
+                  ${areaLink}
+                </div>
               </div>
-              <h3 class="slide-title">${escapeHtml(book.name[language])}</h3>
-              <p class="slide-pitch">${escapeHtml(rel.pitch[language])}</p>
-              <ul class="slide-highlights">${highlights}</ul>
-              <div class="slide-actions">
-                ${offerLinkMarkup({
-                  baseUrl: bookOfferBase(book),
-                  placement: 'carrossel',
-                  itemId: book.id,
-                  label: t('buy'),
-                  className: 'primary with-icon',
-                  iconName: 'bag'
-                })}
-                <button type="button" class="secondary with-icon" data-action="sample" data-id="${escapeHtml(book.id)}">${icon('book')}<span>${escapeHtml(t('preview'))}</span></button>
+              <div class="slide-visual">${visual}</div>
+            </div>
+          </article>`;
+      }).join('');
+
+      dots.innerHTML = list.map((product, index) => `
+        <button type="button" class="release-dot" data-slide="${index}" aria-current="${index === activeSlide ? 'true' : 'false'}"
+          aria-label="${escapeHtml(`${t('goToSlide')} ${index + 1}: ${pick(product.name)}`)}"></button>`).join('');
+
+      requestAnimationFrame(() => goToSlide(activeSlide, false));
+      startCarouselAutoplay();
+    };
+
+    // --- Seletor Rápido por Perfil (substitui Trilhas) ---
+    const renderProfileSelector = () => {
+      const tabsEl = $('#profile-tabs');
+      const panelEl = $('#profile-panel');
+      if (!tabsEl || !panelEl) return;
+
+      const activeProfile = profiles.find(p => p.id === activeProfileId) || profiles[0];
+      if (!activeProfile) return;
+      activeProfileId = activeProfile.id;
+
+      tabsEl.innerHTML = profiles.map(profile => {
+        const selected = profile.id === activeProfileId;
+        return `
+          <button type="button" class="profile-tab tone-${escapeHtml(profile.theme)}" role="tab"
+            id="tab-${escapeHtml(profile.id)}"
+            aria-selected="${selected}"
+            aria-controls="profile-panel"
+            data-profile="${escapeHtml(profile.id)}">
+            <span class="profile-tab-icon"><svg><use href="#${escapeHtml(profile.icon)}"/></svg></span>
+            <span>${escapeHtml(pick(profile.label))}</span>
+          </button>`;
+      }).join('');
+
+      const cardsHtml = activeProfile.recommendations.map(rec => {
+        const product = productById(rec.productId);
+        if (!product) return '';
+        const spec = specialtyBySlug(product.specialtyId);
+        const isUpcoming = product.status === 'upcoming';
+        const cta = buildProductCta(product, `perfil_${activeProfile.id}`, 'knowOffer', 'primary');
+
+        return `
+          <article class="profile-card ${isUpcoming ? 'is-upcoming' : ''}">
+            <div class="profile-card-visual theme-${escapeHtml(product.theme)}">
+              <div class="profile-card-badges">
+                <span class="pill-volume">${escapeHtml(pick(product.volumeLabel))}</span>
+                ${isUpcoming ? `<span class="pill-soon">${escapeHtml(t('comingSoon'))}</span>` : ''}
+              </div>
+              <img class="profile-cover ${product.coverStyle === '3d' ? 'is-3d' : 'is-2d'}"
+                src="${escapeHtml(assetUrl(product.coverImage))}" alt="${escapeHtml(pick(product.name))}" loading="eager" decoding="async">
+            </div>
+            <div class="profile-card-body">
+              ${spec ? `<a class="profile-card-area" href="${escapeHtml(specialtyUrl(spec.slug))}">${escapeHtml(pick(spec.name))}</a>` : ''}
+              <h3>${escapeHtml(pick(product.name))}</h3>
+              <p class="profile-card-reason">${escapeHtml(pick(rec.reason))}</p>
+              <div class="profile-card-actions">
+                ${cta}
+                ${bookmarkButton(product)}
               </div>
             </div>
-            <div class="slide-visual">${visual}</div>
-          </div>
-        </article>`;
-    }).join('');
+          </article>`;
+      }).join('');
 
-    dots.innerHTML = items.map((book, idx) =>
-      `<button type="button" class="release-dot" data-slide="${idx}" aria-current="${idx === activeSlide ? 'true' : 'false'}" aria-label="${escapeHtml(t('goToSlide'))} ${idx + 1}: ${escapeHtml(t(book.id))}"></button>`
-    ).join('');
-
-    updateCarouselUI();
-    requestAnimationFrame(() => goToSlide(activeSlide, false));
-  }
-
-  // Seção 4: Trilhas por objetivo de estudo.
-  function renderTracks() {
-    const container = $('#tracks-grid');
-    if (!container) return;
-    container.innerHTML = tracks.map(track => {
-      const primaryBook = bookById(track.primaryBookId) || books[0];
-      const recommended = track.bookIds.map(id => bookById(id)).filter(Boolean);
-      const bookButtons = recommended.map(book => `
-        <button type="button" class="track-book" data-action="details" data-id="${escapeHtml(book.id)}">
-          <img src="${bookArtURL(book)}" alt="" loading="lazy">
-          <span>
-            <strong>${escapeHtml(t(book.id))}</strong>
-            <small>${escapeHtml(book.name[language])}</small>
-          </span>
-          ${icon('arrow')}
-        </button>`).join('');
-
-      return `
-        <article class="track-card">
-          <span class="track-step tone-${escapeHtml(track.theme)}">${escapeHtml(track.step[language])}</span>
-          <h3>${escapeHtml(track.title[language])}</h3>
-          <p class="track-desc">${escapeHtml(track.description[language])}</p>
-          <p class="track-label">${escapeHtml(t('recommendedBooks'))}</p>
-          <div class="track-books">${bookButtons}</div>
-          <div class="track-actions">
-            ${offerLinkMarkup({
-              baseUrl: bookOfferBase(primaryBook),
-              placement: 'trilha',
-              itemId: track.id,
-              label: t('trackBuyCta'),
-              className: 'primary with-icon',
-              iconName: 'bag'
-            })}
-            <button type="button" class="secondary with-icon" data-action="sample" data-id="${escapeHtml(primaryBook.id)}">${icon('book')}<span>${escapeHtml(t('trackSampleCta'))}</span></button>
-          </div>
-        </article>`;
-    }).join('');
-  }
-
-  // Seção 5: Roadmap + Chips de sugestão rápida.
-  function renderUpcoming() {
-    const grid = $('#upcoming-grid');
-    if (!grid) return;
-    grid.innerHTML = upcoming.map(item => `
-      <article class="upcoming-card theme-${escapeHtml(item.theme)}">
-        <div class="upcoming-top">
-          <span class="upcoming-icon" aria-hidden="true">${icon(item.icon)}</span>
-          <span class="status-pill">${escapeHtml(t('inProduction'))}</span>
+      panelEl.setAttribute('aria-labelledby', `tab-${activeProfile.id}`);
+      panelEl.innerHTML = `
+        <div class="profile-summary">
+          <p class="profile-summary-label">${escapeHtml(t('profileRecommendedLabel'))}</p>
+          <p class="profile-summary-headline">${escapeHtml(pick(activeProfile.headline))}</p>
         </div>
-        <h3>${escapeHtml(item.name[language])}</h3>
-        <p>${escapeHtml(item.focus[language])}</p>
-      </article>`).join('');
-  }
-
-  function syncChipPressed() {
-    const topicInput = $('#suggest-topic');
-    const val = (topicInput?.value || '').trim().toLowerCase();
-    document.querySelectorAll('#suggest-chips .chip').forEach(chip => {
-      chip.setAttribute('aria-pressed', chip.textContent.trim().toLowerCase() === val ? 'true' : 'false');
-    });
-  }
-
-  function renderSuggestChips() {
-    const wrap = $('#suggest-chips');
-    if (!wrap) return;
-    wrap.innerHTML = suggestionChips.map((chip, idx) =>
-      `<button type="button" class="chip" data-chip="${idx}" aria-pressed="false">${escapeHtml(chip[language])}</button>`
-    ).join('');
-    syncChipPressed();
-  }
-
-  // Seção 6: FAQ (atualiza textos preservando estado aberto/fechado de cada <details>).
-  function renderFaq() {
-    const list = $('#faq-list');
-    if (!list) return;
-    const existing = Array.from(list.querySelectorAll('details.faq-item'));
-    if (existing.length === faqItems.length) {
-      faqItems.forEach((item, idx) => {
-        const summarySpan = existing[idx].querySelector('summary span');
-        const answer = existing[idx].querySelector('p');
-        if (summarySpan) summarySpan.textContent = item.q[language];
-        if (answer) answer.textContent = item.a[language];
-      });
-      return;
-    }
-    list.innerHTML = faqItems.map(item => `
-      <details class="faq-item">
-        <summary><span>${escapeHtml(item.q[language])}</span>${icon('down')}</summary>
-        <p>${escapeHtml(item.a[language])}</p>
-      </details>`).join('');
-  }
-
-  // Sincroniza links configuráveis de siteConfig (Combo, Área de Membros e links institucionais).
-  function syncConfigLinks() {
-    const comboCta = $('#combo-cta');
-    if (comboCta) {
-      const base = (siteConfig.bundleUrl || '').trim() || '#oferta-combo';
-      const external = isHttpUrl(base);
-      comboCta.href = buildOfferUrl(base, 'combo', 'acervo-completo');
-      if (external) {
-        comboCta.target = '_blank';
-        comboCta.rel = 'noopener noreferrer';
-        comboCta.removeAttribute('data-offer-placeholder');
-      } else {
-        comboCta.removeAttribute('target');
-        comboCta.removeAttribute('rel');
-        comboCta.setAttribute('data-offer-placeholder', '1');
-      }
-    }
-
-    const memberLink = $('#footer-member-link');
-    if (memberLink) {
-      const memberUrl = (siteConfig.memberAreaUrl || '').trim();
-      if (isHttpUrl(memberUrl)) {
-        memberLink.href = memberUrl;
-        memberLink.hidden = false;
-      } else {
-        memberLink.hidden = true;
-      }
-    }
-
-    document.querySelectorAll('[data-site-link]').forEach(link => {
-      const key = link.dataset.siteLink;
-      const target = (siteConfig.links?.[key] || '').trim();
-      if (target) {
-        link.href = target;
-        link.removeAttribute('data-soon-link');
-        if (isHttpUrl(target)) {
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-        } else {
-          link.removeAttribute('target');
-          link.removeAttribute('rel');
-        }
-      } else {
-        link.href = '#' + key;
-        link.removeAttribute('target');
-        link.removeAttribute('rel');
-        link.setAttribute('data-soon-link', '1');
-      }
-    });
-  }
-
-  function setLanguage(locale) {
-    language = Math.max(0, languages.indexOf(locale));
-    locale = languages[language];
-    root.lang = locale === 'pt' ? 'pt-BR' : locale;
-    $('#locale').textContent = locale.toUpperCase();
-    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
-    for (const [key, attr] of [['aria', 'aria-label'], ['alt', 'alt'], ['placeholder', 'placeholder']]) {
-      document.querySelectorAll('[data-' + key + ']').forEach(el => el.setAttribute(attr, t(el.dataset[key])));
-    }
-    document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === locale)));
-    const ogLocale = document.querySelector('meta[property="og:locale"]');
-    if (ogLocale) ogLocale.setAttribute('content', locale === 'pt' ? 'pt_BR' : locale === 'es' ? 'es_ES' : 'en_US');
-    document.title = 'OdontoLibrary — ' + t('tag');
-    store.write('language', locale);
-
-    renderReleases();
-    renderTracks();
-    renderUpcoming();
-    renderSuggestChips();
-    renderFaq();
-    syncConfigLinks();
-    const feedbackEl = $('#suggest-feedback');
-    if (lastSuggestFeedback && feedbackEl && !feedbackEl.hidden) {
-      renderSuggestFeedback(lastSuggestFeedback.type, lastSuggestFeedback.key, lastSuggestFeedback.topic);
-    }
-    if (panel.open) renderPanel();
-  }
-
-  initMetaPixel();
-  setLanguage(store.read('language', 'pt'));
-
-  // Abertura animada: instantes correspondem aos quadros da abertura original, a 30 fps.
-  const strokes = [2, 4, 6, 7, 10, 12, 14, 15, 18, 20, 21, 24, 26, 28, 31];
-  const wave = $('#wave');
-  let frame, timer, waiting, imageURL, take = 0;
-
-  function finish() {
-    cancelAnimationFrame(frame);
-    clearTimeout(timer);
-    clearTimeout(waiting);
-    clearTimeout(window.introFailSafe);
-    wave.onload = wave.onerror = null;
-    if (imageURL) URL.revokeObjectURL(imageURL);
-    imageURL = null;
-    root.classList.remove('opening', 'playing', 'rising');
-    $('#page').inert = false;
-    markIntroSeen();
-  }
-
-  function play(replay = false) {
-    finish();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    if (motion.matches && !replay) return;
-    markIntroSeen();
-    root.classList.add('opening');
-    $('#page').inert = true;
-    const text = t('greeting');
-    const typed = $('#typed');
-    $('#measure').textContent = text;
-    typed.textContent = '';
-    const run = ++take;
-    let started = false;
-    const start = () => {
-      if (started || !root.classList.contains('opening')) return;
-      started = true;
-      root.classList.add('playing');
-      const startTime = performance.now();
-      const step = now => {
-        const elapsed = now - startTime;
-        const count = strokes.filter(x => elapsed >= x * 1000 / 30).length;
-        const length = Math.round(count * text.length / strokes.length);
-        if (length !== typed.textContent.length) typed.textContent = text.slice(0, length);
-        if (elapsed < 1433) frame = requestAnimationFrame(step);
-        else {
-          root.classList.add('rising');
-          timer = setTimeout(finish, 715);
-        }
-      };
-      frame = requestAnimationFrame(step);
+        <div class="profile-grid">${cardsHtml}</div>`;
     };
-    wave.onerror = () => {
-      wave.onerror = null;
-      wave.src = 'assets/art/aceno-inicio.webp';
-      start();
+
+    // --- Próximos lançamentos + chips de sugestão + FAQ ---
+    const renderUpcomingAndFaq = () => {
+      const upGrid = $('#upcoming-grid');
+      if (upGrid) {
+        upGrid.innerHTML = upcoming.map(item => `
+          <article class="upcoming-card theme-${escapeHtml(item.theme)}">
+            <div class="upcoming-top">
+              <span class="upcoming-icon"><svg><use href="#${escapeHtml(item.icon)}"/></svg></span>
+              <span class="status-pill">${escapeHtml(t('inProduction'))}</span>
+            </div>
+            <h3>${escapeHtml(pick(item.name))}</h3>
+            <p>${escapeHtml(pick(item.focus))}</p>
+          </article>`).join('');
+      }
+
+      const chipsBox = $('#suggest-chips');
+      const topicInput = $('#suggest-topic');
+      if (chipsBox) {
+        const currentVal = normalizeText(topicInput?.value.trim() || '');
+        chipsBox.innerHTML = suggestionChips.map(tuple => {
+          const label = pick(tuple);
+          const pressed = currentVal && normalizeText(label) === currentVal;
+          return `<button type="button" class="chip" data-chip="${escapeHtml(label)}" aria-pressed="${pressed}">${escapeHtml(label)}</button>`;
+        }).join('');
+      }
+
+      const faqBox = $('#faq-list');
+      if (faqBox) {
+        const openStates = $$('#faq-list details').map(d => d.open);
+        faqBox.innerHTML = faqItems.map((item, idx) => `
+          <details class="faq-item"${openStates[idx] ? ' open' : ''}>
+            <summary><span>${escapeHtml(pick(item.q))}</span><svg><use href="#down"/></svg></summary>
+            <p>${escapeHtml(pick(item.a))}</p>
+          </details>`).join('');
+      }
     };
-    waiting = setTimeout(() => {
-      if (!started) {
-        wave.src = 'assets/art/aceno-inicio.webp';
-        start();
+
+    // --- Formulário de Sugestões / Lista de Espera ---
+    const bindSuggestionForm = () => {
+      const form = $('#suggest-form');
+      const topicInput = $('#suggest-topic');
+      const emailInput = $('#suggest-email');
+      const feedbackEl = $('#suggest-feedback');
+      if (!form || !topicInput || !emailInput || !feedbackEl) return;
+
+      // Pré-preenche se veio de outra página clicando em "Avise-me no lançamento"
+      const urlTopic = new URLSearchParams(location.search).get('topic');
+      if (urlTopic && !topicInput.value) {
+        topicInput.value = urlTopic.trim();
       }
-    }, 1850);
-    if (location.protocol === 'file:') {
-      wave.onload = start;
-      wave.src = 'assets/art/aceno.webp' + (replay ? '?replay=' + run : '');
-    } else {
-      window.waveDownload ??= fetch('assets/art/aceno.webp').then(r => r.ok ? r.blob() : null).catch(() => null);
-      window.waveDownload.then(blob => {
-        if (run !== take || started || !root.classList.contains('opening')) return;
-        if (!blob) return start();
-        imageURL = URL.createObjectURL(blob);
-        wave.onload = start;
-        wave.src = imageURL;
-      });
-    }
-  }
 
-  $('#intro').addEventListener('click', finish);
-  motion.addEventListener?.('change', () => {
-    finish();
-    if (motion.matches) stopCarouselAutoplay();
-    else startCarouselAutoplay();
-  });
-  if (root.classList.contains('opening')) play();
-
-  // Controles do carrossel de lançamentos.
-  const releasesSection = $('#lancamentos');
-  const releasesTrack = $('#releases-track');
-  if (releasesSection && releasesTrack) {
-    releasesSection.addEventListener('mouseenter', () => { carouselHover = true; });
-    releasesSection.addEventListener('mouseleave', () => { carouselHover = false; });
-    releasesSection.addEventListener('focusin', () => { carouselFocus = true; });
-    releasesSection.addEventListener('focusout', e => {
-      if (!releasesSection.contains(e.relatedTarget)) carouselFocus = false;
-    });
-    releasesTrack.addEventListener('pointerdown', () => { carouselPauseUntil = Date.now() + 12000; }, { passive: true });
-    releasesTrack.addEventListener('touchstart', () => { carouselPauseUntil = Date.now() + 12000; }, { passive: true });
-    releasesTrack.addEventListener('scroll', () => {
-      if (carouselScrollRaf) return;
-      carouselScrollRaf = requestAnimationFrame(() => {
-        carouselScrollRaf = 0;
-        const width = releasesTrack.clientWidth;
-        if (!width) return;
-        const nextIdx = Math.round(releasesTrack.scrollLeft / width);
-        if (nextIdx !== activeSlide) {
-          activeSlide = nextIdx;
-          updateCarouselUI();
+      const showFeedback = (message, isError = false, topicText = '') => {
+        feedbackEl.className = `suggest-feedback ${isError ? 'is-error' : 'is-success'}`;
+        let extra = '';
+        const rawWa = String(siteConfig.suggestionWhatsapp || '').trim();
+        if (!isError && rawWa) {
+          const text = encodeURIComponent(`${t('suggestWhatsappText')} ${topicText}`);
+          const waHref = /^https?:\/\//i.test(rawWa)
+            ? `${rawWa}${rawWa.includes('?') ? '&' : '?'}text=${text}`
+            : `https://wa.me/${rawWa.replace(/\D/g, '')}?text=${text}`;
+          extra = `<a class="whatsapp-btn" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('suggestWhatsappCta'))}</a>`;
         }
-      });
-    }, { passive: true });
-    releasesSection.addEventListener('keydown', event => {
-      if (panel.open) return;
-      if (event.key === 'ArrowLeft') { event.preventDefault(); carouselPauseUntil = Date.now() + 10000; goToSlide(activeSlide - 1, true); }
-      else if (event.key === 'ArrowRight') { event.preventDefault(); carouselPauseUntil = Date.now() + 10000; goToSlide(activeSlide + 1, true); }
-      else if (event.key === 'Home') { event.preventDefault(); carouselPauseUntil = Date.now() + 10000; goToSlide(0, true); }
-      else if (event.key === 'End') { event.preventDefault(); carouselPauseUntil = Date.now() + 10000; goToSlide(featuredBooks().length - 1, true); }
-    });
-    window.addEventListener('resize', () => goToSlide(activeSlide, false), { passive: true });
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        carouselVisible = entries.some(entry => entry.isIntersecting);
-      }, { threshold: 0.35 });
-      io.observe(releasesSection);
-    } else {
-      carouselVisible = true;
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopCarouselAutoplay();
-      else startCarouselAutoplay();
-    });
-    startCarouselAutoplay();
-  }
-
-  // Seção 5: Formulário de sugestão de especialidade/tema.
-  const suggestForm = $('#suggest-form');
-  const suggestTopic = $('#suggest-topic');
-  const suggestEmail = $('#suggest-email');
-  const suggestFeedback = $('#suggest-feedback');
-  const suggestSubmit = $('#suggest-submit');
-
-  function buildWhatsappUrl(topic) {
-    const raw = (siteConfig.suggestionWhatsapp || '').trim();
-    if (!raw) return '';
-    const text = encodeURIComponent(`${t('suggestWhatsappText')} ${topic}`);
-    if (isHttpUrl(raw)) {
-      const url = new URL(raw);
-      url.searchParams.set('text', `${t('suggestWhatsappText')} ${topic}`);
-      return url.toString();
-    }
-    const digits = raw.replace(/\D/g, '');
-    return digits ? `https://wa.me/${digits}?text=${text}` : '';
-  }
-
-  function renderSuggestFeedback(type, messageKey, topic = '') {
-    if (!suggestFeedback) return;
-    lastSuggestFeedback = { type, key: messageKey, topic };
-    const message = t(messageKey);
-    suggestFeedback.className = 'suggest-feedback ' + (type === 'error' ? 'is-error' : 'is-success');
-    const waUrl = type !== 'error' && topic ? buildWhatsappUrl(topic) : '';
-    suggestFeedback.innerHTML = `<span>${escapeHtml(message)}</span>` + (waUrl
-      ? `<a class="whatsapp-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">${icon('external')}<span>${escapeHtml(t('suggestWhatsappCta'))}</span></a>`
-      : '');
-    suggestFeedback.hidden = false;
-  }
-
-  if (suggestTopic) {
-    suggestTopic.addEventListener('input', () => {
-      syncChipPressed();
-      if (suggestFeedback && suggestFeedback.classList.contains('is-error')) {
-        suggestFeedback.hidden = true;
-        lastSuggestFeedback = null;
-      }
-    });
-  }
-
-  if (suggestForm) {
-    suggestForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const topic = (suggestTopic?.value || '').trim();
-      const email = (suggestEmail?.value || '').trim();
-      if (!topic) {
-        renderSuggestFeedback('error', 'suggestErrorEmpty');
-        suggestTopic?.focus();
-        return;
-      }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        renderSuggestFeedback('error', 'suggestErrorEmail');
-        suggestEmail?.focus();
-        return;
-      }
-
-      const payload = {
-        topic,
-        email,
-        language: languages[language],
-        source: siteConfig.utmSource || 'odontolibrary',
-        createdAt: new Date().toISOString()
+        feedbackEl.innerHTML = `<span>${escapeHtml(message)}</span>${extra}`;
+        feedbackEl.hidden = false;
       };
 
-      const savedSuggestions = store.read('suggestions', []);
-      const list = Array.isArray(savedSuggestions) ? savedSuggestions : [];
-      list.push(payload);
-      store.write('suggestions', list.slice(-30));
-      trackEvent('Lead', { content_name: 'specialty_suggestion', topic });
-
-      const endpoint = (siteConfig.suggestionEndpoint || '').trim();
-      if (isHttpUrl(endpoint)) {
-        const labelEl = suggestSubmit?.querySelector('[data-t]');
-        if (suggestSubmit) suggestSubmit.disabled = true;
-        if (labelEl) labelEl.textContent = t('suggestSending');
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          suggestForm.reset();
-          syncChipPressed();
-          renderSuggestFeedback('success', 'suggestSuccessRemote', topic);
-        } catch {
-          renderSuggestFeedback('success', 'suggestErrorRemote', topic);
-        } finally {
-          if (suggestSubmit) suggestSubmit.disabled = false;
-          if (labelEl) labelEl.textContent = t('suggestSubmit');
-        }
-      } else {
-        suggestForm.reset();
-        syncChipPressed();
-        renderSuggestFeedback('success', 'suggestSuccessLocal', topic);
-      }
-    });
-  }
-
-  // Acervo e leitor. Uma única caixa de diálogo mantém o foco e o histórico local.
-  let stack = [];
-  let cleanupDrag = null;
-  const current = () => stack.at(-1);
-  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  const action = (name, label, id = '', style = 'primary with-icon') =>
-    `<button class="${style}" data-action="${name}" data-id="${id}">${label}</button>`;
-
-  function mark(book, large = false) {
-    const active = saved.has(book.id);
-    return `<button class="${large ? 'save with-icon' : 'icon-btn saved-mark'}" data-action="mark" data-id="${book.id}" aria-pressed="${active}" aria-label="${active ? t('remove') : t('save')} · ${escapeHtml(book.name[language])}">
-      ${icon('bookmark')}${large ? escapeHtml(t(active ? 'added' : 'save')) : ''}</button>`;
-  }
-
-  function results() {
-    const { name, query } = current();
-    const words = normalize(query).split(/\s+/);
-    const filtered = books.filter(book => {
-      if (name === 'saved') return saved.has(book.id);
-      const haystack = normalize([t(book.id), ...book.name, ...book.topic, book.terms].join(' '));
-      return words.every(word => haystack.includes(word));
-    });
-    $('#results').innerHTML = filtered.map(book => `
-      <div class="item">
-        <button class="item-info" data-action="details" data-id="${book.id}">
-          <img src="${bookArtURL(book)}" alt="">
-          <span><strong>${escapeHtml(t(book.id))}</strong><small>${escapeHtml(book.name[language])} · ${escapeHtml(book.lang)}</small></span>
-        </button>${mark(book)}
-      </div>`).join('') || `<div class="empty"><p>${escapeHtml(t(name === 'saved' ? 'empty' : 'noMatches'))}</p>
-        ${action('catalog', escapeHtml(t('explore')))}</div>`;
-  }
-
-  function detachReaderDrag() {
-    if (cleanupDrag) {
-      cleanupDrag();
-      cleanupDrag = null;
-    }
-  }
-
-  function bindReaderPaper(paper) {
-    detachReaderDrag();
-    if (!paper) return;
-    let dragging = false;
-    let moved = false;
-    let suppressClick = false;
-    let startX = 0;
-    let startY = 0;
-    let startLeft = 0;
-    let startTop = 0;
-
-    const onMouseDown = e => {
-      if (e.button !== 0 || !paper.classList.contains('zoom')) return;
-      e.preventDefault();
-      dragging = true;
-      moved = false;
-      startX = e.clientX;
-      startY = e.clientY;
-      startLeft = paper.scrollLeft;
-      startTop = paper.scrollTop;
-      paper.classList.add('dragging');
-    };
-
-    const onMouseMove = e => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (!moved && Math.hypot(dx, dy) > 6) moved = true;
-      if (moved) {
-        paper.scrollLeft = startLeft - dx;
-        paper.scrollTop = startTop - dy;
-      }
-    };
-
-    const stopDrag = () => {
-      if (!dragging) return;
-      dragging = false;
-      paper.classList.remove('dragging');
-      if (moved) {
-        suppressClick = true;
-        setTimeout(() => { suppressClick = false; }, 0);
-      }
-    };
-
-    const onClick = e => {
-      if (suppressClick) {
-        suppressClick = false;
-        return;
-      }
-      zoom(e);
-    };
-
-    paper.addEventListener('mousedown', onMouseDown);
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseup', stopDrag);
-    window.addEventListener('blur', stopDrag);
-    paper.addEventListener('click', onClick);
-
-    cleanupDrag = () => {
-      paper.removeEventListener('mousedown', onMouseDown);
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mouseup', stopDrag);
-      window.removeEventListener('blur', stopDrag);
-      paper.removeEventListener('click', onClick);
-    };
-  }
-
-  function openPanel(name, id) {
-    if (current()?.name === 'catalog' && name === 'catalog') stack.pop();
-    stack.push({ name, id, query: '', page: 1 });
-    renderPanel();
-    if (!panel.open) panel.showModal();
-    if (name === 'details' || name === 'sample') {
-      const book = bookById(id);
-      if (book) {
-        trackEvent('ViewContent', {
-          content_ids: [book.id],
-          content_name: book.name[0],
-          content_type: name === 'sample' ? 'sample' : 'product',
-          placement: name === 'sample' ? 'amostra' : 'detalhes'
+      const syncChipsState = () => {
+        const val = normalizeText(topicInput.value.trim());
+        $$('#suggest-chips .chip').forEach(chip => {
+          chip.setAttribute('aria-pressed', String(Boolean(val) && normalizeText(chip.dataset.chip) === val));
         });
-      }
-    }
-    if (name === 'search') $('#query').focus();
-    else heading.focus({ preventScroll: true });
-  }
+      };
 
-  function renderPanel() {
-    detachReaderDrag();
-    const { name, id, query, page } = current();
-    const book = bookById(id);
-    const list = name === 'catalog' || name === 'search' || name === 'saved';
-    panel.classList.toggle('reader', name === 'sample');
-    $('#previous').hidden = stack.length < 2;
-    heading.textContent = name === 'menu' ? 'OdontoLibrary'
-      : name === 'guide' ? t('help')
-      : name === 'details' ? t(id)
-      : name === 'sample' ? t(id) + ' · ' + book.lang
-      : t(name);
-    content.scrollTop = 0;
+      topicInput.addEventListener('input', syncChipsState);
 
-    if (list) {
-      const field = `<label class="search-box">${icon('search')}<input type="search" id="query" autocomplete="off" aria-label="${escapeHtml(t('search'))}" placeholder="${escapeHtml(t('search'))}"></label>`;
-      content.innerHTML = (name === 'saved' ? `<p class="compact">${escapeHtml(t(store.available ? 'inBrowser' : 'inMemory'))}</p>` : field)
-        + '<div id="results" class="items" aria-live="polite"></div>';
-      if ($('#query')) {
-        $('#query').value = query;
-        $('#query').oninput = e => { current().query = e.target.value; results(); };
-      }
-      results();
-    } else if (name === 'menu') {
-      content.innerHTML = `<nav class="listing">
-        <a href="#inicio" data-action="close">${escapeHtml(t('home'))}</a>
-        ${action('catalog', escapeHtml(t('catalog')), '', '')}
-        <a href="#especialidades" data-action="close">${escapeHtml(t('areas'))}</a>
-        <a href="#lancamentos" data-action="close">${escapeHtml(t('releases'))}</a>
-        <a href="#trilhas" data-action="close">${escapeHtml(t('tracksNav'))}</a>
-        <a href="#acesso-completo" data-action="close">${escapeHtml(t('fullAccessNav'))}</a>
-        ${['saved', 'about', 'replay'].map(key => action(key, escapeHtml(t(key)), '', '')).join('')}
-        </nav>
-        <label class="locale-select">${escapeHtml(t('language'))}
-          <select id="language"><option value="pt">Português</option><option value="es">Español</option><option value="en">English</option></select>
-        </label>`;
-      $('#language').value = languages[language];
-      $('#language').onchange = e => { setLanguage(e.target.value); $('#language').focus(); };
-    } else if (name === 'about') {
-      content.innerHTML = `<p>${escapeHtml(t('description'))}</p><div class="button-row">${action('catalog', escapeHtml(t('explore')))}${action('replay', escapeHtml(t('replay')), '', 'save')}</div>`;
-    } else if (name === 'guide') {
-      content.innerHTML = `<p>${escapeHtml(t('choose'))}</p><div class="listing">${books.map(item =>
-        action('details', `<div>${escapeHtml(item.topic[language])}<span>${escapeHtml(t(item.id))}</span></div>${icon('arrow')}`, item.id, '')).join('')}</div>`;
-    } else if (name === 'details') {
-      // .preview-strip permanece não clicável conforme regra do projeto.
-      content.innerHTML = `<div class="preview-strip">${Array.from({ length: book.pages }, (_, i) =>
-        `<img alt="" src="${pageURL(book, i + 1)}">`).join('')}</div>
-        <p class="tag">${escapeHtml(t('sampleLanguage'))} · ${escapeHtml(book.lang)}</p>
-        <h3>${escapeHtml(book.name[language])}</h3><p>${escapeHtml(book.topic[language])}</p>
-        <div class="button-row">
-          ${offerLinkMarkup({
-            baseUrl: bookOfferBase(book),
-            placement: 'detalhes',
-            itemId: book.id,
-            label: t('buy'),
-            className: 'primary with-icon',
-            iconName: 'bag'
-          })}
-          ${action('sample', icon('book') + `<span>${escapeHtml(t('preview'))}</span>`, id, 'secondary with-icon')}
-          ${mark(book, true)}
-        </div>`;
-    } else if (name === 'sample') {
-      const isLast = page === book.pages;
-      content.innerHTML = `<div class="paper" tabindex="0" role="region" aria-label="${escapeHtml(t('preview'))}">
-          <img src="${pageURL(book, page)}" alt="${escapeHtml(book.name[language])} · ${escapeHtml(t('page'))} ${page}" draggable="false">
-        </div>
-        <div class="reader-control${isLast ? ' is-final' : ''}">
-          <div class="reader-pager">
-            <button class="icon-btn" data-action="prev" aria-label="${escapeHtml(t('prev'))}" ${page === 1 ? 'disabled' : ''}>${icon('back')}</button>
-            <span aria-live="polite">${page} / ${book.pages}</span>
-            <button class="icon-btn" data-action="next" aria-label="${escapeHtml(t('next'))}" ${page === book.pages ? 'disabled' : ''}>${icon('arrow')}</button>
-            <button class="icon-btn" data-action="zoom" aria-label="${escapeHtml(t('zoom'))}" aria-pressed="false">${icon('plus')}</button>
-          </div>
-          ${offerLinkMarkup({
-            baseUrl: bookOfferBase(book),
-            placement: 'amostra',
-            itemId: book.id,
-            label: isLast ? t('buyLastPage') : t('buy'),
-            className: `reader-buy with-icon${isLast ? ' is-final' : ''}`,
-            iconName: 'bag'
-          })}
-        </div>`;
-      bindReaderPaper($('.paper'));
-    }
-  }
-
-  function zoom(event) {
-    const paper = $('.paper');
-    if (!paper) return;
-    const img = paper.querySelector('img');
-    const box = img.getBoundingClientRect();
-    const ratio = img.naturalWidth / img.naturalHeight || .707;
-    const height = Math.min(box.height, box.width / ratio);
-    const x = event ? .5 + (event.clientX - box.x - box.width / 2) / (height * ratio) : .5;
-    const y = event ? .5 + (event.clientY - box.y - box.height / 2) / height : .5;
-    const enlarged = paper.classList.toggle('zoom');
-    paper.classList.remove('dragging');
-    $('[data-action="zoom"]').setAttribute('aria-pressed', String(enlarged));
-    if (enlarged) {
-      paper.scrollLeft = x * img.offsetWidth - paper.clientWidth / 2;
-      paper.scrollTop = y * img.offsetHeight - paper.clientHeight / 2;
-    }
-  }
-
-  function turn(direction) {
-    const item = current();
-    const next = item.page + direction;
-    if (next < 1 || next > bookById(item.id).pages) return;
-    item.page = next;
-    renderPanel();
-    const target = direction > 0 ? 'next' : 'prev';
-    const btn = $('[data-action="' + target + '"]');
-    (btn.disabled ? heading : btn).focus({ preventScroll: true });
-  }
-
-  function toggleMark(id, button) {
-    saved.has(id) ? saved.delete(id) : saved.add(id);
-    store.write('saved', Array.from(saved));
-    if (current().name === 'saved') { results(); heading.focus(); return; }
-    button.outerHTML = mark(bookById(id), current().name === 'details');
-    $('[data-action="mark"][data-id="' + id + '"]').focus({ preventScroll: true });
-  }
-
-  function closeMenus(except) {
-    document.querySelectorAll('[data-menu]').forEach(button => {
-      if (button === except) return;
-      button.setAttribute('aria-expanded', 'false');
-      document.getElementById(button.dataset.menu).hidden = true;
-    });
-  }
-
-  function closePanel() {
-    detachReaderDrag();
-    if (panel.open) panel.close();
-    stack = [];
-  }
-
-  function previousPanel() {
-    if (stack.length < 2) return closePanel();
-    stack.pop();
-    renderPanel();
-    heading.focus({ preventScroll: true });
-  }
-
-  document.addEventListener('click', event => {
-    const trigger = event.target.closest('[data-menu]');
-    closeMenus(trigger);
-    if (trigger) {
-      const menu = document.getElementById(trigger.dataset.menu);
-      trigger.setAttribute('aria-expanded', String(menu.hidden));
-      menu.hidden = !menu.hidden;
-      return;
-    }
-
-    const locale = event.target.closest('[data-lang]');
-    if (locale) return setLanguage(locale.dataset.lang);
-
-    // Logotipo da Home rola suavemente para o topo sem repetir a abertura.
-    const brandHome = event.target.closest('a.brand[href="#inicio"]');
-    if (brandHome) {
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: motion.matches ? 'auto' : 'smooth' });
-      return;
-    }
-
-    const carouselDir = event.target.closest('[data-carousel]');
-    if (carouselDir) {
-      carouselPauseUntil = Date.now() + 10000;
-      goToSlide(activeSlide + (carouselDir.dataset.carousel === 'next' ? 1 : -1), true);
-      return;
-    }
-
-    const slideDot = event.target.closest('[data-slide]');
-    if (slideDot) {
-      carouselPauseUntil = Date.now() + 10000;
-      goToSlide(Number(slideDot.dataset.slide), true);
-      return;
-    }
-
-    const chipBtn = event.target.closest('[data-chip]');
-    if (chipBtn && suggestTopic) {
-      const text = chipBtn.textContent.trim();
-      const same = suggestTopic.value.trim().toLowerCase() === text.toLowerCase();
-      suggestTopic.value = same ? '' : text;
-      syncChipPressed();
-      if (suggestFeedback && suggestFeedback.classList.contains('is-error')) {
-        suggestFeedback.hidden = true;
-        lastSuggestFeedback = null;
-      }
-      suggestTopic.focus();
-      return;
-    }
-
-    const offerLink = event.target.closest('[data-offer-placement]');
-    if (offerLink) {
-      const placement = offerLink.dataset.offerPlacement;
-      const itemId = offerLink.dataset.offerItem || 'material';
-      trackEvent('InitiateCheckout', { content_ids: [itemId], content_name: itemId, placement });
-      if (offerLink.hasAttribute('data-offer-placeholder')) {
+      form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (panel.open) closePanel();
-        if (placement !== 'combo') {
-          $('#acesso-completo')?.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth' });
-          showToast(t('offerPlaceholderNotice'));
+        const topic = topicInput.value.trim();
+        const email = emailInput.value.trim();
+        if (!topic) {
+          showFeedback(t('suggestErrorEmpty'), true);
+          topicInput.focus();
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showFeedback(t('suggestErrorEmail'), true);
+          emailInput.focus();
+          return;
+        }
+
+        const payload = { topic, email, language: getLangCode(), createdAt: new Date().toISOString() };
+        try {
+          const list = JSON.parse(store.get('odonto.suggestions') || '[]');
+          list.push(payload);
+          store.set('odonto.suggestions', JSON.stringify(list.slice(-30)));
+        } catch {}
+
+        trackEvent('Lead', { content_name: 'specialty_suggestion', topic });
+
+        const endpoint = String(siteConfig.suggestionEndpoint || '').trim();
+        if (endpoint) {
+          const submitBtn = $('button[type="submit"]', form);
+          const span = submitBtn ? $('span', submitBtn) : null;
+          if (submitBtn) submitBtn.disabled = true;
+          if (span) span.textContent = t('suggestSending');
+          try {
+            const resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            showFeedback(t('suggestSuccessRemote'), false, topic);
+          } catch {
+            showFeedback(t('suggestErrorRemote'), false, topic);
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (span) span.textContent = t('suggestSubmit');
+          }
         } else {
-          showToast(t('offerComboNotice'));
+          showFeedback(t('suggestSuccessLocal'), false, topic);
+        }
+
+        topicInput.value = '';
+        emailInput.value = '';
+        syncChipsState();
+      });
+    };
+
+    // --- Abertura animada multi-páginas ---
+    const initIntro = () => {
+      const intro = $('#intro');
+      const wave = $('#wave');
+      const page = $('#page');
+      if (!intro || !wave || !page) return;
+
+      const typed = $('#typed');
+      const measure = $('#measure');
+      const waveStatic = assetUrl('/assets/art/aceno-inicio.webp');
+      const waveAnimated = assetUrl('/assets/art/aceno.webp');
+
+      let run = 0;
+      let timers = [];
+      let waveBlobUrl = '';
+
+      const clearTimers = () => {
+        timers.forEach(clearTimeout);
+        timers = [];
+        clearTimeout(window.introFailSafe);
+      };
+
+      const finishIntro = () => {
+        run++;
+        clearTimers();
+        root.classList.remove('opening', 'playing', 'rising');
+        wave.src = waveStatic;
+      };
+
+      const playIntro = (replay = false) => {
+        run++;
+        const current = run;
+        clearTimers();
+        if (motion.matches && !replay) return finishIntro();
+
+        store.set('odonto.seen', '1', sessionStorage);
+        store.remove('odonto.fromSubpage', sessionStorage);
+
+        const greeting = t('greeting');
+        if (measure) measure.textContent = greeting;
+        if (typed) typed.textContent = '';
+
+        root.classList.remove('playing', 'rising');
+        root.classList.add('opening');
+        wave.src = waveStatic;
+
+        const reveal = () => {
+          if (current !== run) return;
+          root.classList.add('playing');
+          const chars = [...greeting];
+          const step = Math.round(780 / Math.max(chars.length, 1));
+          chars.forEach((_, idx) => {
+            timers.push(setTimeout(() => {
+              if (current === run && typed) typed.textContent = chars.slice(0, idx + 1).join('');
+            }, 90 + idx * step));
+          });
+          timers.push(setTimeout(() => {
+            if (current === run) root.classList.add('rising');
+          }, 1900));
+          timers.push(setTimeout(() => {
+            if (current === run) finishIntro();
+          }, 2680));
+        };
+
+        const startAnimated = src => {
+          if (current !== run) return;
+          wave.onload = () => { wave.onload = null; reveal(); };
+          wave.onerror = () => { wave.onerror = null; reveal(); };
+          wave.src = src;
+        };
+
+        if (location.protocol === 'file:') {
+          startAnimated(waveAnimated + (replay ? '?r=' + current : ''));
+        } else {
+          window.waveDownload ??= fetch(waveAnimated).then(r => r.ok ? r.blob() : null).catch(() => null);
+          Promise.race([window.waveDownload, new Promise(resolve => setTimeout(() => resolve(null), 900))])
+            .then(blob => {
+              if (current !== run) return;
+              if (blob) {
+                if (waveBlobUrl) URL.revokeObjectURL(waveBlobUrl);
+                waveBlobUrl = URL.createObjectURL(blob);
+                startAnimated(waveBlobUrl);
+              } else {
+                startAnimated(waveAnimated + (replay ? '?r=' + current : ''));
+              }
+            });
+        }
+      };
+
+      intro.addEventListener('click', finishIntro);
+      if (root.classList.contains('opening')) playIntro(false);
+
+      document.addEventListener('click', event => {
+        const replayBtn = event.target.closest('[data-action="replay"]');
+        if (replayBtn) {
+          O.closePanel();
+          playIntro(true);
+        }
+      });
+    };
+
+    // --- Listeners da Home ---
+    const track = $('#releases-track');
+    const releasesSection = $('#lancamentos');
+    if (track && releasesSection) {
+      let scrollRaf = 0;
+      track.addEventListener('pointerdown', () => pauseCarousel(12000), { passive: true });
+      track.addEventListener('touchstart', () => pauseCarousel(12000), { passive: true });
+      track.addEventListener('scroll', () => {
+        cancelAnimationFrame(scrollRaf);
+        scrollRaf = requestAnimationFrame(() => {
+          if (!track.clientWidth) return;
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          const total = featuredReleases().length;
+          if (idx !== activeSlide && idx >= 0 && idx < total) {
+            activeSlide = idx;
+            updateCarouselUI();
+          }
+        });
+      }, { passive: true });
+
+      releasesSection.addEventListener('mouseenter', () => { carouselHover = true; });
+      releasesSection.addEventListener('mouseleave', () => { carouselHover = false; });
+      releasesSection.addEventListener('focusin', () => { carouselFocus = true; });
+      releasesSection.addEventListener('focusout', event => {
+        if (!releasesSection.contains(event.relatedTarget)) carouselFocus = false;
+      });
+      releasesSection.addEventListener('keydown', event => {
+        if ($('#panel')?.open) return;
+        if (event.key === 'ArrowRight') { event.preventDefault(); pauseCarousel(10000); goToSlide(activeSlide + 1, true); }
+        else if (event.key === 'ArrowLeft') { event.preventDefault(); pauseCarousel(10000); goToSlide(activeSlide - 1, true); }
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          carouselVisible = entries[0]?.isIntersecting ?? true;
+        }, { threshold: 0.25 }).observe(releasesSection);
+      }
+      window.addEventListener('resize', () => goToSlide(activeSlide, false), { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearInterval(carouselTimer);
+        else startCarouselAutoplay();
+      });
+    }
+
+    document.addEventListener('click', event => {
+      const arrow = event.target.closest('[data-carousel]');
+      if (arrow) {
+        pauseCarousel(10000);
+        goToSlide(activeSlide + (arrow.dataset.carousel === 'next' ? 1 : -1), true);
+        return;
+      }
+      const dot = event.target.closest('[data-slide]');
+      if (dot) {
+        pauseCarousel(10000);
+        goToSlide(Number(dot.dataset.slide), true);
+        return;
+      }
+      const profileTab = event.target.closest('[data-profile]');
+      if (profileTab) {
+        activeProfileId = profileTab.dataset.profile;
+        renderProfileSelector();
+        return;
+      }
+      const chip = event.target.closest('[data-chip]');
+      if (chip) {
+        const input = $('#suggest-topic');
+        if (input) {
+          input.value = chip.dataset.chip;
+          input.dispatchEvent(new Event('input'));
+          input.focus();
         }
       }
-      return;
+    });
+
+    const renderHome = () => {
+      syncStaticNavLinks();
+      renderHomeSpecialties();
+      renderReleases();
+      renderProfileSelector();
+      renderUpcomingAndFaq();
+    };
+
+    bindSuggestionForm();
+    renderHome();
+    initIntro();
+    onLanguageChange(renderHome);
+  };
+
+  // =========================================================================
+  // PÁGINA 2: TODAS AS ESPECIALIDADES (/especialidades)
+  // =========================================================================
+  const initSpecialtiesPage = () => {
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    const renderCatalog = () => {
+      syncStaticNavLinks();
+      document.title = `${t('catalogPageTitle')} — OdontoLibrary`;
+
+      const query = normalizeText(searchTerm.trim());
+      const matchesSection = $('#catalog-search-matches');
+      const matchesGrid = $('#matching-products-grid');
+      const activeBand = $('#active-specialties-band');
+      const activeGrid = $('#specialties-catalog-grid');
+      const upcomingBand = $('#upcoming-specialties-band');
+      const upcomingGrid = $('#specialties-upcoming-grid');
+
+      // Resultados de volumes individuais quando há texto buscado
+      if (matchesSection && matchesGrid) {
+        if (query) {
+          const matchedProducts = products.filter(product => {
+            const spec = specialtyBySlug(product.specialtyId);
+            const hay = normalizeText([
+              pick(product.name), pick(product.subtitle), pick(product.volumeLabel),
+              product.terms, spec ? pick(spec.name) : '', spec ? spec.terms : ''
+            ].join(' '));
+            return hay.includes(query);
+          });
+          matchesSection.hidden = matchedProducts.length === 0;
+          matchesGrid.innerHTML = matchedProducts.map(product => {
+            const spec = specialtyBySlug(product.specialtyId);
+            const isUpcoming = product.status === 'upcoming';
+            const cta = buildProductCta(product, 'busca_especialidades', 'knowOffer', 'primary');
+            return `
+              <article class="profile-card ${isUpcoming ? 'is-upcoming' : ''}">
+                <div class="profile-card-visual theme-${escapeHtml(product.theme)}">
+                  <div class="profile-card-badges">
+                    <span class="pill-volume">${escapeHtml(pick(product.volumeLabel))}</span>
+                    ${isUpcoming ? `<span class="pill-soon">${escapeHtml(t('comingSoon'))}</span>` : ''}
+                  </div>
+                  <img class="profile-cover ${product.coverStyle === '3d' ? 'is-3d' : 'is-2d'}"
+                    src="${escapeHtml(assetUrl(product.coverImage))}" alt="${escapeHtml(pick(product.name))}" loading="lazy">
+                </div>
+                <div class="profile-card-body">
+                  ${spec ? `<a class="profile-card-area" href="${escapeHtml(specialtyUrl(spec.slug))}">${escapeHtml(pick(spec.name))}</a>` : ''}
+                  <h3>${escapeHtml(pick(product.name))}</h3>
+                  <p class="profile-card-reason">${escapeHtml(pick(product.subtitle))}</p>
+                  <div class="profile-card-actions">
+                    ${cta}
+                    ${bookmarkButton(product)}
+                  </div>
+                </div>
+              </article>`;
+          }).join('');
+        } else {
+          matchesSection.hidden = true;
+        }
+      }
+
+      // Especialidades disponíveis
+      if (activeBand && activeGrid) {
+        const showActive = activeFilter === 'all' || activeFilter === 'available';
+        const filteredSpecs = specialties.filter(spec => {
+          if (!query) return true;
+          const areaProducts = productsBySpecialty(spec.id);
+          const hay = normalizeText([
+            pick(spec.name), pick(spec.tagline), pick(spec.description), spec.terms,
+            ...areaProducts.map(p => `${pick(p.name)} ${p.terms}`)
+          ].join(' '));
+          return hay.includes(query);
+        });
+
+        activeBand.hidden = !showActive;
+        if (!filteredSpecs.length) {
+          activeGrid.innerHTML = `<div class="empty-catalog"><p>${escapeHtml(t('noMatches'))}</p></div>`;
+        } else {
+          activeGrid.innerHTML = filteredSpecs.map(spec => {
+            const areaProducts = productsBySpecialty(spec.id);
+            const coverFan = areaProducts.slice(0, 3).map((p, idx) => `
+              <img class="fan-cover fan-pos-${idx} ${p.coverStyle === '3d' ? 'is-3d' : 'is-2d'}"
+                src="${escapeHtml(assetUrl(p.coverImage))}" alt="" loading="lazy">`).join('');
+
+            const volumePills = areaProducts.map(p => `
+              <li class="area-vol-chip ${p.status === 'upcoming' ? 'is-soon' : ''}">
+                <strong>${escapeHtml(pick(p.volumeLabel))}</strong>
+                <span>${escapeHtml(pick(p.stageLabel))}</span>
+                ${p.status === 'upcoming' ? `<em>${escapeHtml(t('comingSoon'))}</em>` : ''}
+              </li>`).join('');
+
+            const statPills = (spec.stats || []).map(st => `<span>${escapeHtml(pick(st))}</span>`).join('');
+
+            return `
+              <article class="specialty-directory-card">
+                <a class="specialty-card-banner theme-${escapeHtml(spec.theme)}" href="${escapeHtml(specialtyUrl(spec.slug))}">
+                  <div class="specialty-banner-top">
+                    <span class="pill-volume">${escapeHtml(formatVolumesCount(areaProducts.length))}</span>
+                  </div>
+                  <div class="specialty-banner-visual">
+                    <img class="specialty-banner-art" src="${escapeHtml(assetUrl(spec.artImage))}" alt="" loading="lazy">
+                    <div class="specialty-cover-fan count-${Math.min(areaProducts.length, 3)}">${coverFan}</div>
+                  </div>
+                </a>
+                <div class="specialty-card-body">
+                  <h2><a href="${escapeHtml(specialtyUrl(spec.slug))}">${escapeHtml(pick(spec.name))}</a></h2>
+                  <p class="specialty-card-tagline">${escapeHtml(pick(spec.tagline))}</p>
+                  <div class="specialty-stats-row">${statPills}</div>
+                  <ul class="area-volumes-list">${volumePills}</ul>
+                  <div class="specialty-card-footer">
+                    <a class="primary with-icon" href="${escapeHtml(specialtyUrl(spec.slug))}">
+                      <span>${escapeHtml(t('seeSpecialtyMaterials'))}</span><svg><use href="#arrow"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </article>`;
+          }).join('');
+        }
+      }
+
+      // Próximas especialidades (em produção)
+      if (upcomingBand && upcomingGrid) {
+        const showUpcoming = activeFilter === 'all' || activeFilter === 'upcoming';
+        const filteredUp = upcoming.filter(item => {
+          if (!query) return true;
+          return normalizeText(`${pick(item.name)} ${pick(item.focus)}`).includes(query);
+        });
+        upcomingBand.hidden = !showUpcoming || !filteredUp.length;
+        upcomingGrid.innerHTML = filteredUp.map(item => `
+          <article class="upcoming-card theme-${escapeHtml(item.theme)}">
+            <div class="upcoming-top">
+              <span class="upcoming-icon"><svg><use href="#${escapeHtml(item.icon)}"/></svg></span>
+              <span class="status-pill">${escapeHtml(t('inProduction'))}</span>
+            </div>
+            <h3>${escapeHtml(pick(item.name))}</h3>
+            <p>${escapeHtml(pick(item.focus))}</p>
+          </article>`).join('');
+      }
+    };
+
+    const searchInput = $('#catalog-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value;
+        renderCatalog();
+      });
     }
 
-    const soonLink = event.target.closest('[data-soon-link]');
-    if (soonLink) {
-      event.preventDefault();
-      showToast(t('linkSoonNotice'));
-      return;
-    }
+    document.addEventListener('click', event => {
+      const pill = event.target.closest('[data-filter]');
+      if (!pill) return;
+      activeFilter = pill.dataset.filter;
+      $$('#catalog-filters [data-filter]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.filter === activeFilter));
+      });
+      renderCatalog();
+    });
 
-    if (event.target === panel) {
-      const r = panel.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closePanel();
-      return;
-    }
+    renderCatalog();
+    onLanguageChange(renderCatalog);
+  };
 
-    const button = event.target.closest('[data-action]');
-    if (!button) return;
-    const { action: name, id } = button.dataset;
-    switch (name) {
-      case 'close': closePanel(); break;
-      case 'replay': closePanel(); play(true); break;
-      case 'mark': toggleMark(id, button); break;
-      case 'back': previousPanel(); break;
-      case 'zoom': zoom(); break;
-      case 'prev': turn(-1); break;
-      case 'next': turn(1); break;
-      default: openPanel(name, id);
-    }
-  });
+  // =========================================================================
+  // PÁGINA 3: PÁGINA ELABORADA DA ESPECIALIDADE (/especialidades/:slug)
+  // =========================================================================
+  const initSpecialtyDetailPage = () => {
+    const resolveCurrentSlug = () => {
+      const fromQuery = new URLSearchParams(location.search).get('area');
+      if (fromQuery) return fromQuery.trim().toLowerCase();
+      const match = location.pathname.match(/\/especialidades\/([^/?#]+)/i);
+      if (match && match[1]) return decodeURIComponent(match[1]).toLowerCase();
+      return '';
+    };
 
-  panel.addEventListener('cancel', event => { event.preventDefault(); previousPanel(); });
-  panel.addEventListener('close', detachReaderDrag);
-  document.addEventListener('focusin', e => { if (!e.target.closest('.menu-wrap')) closeMenus(); });
-  document.addEventListener('keydown', event => {
-    if (root.classList.contains('opening') && ['Escape', 'Enter', ' ', 'Tab'].includes(event.key)) return finish();
-    if (event.key === 'Escape' && !panel.open) {
-      const expanded = $('[data-menu][aria-expanded=true]');
-      closeMenus();
-      expanded?.focus();
-    }
-    if (current()?.name === 'sample' && !$('.paper')?.classList.contains('zoom')) {
-      if (event.key === 'ArrowLeft') turn(-1);
-      if (event.key === 'ArrowRight') turn(1);
-    }
-  });
+    const renderSpecialtyPage = () => {
+      syncStaticNavLinks();
+      const mount = $('#specialty-view');
+      if (!mount) return;
+
+      const slug = resolveCurrentSlug();
+      const spec = specialtyBySlug(slug);
+
+      if (!spec) {
+        document.title = `${t('specialtyNotFoundTitle')} — OdontoLibrary`;
+        mount.innerHTML = `
+          <section class="subpage-hero">
+            <div class="band-inner">
+              <h1 class="subpage-title">${escapeHtml(t('specialtyNotFoundTitle'))}</h1>
+              <p class="band-lead">${escapeHtml(t('specialtyNotFoundLead'))}</p>
+              <div class="offer-actions" style="margin-top:24px">
+                <a class="primary with-icon" href="${escapeHtml(specialtiesUrl())}"><span>${escapeHtml(t('explore'))}</span><svg><use href="#arrow"/></svg></a>
+              </div>
+            </div>
+          </section>`;
+        return;
+      }
+
+      const areaProducts = productsBySpecialty(spec.id);
+      const specName = pick(spec.name);
+      document.title = `${specName} — OdontoLibrary`;
+
+      // Mapa de progressão para séries com 2+ volumes (ex.: Bucomaxilofacial Vol. 1 -> 2 -> 3)
+      const progressionHtml = areaProducts.length > 1 ? `
+        <section class="band band-soft progression-band" aria-labelledby="progression-title">
+          <div class="band-inner">
+            <div class="progression-head">
+              <p class="band-eyebrow">${escapeHtml(t('progressionTitle'))}</p>
+              <h2 id="progression-title">${escapeHtml(specName)} · ${escapeHtml(formatVolumesCount(areaProducts.length))}</h2>
+              <p class="band-lead">${escapeHtml(t('progressionLead'))}</p>
+            </div>
+            <div class="progression-rail">
+              ${areaProducts.map((p, idx) => `
+                <a class="progression-step ${p.status === 'upcoming' ? 'is-soon' : ''}" href="#volume-${escapeHtml(p.id)}">
+                  <div class="progression-step-top">
+                    <span class="step-index">0${idx + 1}</span>
+                    <span class="step-badge ${p.status === 'upcoming' ? 'is-soon' : ''}">${escapeHtml(pick(p.releaseBadge))}</span>
+                  </div>
+                  <strong>${escapeHtml(pick(p.volumeLabel))}</strong>
+                  <p>${escapeHtml(pick(p.stageLabel))}</p>
+                  <span class="step-jump">${escapeHtml(t('knowOffer'))} <svg><use href="#down"/></svg></span>
+                </a>`).join('')}
+            </div>
+          </div>
+        </section>` : '';
+
+      // Vitrines elaboradas de cada infoproduto (SEM leitor de amostras redundante)
+      const showcasesHtml = areaProducts.map(product => {
+        const isUpcoming = product.status === 'upcoming';
+        const is3d = product.coverStyle === '3d';
+        const spreads = (product.spreadsByLang && product.spreadsByLang[getLangCode()]) || (Array.isArray(product.spreads) ? product.spreads : []);
+        const spread1 = spreads[0] ? assetUrl(spreads[0]) : '';
+        const spread2 = spreads[1] ? assetUrl(spreads[1]) : '';
+        const specsHtml = (product.specs || []).map(sp => `<span class="spec-pill">${escapeHtml(pick(sp))}</span>`).join('');
+        const highlightsHtml = (product.highlights || []).map(item =>
+          `<li><svg><use href="#check"/></svg><span>${escapeHtml(pick(item))}</span></li>`
+        ).join('');
+        const cta = buildProductCta(product, `especialidade_${spec.slug}`, 'knowFullOffer', 'primary');
+
+        return `
+          <article id="volume-${escapeHtml(product.id)}" class="showcase-card ${isUpcoming ? 'is-upcoming' : ''}">
+            <div class="showcase-stage theme-${escapeHtml(product.theme)}">
+              <div class="showcase-stage-top">
+                <span class="slide-badge">${escapeHtml(pick(product.volumeLabel))}</span>
+                <span class="slide-lang ${isUpcoming ? 'is-soon-pill' : ''}">${escapeHtml(pick(product.releaseBadge))}</span>
+              </div>
+              <div class="showcase-composition ${is3d ? 'is-3d' : 'is-2d'}">
+                ${spread2 ? `<img class="showcase-spread spread-2" src="${escapeHtml(spread2)}" alt="" loading="lazy">` : ''}
+                ${spread1 ? `<img class="showcase-spread spread-1" src="${escapeHtml(spread1)}" alt="" loading="lazy">` : ''}
+                <figure class="showcase-cover ${is3d ? 'cover-3d' : 'cover-2d'}">
+                  <img src="${escapeHtml(assetUrl(product.coverImage))}" alt="${escapeHtml(pick(product.name))}" loading="lazy">
+                </figure>
+              </div>
+              <div class="showcase-stage-foot">
+                <span>${escapeHtml(t('languagesLabel'))}:</span>
+                <strong>${escapeHtml((product.languagesAvailable || ['PT-BR']).join(' · '))}</strong>
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-head">
+                <div>
+                  <p class="showcase-stage-tag">${escapeHtml(pick(product.stageLabel))}</p>
+                  <h2>${escapeHtml(pick(product.name))}</h2>
+                  <p class="showcase-subtitle">${escapeHtml(pick(product.subtitle))}</p>
+                </div>
+                ${bookmarkButton(product)}
+              </div>
+
+              <p class="showcase-pitch">${escapeHtml(pick(product.pitch))}</p>
+
+              <div class="showcase-specs">${specsHtml}</div>
+
+              <div class="showcase-ideal">
+                <span class="showcase-mini-label">${escapeHtml(t('idealForLabel'))}</span>
+                <p>${escapeHtml(pick(product.idealFor))}</p>
+              </div>
+
+              <div class="showcase-inside">
+                <span class="showcase-mini-label">${escapeHtml(t('insideLabel'))}</span>
+                <ul class="showcase-highlights">${highlightsHtml}</ul>
+              </div>
+
+              ${product.comparisonNote ? `<p class="showcase-note">${escapeHtml(pick(product.comparisonNote))}</p>` : ''}
+
+              <div class="showcase-actions">
+                ${cta}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      // Outras especialidades para navegação contínua
+      const othersHtml = specialties
+        .filter(other => other.id !== spec.id)
+        .map(other => {
+          const count = productsBySpecialty(other.id).length;
+          return `
+            <a class="other-spec-card theme-${escapeHtml(other.theme)}" href="${escapeHtml(specialtyUrl(other.slug))}">
+              <img src="${escapeHtml(assetUrl(other.artImage))}" alt="" loading="lazy">
+              <div>
+                <span class="pill-volume">${escapeHtml(formatVolumesCount(count))}</span>
+                <h3>${escapeHtml(pick(other.name))}</h3>
+                <p>${escapeHtml(pick(other.tagline))}</p>
+              </div>
+              <svg><use href="#arrow"/></svg>
+            </a>`;
+        }).join('');
+
+      mount.innerHTML = `
+        <section class="specialty-hero theme-${escapeHtml(spec.theme)}">
+          <div class="band-inner specialty-hero-grid">
+            <div class="specialty-hero-copy">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="${escapeHtml(homeUrl())}">${escapeHtml(t('breadcrumbHome'))}</a>
+                <span aria-hidden="true">/</span>
+                <a href="${escapeHtml(specialtiesUrl())}">${escapeHtml(t('breadcrumbSpecialties'))}</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">${escapeHtml(specName)}</span>
+              </nav>
+              <h1 class="subpage-title">${escapeHtml(specName)}</h1>
+              <p class="specialty-hero-tagline">${escapeHtml(pick(spec.tagline))}</p>
+              <p class="band-lead">${escapeHtml(pick(spec.description))}</p>
+              <div class="specialty-hero-stats">
+                ${(spec.stats || []).map(st => `<span>${escapeHtml(pick(st))}</span>`).join('')}
+              </div>
+            </div>
+            <div class="specialty-hero-art">
+              <img src="${escapeHtml(assetUrl(spec.artImage))}" alt="">
+            </div>
+          </div>
+        </section>
+
+        ${progressionHtml}
+
+        <section class="band band-white" aria-label="${escapeHtml(specName)}">
+          <div class="band-inner showcase-stack">
+            ${showcasesHtml}
+          </div>
+        </section>
+
+        <section class="band band-soft">
+          <div class="band-inner">
+            <div class="sub-section-head">
+              <div>
+                <h2 class="sub-section-title">${escapeHtml(t('otherSpecialtiesTitle'))}</h2>
+                <p class="band-lead">${escapeHtml(t('otherSpecialtiesLead'))}</p>
+              </div>
+              <a class="secondary with-icon" href="${escapeHtml(specialtiesUrl())}"><span>${escapeHtml(t('all'))}</span><svg><use href="#external"/></svg></a>
+            </div>
+            <div class="other-specs-grid">${othersHtml}</div>
+          </div>
+        </section>`;
+    };
+
+    renderSpecialtyPage();
+    onLanguageChange(renderSpecialtyPage);
+  };
+
+  // Boot por tipo de página
+  if (pageType === 'home') initHomePage();
+  else if (pageType === 'specialties') initSpecialtiesPage();
+  else if (pageType === 'specialty') initSpecialtyDetailPage();
 })();

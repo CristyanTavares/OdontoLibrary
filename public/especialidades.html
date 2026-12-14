@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore todas as especialidades da OdontoLibrary: Bucomaxilofacial, Odontopediatria, Endodontia, Prótese sobre Implantes e próximos lançamentos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Todas as Especialidades — OdontoLibrary">
+  <meta property="og:description" content="Escolha uma especialidade odontológica para explorar os volumes e atlas ilustrados da OdontoLibrary.">
+  <meta property="og:image" content="/assets/art/livro-desktop.webp">
+  <title>Todas as Especialidades — OdontoLibrary</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/marca.svg">
+  <link rel="preload" href="/assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/Poppins_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/content.js"></script>
+  <script defer src="/shared.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body data-page="specialties">
+  <div id="page">
+    <a class="skip-link" href="#conteudo" data-t="skip">Ir ao conteúdo</a>
+    <div id="site-header"></div>
+
+    <main id="conteudo">
+      <section class="subpage-hero" aria-labelledby="catalog-title">
+        <div class="band-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/" data-nav="home" data-t="breadcrumbHome">Início</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" data-t="breadcrumbSpecialties">Especialidades</span>
+          </nav>
+          <p class="band-eyebrow" data-t="catalogPageEyebrow">Acervo OdontoLibrary</p>
+          <h1 id="catalog-title" class="subpage-title" data-t="catalogPageTitle">Todas as especialidades</h1>
+          <p class="band-lead" data-t="catalogPageLead">Escolha uma especialidade abaixo para ver todos os volumes, edições ilustradas e guias práticos disponíveis nessa área.</p>
+
+          <div class="catalog-toolbar">
+            <label class="search-box catalog-search">
+              <svg><use href="#search"/></svg>
+              <input id="catalog-search" type="search" autocomplete="off" placeholder="Busque por especialidade, volume ou tema (ex.: Trauma, Endodontia, Vol. 2...)" data-placeholder="searchPlaceholder">
+            </label>
+            <div class="filter-pills" id="catalog-filters" role="group">
+              <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" data-t="filterAll">Todas</button>
+              <button type="button" class="filter-pill" data-filter="available" aria-pressed="false" data-t="filterAvailable">Disponíveis</button>
+              <button type="button" class="filter-pill" data-filter="upcoming" aria-pressed="false" data-t="filterUpcoming">Em breve</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog-search-matches" class="band band-soft" hidden>
+        <div class="band-inner">
+          <h2 class="sub-section-title" data-t="matchingProductsTitle">Volumes encontrados na busca</h2>
+          <div id="matching-products-grid" class="profile-grid"></div>
+        </div>
+      </section>
+
+      <section id="active-specialties-band" class="band band-white">
+        <div class="band-inner">
+          <h2 class="sub-section-title" data-t="activeAreasTitle">Especialidades disponíveis</h2>
+          <div id="specialties-catalog-grid" class="specialties-catalog-grid"></div>
+        </div>
+      </section>
+
+      <section id="upcoming-specialties-band" class="band band-soft">
+        <div class="band-inner">
+          <div class="sub-section-head">
+            <div>
+              <h2 class="sub-section-title" data-t="upcomingAreasTitle">Em produção na editora</h2>
+              <p class="band-lead" data-t="upcomingLead">Novas especialidades ilustradas e novos volumes já estão em produção para expandir o acervo da OdontoLibrary.</p>
+            </div>
+            <a class="secondary with-icon" href="/#proximos" data-nav="suggest"><svg><use href="#send"/></svg><span data-t="suggestTitle">Sugira o próximo lançamento</span></a>
+          </div>
+          <div id="specialties-upcoming-grid" class="upcoming-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+  </div>
+</body>
+</html>

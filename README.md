@@ -1,133 +1,67 @@
 # OdontoLibrary
 
-Site editorial da **OdontoLibrary** preparado para arquitetura multi-páginas, construído em **HTML, CSS e JavaScript puros** (zero frameworks, zero bundler, zero dependências externas), pronto para prévia local (`http://` ou `file://`) e hospedagem estática na **Vercel**.
+Portal editorial multi-páginas da **OdontoLibrary**, construído em **HTML, CSS e JavaScript puros** (zero frameworks, zero bundler), isolado em `public/` para deploy estático seguro na **Vercel**, com detecção automática de idioma por IP (`/api/geo`) e blindagem de rastreamento para **UTMify + Meta Ads**.
+
+## Arquitetura em 3 camadas
+
+1. **Home (`/`)** — `public/index.html`: abertura animada multi-páginas, hero (`Explorar acervo` → `/especialidades`), grade de especialidades (cada card leva para `/especialidades/<slug>`), carrossel de **Últimos lançamentos** com autoplay + barra de progresso + controles manuais (desktop e mobile), benefícios editoriais, **Seletor Rápido por Perfil** (`Graduação`, `Clínica Geral`, `Cirurgia & Residência`, `Revisão & Provas`), próximas especialidades + formulário de sugestão/aviso, seção **Combo OdontoLibrary** (*Em construção*) e FAQ.
+2. **Todas as Especialidades (`/especialidades`)** — `public/especialidades.html`: catálogo completo das especialidades disponíveis (com leque de capas e contagem de volumes), busca instantânea por especialidade/volume/tema, filtros e especialidades em produção.
+3. **Página da Especialidade (`/especialidades/:slug`)** — `public/especialidade.html` (roteada via `vercel.json`): vitrine editorial elaborada com mapa de progressão entre volumes (ex.: Bucomaxilofacial Vol. 1 → Vol. 2 → Vol. 3 Em breve), composição visual em camadas (mockup 3D/capa + pranchas reais ao fundo), especificações, indicação de perfil e CTA direto para a **LP da oferta**.
 
 ## Estrutura do projeto
 
 | Arquivo / Pasta | Função |
 | --- | --- |
-| `public/index.html` | Home completa: cabeçalho, abertura animada, hero, especialidades, carrossel de lançamentos, benefícios, trilhas, próximos lançamentos + sugestão, acesso completo + FAQ, rodapé e modal do acervo/leitor. |
-| `public/content.js` | Configuração central (`siteConfig`), traduções nos 3 idiomas (`pt`, `es`, `en`), catálogo (`books`), lançamentos, trilhas (`tracks`), roadmap (`upcoming`), chips de sugestão e FAQ (`faqItems`). |
-| `public/styles.css` | Identidade visual (`--ink`, `--blue`, tons pastel), fontes locais Poppins e Inter, sistema de unidades (`--canvas`, `--unit`, `--gutter`, `--phone`), responsividade completa, abertura, carrossel full-bleed, novas seções e leitor com zoom/arraste. |
-| `public/app.js` | Regra multi-páginas da abertura, idioma sincronizado, busca, favoritos locais, carrossel com swipe/teclado/autoplay pausável, arraste (drag-to-pan) no leitor ampliado, formulário de sugestões e rastreamento de ofertas (`buildOfferUrl` e `trackEvent`). |
-| `vercel.json` | Configuração estática da Vercel (`outputDirectory: "public"`, `cleanUrls`, `trailingSlash`, cache imutável de fontes/artes, headers de segurança e `rewrites` prontos para LPs no mesmo domínio). Apenas `public/` é publicado no domínio. |
-| `public/assets/art/` | Avatar animado em WebP, pose inicial e ilustrações do hero. |
-| `public/assets/art/especialidades/` | Imagens transparentes dos cartões e miniaturas do acervo (`<id-do-livro>.webp`) e retrato de “Por onde começar?” (`avatar.webp`). |
-| `public/assets/amostras/` | Páginas reais de amostra em WebP usadas no modal, no leitor e na composição visual do carrossel. |
+| `api/geo.js` | Serverless Function da Vercel que lê `x-vercel-ip-country` e retorna `{ country, lang }` (`pt` / `es` / `en`) sem API externa nem rate limit. |
+| `vercel.json` | Configuração da Vercel (`outputDirectory: "public"`, `cleanUrls: true`, rewrite `/especialidades/:slug` → `/especialidade.html`, cache controlado de assets e espaço pronto para `rewrites` das LPs). |
+| `public/index.html` | Home editorial da OdontoLibrary. |
+| `public/especialidades.html` | Página de todas as especialidades ("Explorar acervo"). |
+| `public/especialidade.html` | Template dinâmico da vitrine elaborada de cada especialidade. |
+| `public/content.js` | Base central: `siteConfig`, `specialties[]`, `products[]`, `profiles[]`, `upcoming[]`, `suggestionChips[]`, `faqItems[]` e `copy` em `PT / ES / EN`. |
+| `public/shared.js` | Núcleo compartilhado: idioma automático por IP (`/api/geo` + override manual), shell (cabeçalho, rodapé, busca global, Meus livros), e blindagem UTMify/Meta Ads (`captureAttribution`, `buildOfferUrl`, `trackEvent`). |
+| `public/app.js` | Controladores da Home (abertura, carrossel com autoplay/progresso, Seletor por Perfil, formulário), `/especialidades` e `/especialidades/:slug`. |
+| `public/styles.css` | Design system responsivo completo (desktop, tablet e mobile). |
+| `public/assets/capas/` | Mockups 3D e capas reais dos produtos (`buco-vol1-3d.webp`, `buco-vol2-3d.webp`, `buco-vol3.webp`, `odontopediatria-vol1-3d.webp`, `endodontia-vol1.webp`, `protese-vol1.webp`). |
+| `public/assets/amostras/` | Pranchas reais usadas apenas como composição visual de palco (o leitor interativo fica exclusivamente nas LPs). |
+| `public/assets/art/` | Avatar animado, ilustrações do hero e artes transparentes de `especialidades/`. |
 | `public/assets/fonts/` | Fontes locais Poppins e Inter (`.woff`) com licenças OFL. |
-| `public/assets/marca.svg` | Símbolo vetorial da marca OdontoLibrary. |
 
-## Seções da Home (`index.html`)
+## Como conectar as LPs de projetos separados (Vercel + Git) sem quebrar UTMify nem Meta Ads
 
-1. **Hero (`#inicio`):** composição dedicada para celular e desktop, com atalhos para o acervo e amostra.
-2. **Especialidades (`#especialidades`):** no desktop, grade equilibrada de **4 colunas** (Endodontia, Cirurgia, Prótese e Odontopediatria) na primeira linha e o card horizontal **"Por onde começar?"** em largura total abaixo; no celular e no tablet em retrato, grade 2×2 preservada.
-3. **Últimos lançamentos (`#lancamentos`):** carrossel hero **full-bleed** (de canto a canto da tela) alimentado dinamicamente por `content.js`, com swipe nativo (`scroll-snap`), setas no desktop, indicadores clicáveis, contador (`01 / 04`), navegação por teclado e composição automática usando a miniatura e duas páginas reais das amostras.
-4. **Como a OdontoLibrary ajuda no estudo (`#beneficios`):** 4 pilares visuais (Aprendizado visual, Consulta rápida, Sua estante pessoal e Conforto em qualquer tela).
-5. **Trilhas por objetivo de estudo (`#trilhas`):** 3 trilhas por momento do curso conectadas diretamente aos livros do acervo e com CTA rastreado.
-6. **Próximos lançamentos (`#proximos`):** roadmap de especialidades em produção + formulário acolhedor com chips rápidos, validação amigável, persistência local (`odonto.suggestions`), suporte a POST JSON e fallback opcional de WhatsApp.
-7. **Acesso completo + FAQ (`#acesso-completo` e `#faq`):** comparativo entre material avulso e Combo Acervo Completo na Hotmart, seguido de 5 perguntas frequentes com `<details>/<summary>` nativos.
-8. **Rodapé (`<footer>`):** estrutura reutilizável para páginas internas futuras, com navegação, botão **Rever abertura**, seletor de idioma sincronizado, link condicional **"Já sou aluno"** e links institucionais configuráveis.
+Cada LP (`endodontia.pt`, `Odontopediatria`, `Bucomaxilofacial`, etc.) continua no seu próprio repositório Git e projeto Vercel independente. Para servi-las sob o **mesmo domínio** (`odontolibrary.com`) preservando cookies first-party (`_fbp`, `_fbc`) e `localStorage` da UTMify:
 
-## Como editar lançamentos, textos e URLs em `content.js`
-
-Toda a gestão editorial e comercial fica concentrada em `content.js`:
-
-1. **Configuração central (`siteConfig`):**
-   - `bundleUrl`: substitua `'#oferta-combo'` pelo link oficial do Combo / Acervo Completo na Hotmart.
-   - `memberAreaUrl`: preencha com a URL da área de membros (ex.: Hotmart Club) para exibir automaticamente o botão **"Já sou aluno"** no rodapé.
-   - `suggestionEndpoint`: preencha com um endpoint que aceite `POST` em JSON (Formspree, Web3Forms ou webhook próprio) para receber as sugestões da Seção 5; se ficar vazio, as sugestões ficam salvas em `localStorage` (`odonto.suggestions`) sem gerar erro.
-   - `suggestionWhatsapp`: preencha com número com DDI (ex.: `'5511999999999'`) ou link `https://wa.me/...` para exibir o botão opcional de envio pelo WhatsApp após sugerir um tema.
-   - `metaPixelId`: preencha com o ID numérico do Meta Pixel quando quiser ativar os eventos da Meta diretamente pelo site.
-   - `links`: configure `contact`, `instagram`, `terms` e `privacy` para o rodapé.
-2. **Livros e carrossel (`books`):**
-   - Preencha `buyUrl` (LP dedicada do livro) e, opcionalmente, `checkoutUrl` (se vazio, o site usa `buyUrl`).
-   - Controle a aparição e a ordem no carrossel em `release.featured` (`true`/`false`) e `release.order` (menor número aparece primeiro).
-   - Se preencher `release.bannerImage`, o slide exibe a arte exclusiva no lugar da colagem automática de amostras.
-   - Todos os textos seguem a ordem `[pt, es, en]`.
-
-## Regra da abertura em site multi-páginas
-
-A abertura animada com a avatar acenando executa **apenas** quando:
-
-1. `prefers-reduced-motion: reduce` **não** está ativo e `location.hash` está vazio; **e**
-2. É a primeira visita da sessão (`!sessionStorage.getItem('odonto.seen')`) **ou** o visitante retornou à Home vindo de outra página interna (`sessionStorage.getItem('odonto.fromSubpage') === '1'`).
-
-Ao iniciar ou finalizar a abertura na Home, o site grava `odonto.seen = '1'` e remove `odonto.fromSubpage` (sempre em `try/catch`). Por isso:
-
-- Recarregar a Home (`F5`) **não** repete a abertura automaticamente.
-- Clicar no logotipo (`.brand`) estando na Home apenas rola suavemente para o topo (`#inicio`).
-- O botão **Rever abertura** continua disponível no menu mobile, no modal **Sobre** e no **rodapé**.
-
-### Convenção para futuras páginas internas
-
-Em qualquer página interna criada no projeto (por exemplo `acervo.html`, `sobre.html`, `termos.html`), inclua esta linha no `<head>` para sinalizar o retorno à Home:
-
-```html
-<script>try{sessionStorage.setItem('odonto.fromSubpage','1')}catch{}</script>
-```
-
-## Separação de métricas (Hotmart + Meta Ads)
-
-Quando `buyUrl`, `checkoutUrl` ou `siteConfig.bundleUrl` contiverem uma URL `http://` ou `https://` válida, a função `buildOfferUrl(baseUrl, placement, itemId)` preserva os parâmetros já existentes na URL e anexa automaticamente:
-
-- `utm_source=odontolibrary`
-- `utm_medium=site`
-- `utm_campaign=<itemId>`
-- `utm_content=<placement>`
-- `src=site_<placement>_<itemId>`
-
-Origens (`placement`) identificadas nos relatórios da Hotmart:
-
-| Placement | Origem na página | Exemplo de `src` |
-| --- | --- | --- |
-| `carrossel` | Botão **Adquirir material** na Seção 2 | `site_carrossel_endodontia` |
-| `detalhes` | Botão **Adquirir material** no modal de detalhes | `site_detalhes_cirurgia` |
-| `amostra` | Botão na barra inferior do leitor de amostras | `site_amostra_protese` |
-| `trilha` | Botão de aquisição nos cards da Seção 4 | `site_trilha_ciclo-basico` |
-| `combo` | Botão **Adquirir acervo completo** na Seção 6 | `site_combo_acervo-completo` |
-
-Enquanto a URL ainda for um placeholder interno (iniciado por `#`), clicar no botão rola suavemente para `#acesso-completo` e exibe um aviso amigável sem quebrar a navegação.
-
-O helper `trackEvent(eventName, params)` verifica com segurança se `window.fbq` existe antes de disparar `ViewContent` (abertura de detalhes/amostra), `InitiateCheckout` (clique em aquisição) e `Lead` (envio de sugestão), sem gerar erros quando o Pixel não está instalado.
-
-## Como configurar `rewrites` na Vercel para LPs no mesmo domínio
-
-Manter as landing pages sob o mesmo domínio principal (`https://odontolibrary.com/endodontia`, etc.) preserva cookies first-party, verificação de domínio no Gerenciador de Eventos da Meta e consistência dos eventos do Meta Ads.
-
-No arquivo `vercel.json`, substitua `"rewrites": []` apontando cada rota pública para o destino hospedado (como outro projeto Vercel ou servidor de LP), **sem redirecionar o domínio da barra de endereços**:
+1. No `vercel.json`, adicione um `redirect` (sem barra → com barra) e dois `rewrites` (com barra final `/`, essencial para os caminhos relativos `assets/...`, `css/...`, `images/...` das LPs funcionarem sem 404):
 
 ```json
+"redirects": [
+  { "source": "/endodontia", "destination": "/endodontia/", "permanent": true },
+  { "source": "/odontopediatria", "destination": "/odontopediatria/", "permanent": true },
+  { "source": "/bucomaxilo", "destination": "/bucomaxilo/", "permanent": true }
+],
 "rewrites": [
-  {
-    "source": "/endodontia",
-    "destination": "https://lp-endodontia.seu-projeto.vercel.app/"
-  },
-  {
-    "source": "/endodontia/:path*",
-    "destination": "https://lp-endodontia.seu-projeto.vercel.app/:path*"
-  },
-  {
-    "source": "/cirurgia",
-    "destination": "https://lp-cirurgia.seu-projeto.vercel.app/"
-  },
-  {
-    "source": "/cirurgia/:path*",
-    "destination": "https://lp-cirurgia.seu-projeto.vercel.app/:path*"
-  }
+  { "source": "/especialidades/:slug", "destination": "/especialidade.html" },
+  { "source": "/especialidades/:slug/", "destination": "/especialidade.html" },
+  { "source": "/endodontia/", "destination": "https://SEU-PROJETO-ENDO.vercel.app/" },
+  { "source": "/endodontia/:path*", "destination": "https://SEU-PROJETO-ENDO.vercel.app/:path*" },
+  { "source": "/odontopediatria/", "destination": "https://SEU-PROJETO-ODONTOPED.vercel.app/" },
+  { "source": "/odontopediatria/:path*", "destination": "https://SEU-PROJETO-ODONTOPED.vercel.app/:path*" },
+  { "source": "/bucomaxilo/", "destination": "https://SEU-PROJETO-BUCO.vercel.app/" },
+  { "source": "/bucomaxilo/:path*", "destination": "https://SEU-PROJETO-BUCO.vercel.app/:path*" }
 ]
 ```
 
-**Boas práticas para não quebrar o Meta Ads:**
-- Use `rewrites` (proxy transparente) em vez de `redirects` para LPs do mesmo domínio, preservando `fbclid`, `utm_*` e `src`.
-- Caso a LP externa use assets relativos (como `/assets/...`), prefira hospedar seus assets sob um prefixo próprio (ex.: `/endodontia/assets/...`) para não colidir com `/assets/` da Home.
-- Mantenha o arquivo `vercel.json` em JSON estritamente válido (sem comentários `//`).
+2. Em `public/content.js`, preencha `lpUrl` de cada produto sempre com a barra final (ex.: `pt: '/endodontia/'`, `pt: '/bucomaxilo/'`, `pt: '/odontopediatria/'`) — ou uma URL completa `https://...` caso prefira link direto.
 
-## Prévia local
+### Regras de blindagem já ativas em `public/shared.js`
+- **Nunca sobrescreve anúncios:** se o visitante chegou com `utm_source`, `fbclid`, `gclid`, `ttclid`, `sck` ou `xcod`, o Hub preserva 100% os parâmetros originais intactos até a LP (inclusive atravessando várias páginas internas via `sessionStorage`).
+- **Fallback orgânico limpo:** só adiciona `utm_source=odontolibrary&utm_medium=site&utm_campaign=<produto>&utm_content=<origem>&src=site_<origem>_<produto>` quando não há parâmetros de anúncio.
+- **Zero conflito de Meta Pixel:** o Hub nunca dispara `InitiateCheckout` (evento reservado 100% ao checkout real dentro das LPs).
 
-Abra `public/index.html` diretamente no navegador (`file://`) ou suba um servidor estático local servindo a pasta `public`:
+## Como trocar as capas provisórias de Endodontia e Prótese por Mockups 3D
 
-```powershell
-python -m http.server 8080 -d public
-```
+1. Substitua `public/assets/capas/endodontia-vol1.webp` e/ou `public/assets/capas/protese-vol1.webp` pelo novo mockup 3D.
+2. Em `public/content.js`, mude `coverStyle: '2d'` para `coverStyle: '3d'` no produto correspondente.
 
-Depois acesse `http://localhost:8080`.
+## Detecção automática de idioma por IP
+
+- Ordem de prioridade: `?lang=pt|es|en` na URL → escolha manual do visitante (`localStorage['odonto.language.manual']`) → país detectado por `/api/geo` (`x-vercel-ip-country`, cacheado na sessão) → idioma do navegador (`navigator.languages`) → `pt`.

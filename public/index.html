@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Explore a OdontoLibrary e escolha atlas e guias ilustrados de odontologia por especialidade.">
+  <meta name="description" content="Explore a OdontoLibrary: atlas e guias ilustrados de odontologia organizados por especialidade e volume.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="OdontoLibrary — Biblioteca digital de odontologia">
-  <meta property="og:description" content="Explore a OdontoLibrary e escolha atlas e guias ilustrados de odontologia por especialidade.">
-  <meta property="og:image" content="assets/art/livro-desktop.webp">
+  <meta property="og:title" content="OdontoLibrary — Editora visual de odontologia">
+  <meta property="og:description" content="Explore a OdontoLibrary: atlas e guias ilustrados de odontologia organizados por especialidade e volume.">
+  <meta property="og:image" content="/assets/art/livro-desktop.webp">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OdontoLibrary — Biblioteca digital de odontologia">
-  <meta name="twitter:description" content="Explore a OdontoLibrary e escolha atlas e guias ilustrados de odontologia por especialidade.">
-  <meta name="twitter:image" content="assets/art/livro-desktop.webp">
-  <title>OdontoLibrary — Biblioteca digital de odontologia</title>
-  <link rel="icon" type="image/svg+xml" href="assets/marca.svg">
-  <link rel="preload" href="assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/Poppins_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="twitter:title" content="OdontoLibrary — Editora visual de odontologia">
+  <meta name="twitter:description" content="Explore a OdontoLibrary: atlas e guias ilustrados de odontologia organizados por especialidade e volume.">
+  <meta name="twitter:image" content="/assets/art/livro-desktop.webp">
+  <title>OdontoLibrary — Editora visual de odontologia</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/marca.svg">
+  <link rel="preload" href="/assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/Poppins_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
   <script>
     // Abertura multi-páginas: roda na primeira visita da sessão ou ao retornar de uma subpágina.
     (() => {
@@ -34,225 +34,162 @@
         try { sessionStorage.setItem('odonto.seen', '1'); } catch {}
         document.documentElement.classList.add('opening');
         if (location.protocol !== 'file:') {
-          window.waveDownload = fetch('assets/art/aceno.webp').then(r => r.ok ? r.blob() : null).catch(() => null);
+          window.waveDownload = fetch('/assets/art/aceno.webp').then(r => r.ok ? r.blob() : null).catch(() => null);
         }
         window.introFailSafe = setTimeout(() => document.documentElement.classList.remove('opening'), 4400);
       }
     })();
   </script>
-  <script defer src="content.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="/content.js"></script>
+  <script defer src="/shared.js"></script>
+  <script defer src="/app.js"></script>
 </head>
-<body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="book" viewBox="0 0 24 24"><path d="M1.7 5Q7 3 12 6.5 17 3 22.3 5v14Q17 17 12 20.5 7 17 1.7 19zM12 6.5v14"/></symbol>
-    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.8"/><path d="m16.2 16.2 5.2 5.2"/></symbol>
-    <symbol id="bars" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
-    <symbol id="external" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6.5q8 2.3 16 0M4 17.5q8-2.3 16 0"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-4.7Z"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.8"/><path d="m16.2 16.2 5.2 5.2M7 10.4h7M10.5 7v7"/></symbol>
-    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-10"/></symbol>
-    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12Z"/></symbol>
-    <symbol id="devices" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="13.5" height="10" rx="2"/><path d="M6.2 19h5.6"/><rect x="15.2" y="9" width="6.3" height="10.5" rx="1.6"/></symbol>
-    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 4.8-9 4.8-9-4.8Z"/><path d="m3 12.2 9 4.8 9-4.8"/><path d="m3 16.6 9 4.8 9-4.8"/></symbol>
-    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.6 2.6m6.8 6.8L18 18m0-12-2.6 2.6M8.6 15.4 6 18"/></symbol>
-    <symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
-    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
-    <symbol id="send" viewBox="0 0 24 24"><path d="m21 3-9.5 9.5"/><path d="m21 3-6.5 18-3-7.5L4 10.5Z"/></symbol>
-    <symbol id="replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9.5"/><path d="M4 4.5v5h5"/></symbol>
-  </svg>
-
+<body data-page="home">
   <div id="intro" aria-hidden="true">
     <div class="scene">
       <div class="halo"></div>
-      <div class="brand"><img src="assets/marca.svg" width="80" height="60" alt="">OdontoLibrary</div>
+      <div class="brand"><img src="/assets/marca.svg" width="80" height="60" alt="">OdontoLibrary</div>
       <div class="greeting"><span id="measure">Que bom te ver!</span><span id="typed"></span></div>
       <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
-      <img id="wave" alt="" width="624" height="702" src="assets/art/aceno-inicio.webp">
+      <img id="wave" alt="" width="624" height="702" src="/assets/art/aceno-inicio.webp">
     </div>
   </div>
 
   <div id="page">
     <a class="skip-link" href="#inicio" data-t="skip">Ir ao conteúdo</a>
-    <header class="top">
-      <div class="head-inner">
-        <a class="brand" href="#inicio" aria-label="OdontoLibrary · Início" data-aria="brandHome"><img src="assets/marca.svg" width="80" height="60" alt="">OdontoLibrary</a>
-        <nav class="desktop nav" aria-label="Principal" data-aria="main">
-          <a href="#inicio" data-t="home">Início</a>
-          <div class="menu-wrap">
-            <button class="with-icon" aria-controls="catalog-menu" aria-expanded="false" data-menu="catalog-menu"><span data-t="catalog">Acervo</span><svg class="chev"><use href="#down"/></svg></button>
-            <div class="popover" id="catalog-menu" hidden>
-              <button data-action="catalog" data-t="explore">Explorar acervo</button>
-              <button data-action="guide" data-t="help">Me ajude a escolher</button>
-              <button data-action="sample" data-id="endodontia" data-t="preview">Ver amostra</button>
-            </div>
-          </div>
-          <a href="#especialidades" data-t="areas">Especialidades</a>
-          <a href="#lancamentos" data-t="releases">Lançamentos</a>
-          <button data-action="about" data-t="about">Sobre</button>
-        </nav>
-        <div class="desktop utilities">
-          <div class="menu-wrap">
-            <button class="with-icon" aria-controls="language-menu" aria-expanded="false" aria-label="Idioma" data-aria="language" data-menu="language-menu"><svg class="globe"><use href="#globe"/></svg><span id="locale">PT</span><svg class="chev"><use href="#down"/></svg></button>
-            <div class="popover" id="language-menu" hidden>
-              <button data-lang="pt" lang="pt-BR">Português</button>
-              <button data-lang="es" lang="es">Español</button>
-              <button data-lang="en" lang="en">English</button>
-            </div>
-          </div>
-          <span class="divider"></span>
-          <button class="mine with-icon" data-action="saved"><svg><use href="#book"/></svg><span data-t="saved">Meus livros</span></button>
-        </div>
-        <div class="mobile tools">
-          <button class="icon-btn" data-action="search" aria-label="Buscar no acervo" data-aria="search"><svg><use href="#search"/></svg></button>
-          <button class="icon-btn" data-action="menu" aria-label="Menu" aria-haspopup="dialog"><svg><use href="#bars"/></svg></button>
-        </div>
-      </div>
-    </header>
+    <div id="site-header"></div>
 
     <main id="inicio">
+      <!-- HERO -->
       <section class="hero" aria-labelledby="title">
         <div class="hero-inner">
           <div class="copy">
-            <p class="eyebrow desktop" data-t="tag">Biblioteca digital</p>
+            <p class="eyebrow desktop" data-t="tag">Editora visual de odontologia</p>
             <h1 id="title"><span data-t="title1">O que vamos</span><span data-t="title2">estudar hoje?</span></h1>
-            <p class="summary desktop" data-t="subtitle">Atlas e guias ilustrados para estudar cada detalhe.</p>
+            <p class="summary desktop" data-t="subtitle">Atlas e guias ilustrados por especialidade para estudar anatomia, técnica e conduta clínica com clareza.</p>
           </div>
           <picture class="hero-art">
-            <source media="(max-width: 760px)" srcset="assets/art/livro-celular.webp">
-            <img src="assets/art/livro-desktop.webp" alt="Molar sobre um atlas ilustrado aberto" data-alt="art" fetchpriority="high">
+            <source media="(max-width: 760px)" srcset="/assets/art/livro-celular.webp">
+            <img src="/assets/art/livro-desktop.webp" alt="Molar sobre um atlas ilustrado aberto" data-alt="art" fetchpriority="high">
           </picture>
           <div class="actions">
-            <button class="primary with-icon" data-action="catalog"><span data-t="explore">Explorar acervo</span><svg><use href="#arrow"/></svg></button>
-            <button class="sample with-icon desktop" data-action="sample" data-id="endodontia"><svg><use href="#book"/></svg><span data-t="preview">Ver amostra</span></button>
+            <a class="primary with-icon" href="/especialidades" data-nav="specialties" data-t="explore">Explorar acervo</a>
+            <a class="sample with-icon desktop" href="#lancamentos"><svg><use href="#spark"/></svg><span data-t="seeReleases">Ver últimos lançamentos</span></a>
           </div>
         </div>
       </section>
 
+      <!-- SEÇÃO 1: Especialidades (cada card leva para /especialidades/:slug) -->
       <section id="especialidades" aria-labelledby="areas-title">
         <div class="section-head">
           <h2 id="areas-title" data-t="areas">Especialidades</h2>
-          <button class="link with-icon" data-action="catalog"><span data-t="all">Ver todas</span><svg><use href="#external"/></svg></button>
+          <a class="link with-icon" href="/especialidades" data-nav="specialties"><span data-t="all">Ver todas</span><svg><use href="#external"/></svg></a>
         </div>
-        <button class="tile endodontia" data-action="details" data-id="endodontia">
-          <img src="assets/art/especialidades/endodontia.webp" alt=""><span data-t="endodontia">Endodontia</span>
-        </button>
-        <button class="tile cirurgia" data-action="details" data-id="cirurgia">
-          <img src="assets/art/especialidades/cirurgia.webp" alt=""><span data-t="cirurgia">Cirurgia</span>
-        </button>
-        <button class="tile protese" data-action="details" data-id="protese">
-          <img src="assets/art/especialidades/protese.webp" alt=""><span data-t="protese">Prótese</span>
-        </button>
-        <button class="tile odontopediatria" data-action="details" data-id="odontopediatria">
-          <img src="assets/art/especialidades/odontopediatria.webp" alt=""><span data-t="odontopediatria">Odontopediatria</span>
-        </button>
-        <button class="guide" data-action="guide">
-          <img src="assets/art/especialidades/avatar.webp" width="896" height="671" alt="">
-          <span class="guide-text"><strong><span data-t="start1">Por onde</span><span data-t="start2">começar?</span></strong>
-          <span class="with-icon"><u data-t="help">Me ajude a escolher</u><svg><use href="#arrow"/></svg></span></span>
-        </button>
+        <div id="home-specialties-tiles" class="home-tiles-contents"></div>
+        <a class="guide" href="#seu-momento">
+          <img src="/assets/art/especialidades/avatar.webp" width="896" height="671" alt="">
+          <span class="guide-text">
+            <strong><span data-t="start1">Por onde</span><span data-t="start2">começar?</span></strong>
+            <span class="with-icon"><u data-t="help">Escolher meu atlas</u><svg><use href="#arrow"/></svg></span>
+          </span>
+        </a>
       </section>
 
       <!-- SEÇÃO 2: Carrossel Hero Full-Bleed de Últimos Lançamentos -->
-      <section id="lancamentos" class="releases-section" aria-labelledby="lancamentos-title" aria-roledescription="carousel">
+      <section id="lancamentos" class="releases-section" aria-labelledby="releases-title">
         <div class="releases-bar">
           <div class="releases-bar-inner">
             <div class="releases-heading">
               <p class="band-eyebrow" data-t="releasesTag">Destaques do acervo</p>
-              <h2 id="lancamentos-title" data-t="releasesTitle">Últimos lançamentos</h2>
+              <h2 id="releases-title" data-t="releasesTitle">Últimos lançamentos</h2>
             </div>
             <div class="releases-nav">
               <span id="carousel-counter" class="carousel-counter" aria-live="polite">01 / 04</span>
               <div class="releases-arrows">
-                <button type="button" class="icon-btn carousel-arrow" data-carousel="prev" aria-label="Lançamento anterior" data-aria="prevSlide"><svg aria-hidden="true"><use href="#back"/></svg></button>
-                <button type="button" class="icon-btn carousel-arrow" data-carousel="next" aria-label="Próximo lançamento" data-aria="nextSlide"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button type="button" class="icon-btn carousel-arrow" data-carousel="prev" aria-label="Lançamento anterior" data-aria="prevSlide"><svg><use href="#back"/></svg></button>
+                <button type="button" class="icon-btn carousel-arrow" data-carousel="next" aria-label="Próximo lançamento" data-aria="nextSlide"><svg><use href="#arrow"/></svg></button>
               </div>
             </div>
           </div>
         </div>
-        <div id="releases-track" class="releases-track" role="region" aria-label="Carrossel de últimos lançamentos" data-aria="carouselLabel" tabindex="0"></div>
+        <div id="releases-track" class="releases-track" role="region" aria-roledescription="carousel" aria-label="Carrossel de últimos lançamentos" data-aria="carouselLabel" tabindex="0"></div>
         <div class="releases-dots-bar">
           <div id="releases-dots" class="releases-dots"></div>
         </div>
       </section>
 
-      <!-- SEÇÃO 3: Como a OdontoLibrary ajuda no estudo -->
-      <section id="beneficios" class="band band-white" aria-labelledby="beneficios-title">
+      <!-- SEÇÃO 3: Padrão Editorial OdontoLibrary -->
+      <section id="beneficios" class="band band-white" aria-labelledby="benefits-title">
         <div class="band-inner">
-          <div class="band-head">
-            <p class="band-eyebrow" data-t="benefitsTag">Estudo com clareza</p>
-            <h2 id="beneficios-title" data-t="benefitsTitle">Como a OdontoLibrary ajuda no estudo</h2>
-            <p class="band-lead" data-t="benefitsLead">Materiais organizados para enxergar a anatomia com clareza, revisar protocolos com rapidez e estudar com leveza.</p>
-          </div>
+          <header class="band-head">
+            <p class="band-eyebrow" data-t="benefitsTag">Padrão editorial OdontoLibrary</p>
+            <h2 id="benefits-title" data-t="benefitsTitle">Por que estudar com nossos atlas visuais</h2>
+            <p class="band-lead" data-t="benefitsLead">Cada obra é diagramada para transformar temas densos em referência visual limpa, memorável e pronta para a rotina clínica.</p>
+          </header>
           <div class="benefits-grid">
             <article class="benefit-card">
-              <span class="benefit-icon tone-endodontia" aria-hidden="true"><svg><use href="#eye"/></svg></span>
-              <h3 data-t="benefit1Title">Aprendizado visual</h3>
-              <p data-t="benefit1Desc">Atlas e ilustrações anatômicas claras no lugar de blocos infinitos de texto.</p>
+              <span class="benefit-icon tone-endodontia"><svg><use href="#eye"/></svg></span>
+              <h3 data-t="benefit1Title">Pranchas de alta clareza</h3>
+              <p data-t="benefit1Desc">Ilustrações anatômicas e sequências operatórias organizadas para enxergar cada estrutura sem paredes de texto.</p>
             </article>
             <article class="benefit-card">
-              <span class="benefit-icon tone-cirurgia" aria-hidden="true"><svg><use href="#bolt"/></svg></span>
-              <h3 data-t="benefit2Title">Consulta rápida</h3>
-              <p data-t="benefit2Desc">Revisões e checklists práticos para consultar antes da prova ou da clínica.</p>
+              <span class="benefit-icon tone-cirurgia"><svg><use href="#bolt"/></svg></span>
+              <h3 data-t="benefit2Title">Consulta em segundos</h3>
+              <p data-t="benefit2Desc">Módulos objetivos, mapas visuais e guias de bancada para revisar antes da prova, do plantão ou do atendimento.</p>
             </article>
             <article class="benefit-card">
-              <span class="benefit-icon tone-protese" aria-hidden="true"><svg><use href="#bookmark"/></svg></span>
-              <h3 data-t="benefit3Title">Sua estante pessoal</h3>
-              <p data-t="benefit3Desc">Salve materiais em Meus livros e retome sua leitura quando quiser.</p>
+              <span class="benefit-icon tone-protese"><svg><use href="#layers"/></svg></span>
+              <h3 data-t="benefit3Title">Coleções por volume</h3>
+              <p data-t="benefit3Desc">Especialidades estruturadas em volumes progressivos — do fundamento ambulatorial às cirurgias e casos avançados.</p>
             </article>
             <article class="benefit-card">
-              <span class="benefit-icon tone-odontopediatria" aria-hidden="true"><svg><use href="#devices"/></svg></span>
-              <h3 data-t="benefit4Title">Conforto em qualquer tela</h3>
-              <p data-t="benefit4Desc">Leitura e zoom pensados para celular, tablet e computador.</p>
+              <span class="benefit-icon tone-odontopediatria"><svg><use href="#devices"/></svg></span>
+              <h3 data-t="benefit4Title">Leitura em qualquer tela</h3>
+              <p data-t="benefit4Desc">PDFs em alta resolução pensados para tablet, celular e computador, com nitidez total ao dar zoom.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- SEÇÃO 4: Trilhas por objetivo / momento do curso -->
-      <section id="trilhas" class="band band-soft" aria-labelledby="trilhas-title">
+      <!-- SEÇÃO 4: Seletor Rápido por Perfil (substitui a antiga seção de Trilhas) -->
+      <section id="seu-momento" class="band band-soft" aria-labelledby="profiles-title">
         <div class="band-inner">
-          <div class="band-head">
-            <p class="band-eyebrow" data-t="tracksTag">Por onde começar</p>
-            <h2 id="trilhas-title" data-t="tracksTitle">Trilhas por objetivo de estudo</h2>
-            <p class="band-lead" data-t="tracksLead">Escolha o momento mais próximo da sua rotina para abrir os materiais recomendados e montar seu plano de revisão.</p>
-          </div>
-          <div id="tracks-grid" class="tracks-grid"></div>
+          <header class="band-head">
+            <p class="band-eyebrow" data-t="profilesTag">Recomendação inteligente</p>
+            <h2 id="profiles-title" data-t="profilesTitle">Encontre o atlas certo para o seu momento</h2>
+            <p class="band-lead" data-t="profilesLead">Selecione o perfil mais próximo da sua rotina hoje para ver exatamente quais volumes fazem mais diferença agora.</p>
+          </header>
+          <div id="profile-tabs" class="profile-tabs" role="tablist" aria-label="Perfis de estudo e atuação" data-aria="profilesTablistLabel"></div>
+          <div id="profile-panel" class="profile-panel" role="tabpanel" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- SEÇÃO 5: Próximos lançamentos (Roadmap + Sugestão de tema) -->
-      <section id="proximos" class="band band-white" aria-labelledby="proximos-title">
+      <!-- SEÇÃO 5: Próximas Especialidades + Formulário de Sugestão / Aviso -->
+      <section id="proximos" class="band band-white" aria-labelledby="upcoming-title">
         <div class="band-inner">
-          <div class="band-head">
+          <header class="band-head">
             <p class="band-eyebrow" data-t="upcomingTag">Roadmap editorial</p>
-            <h2 id="proximos-title" data-t="upcomingTitle">Próximos lançamentos</h2>
-            <p class="band-lead" data-t="upcomingLead">Novas especialidades ilustradas já estão em produção para expandir o acervo da OdontoLibrary.</p>
-          </div>
+            <h2 id="upcoming-title" data-t="upcomingTitle">Próximas especialidades</h2>
+            <p class="band-lead" data-t="upcomingLead">Novas especialidades ilustradas e novos volumes já estão em produção para expandir o acervo da OdontoLibrary.</p>
+          </header>
           <div id="upcoming-grid" class="upcoming-grid"></div>
-          <div class="suggest-box">
+          <div class="suggest-box" id="sugerir">
             <div class="suggest-copy">
-              <h3 data-t="suggestTitle">Sugira a próxima especialidade</h3>
-              <p data-t="suggestLead">Toque em um tema abaixo ou escreva a disciplina que mais ajudaria seus estudos agora.</p>
-              <div id="suggest-chips" class="suggest-chips" role="group" aria-label="Sugira a próxima especialidade" data-aria="suggestTitle"></div>
+              <h3 data-t="suggestTitle">Sugira o próximo lançamento</h3>
+              <p data-t="suggestLead">Toque em um tema abaixo ou escreva a especialidade que mais ajudaria seus estudos agora — ou deixe seu e-mail para ser avisado.</p>
+              <div id="suggest-chips" class="suggest-chips" role="group" aria-label="Sugira o próximo lançamento" data-aria="suggestTitle"></div>
             </div>
             <form id="suggest-form" class="suggest-form" novalidate>
               <label class="field">
-                <span data-t="suggestTopicLabel">Especialidade ou tema desejado</span>
-                <input id="suggest-topic" name="topic" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: Dentística, Periodontia, Anestesiologia..." data-placeholder="suggestTopicPlaceholder" required>
+                <span data-t="suggestTopicLabel">Especialidade, volume ou tema desejado</span>
+                <input id="suggest-topic" name="topic" type="text" required autocomplete="off" placeholder="Ex.: Bucomaxilo Vol. 3, Dentística, Periodontia..." data-placeholder="suggestTopicPlaceholder">
               </label>
               <label class="field">
                 <span data-t="suggestEmailLabel">E-mail para ser avisado (opcional)</span>
-                <input id="suggest-email" name="email" type="email" maxlength="160" autocomplete="email" placeholder="voce@exemplo.com" data-placeholder="suggestEmailPlaceholder">
+                <input id="suggest-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" data-placeholder="suggestEmailPlaceholder">
               </label>
               <div class="suggest-actions">
-                <button id="suggest-submit" type="submit" class="primary with-icon"><span data-t="suggestSubmit">Enviar sugestão</span><svg aria-hidden="true"><use href="#send"/></svg></button>
+                <button type="submit" class="primary with-icon"><svg><use href="#send"/></svg><span data-t="suggestSubmit">Enviar sugestão</span></button>
               </div>
               <div id="suggest-feedback" class="suggest-feedback" role="status" aria-live="polite" hidden></div>
             </form>
@@ -260,41 +197,43 @@
         </div>
       </section>
 
-      <!-- SEÇÃO 6: Acesso completo (Combo Hotmart) + FAQ -->
-      <section id="acesso-completo" class="band band-soft" aria-labelledby="oferta-title">
+      <!-- SEÇÃO 6: Acesso + Combo Completo (em construção) + FAQ -->
+      <section id="acesso-completo" class="band band-soft" aria-labelledby="offer-title">
         <div class="band-inner">
-          <div class="band-head">
-            <p class="band-eyebrow" data-t="offerTag">Acesso ao acervo</p>
-            <h2 id="oferta-title" data-t="offerTitle">Escolha o formato ideal para sua rotina</h2>
-            <p class="band-lead" data-t="offerLead">Comece pela especialidade que você precisa hoje ou garanta todos os materiais atuais juntos em uma única oferta.</p>
-          </div>
-
+          <header class="band-head">
+            <p class="band-eyebrow" data-t="offerTag">Formatos de acesso</p>
+            <h2 id="offer-title" data-t="offerTitle">Escolha como montar sua biblioteca</h2>
+            <p class="band-lead" data-t="offerLead">Comece hoje pelos volumes da especialidade que você precisa — enquanto preparamos o acesso unificado da coleção completa.</p>
+          </header>
           <div class="offer-grid">
             <article class="offer-card offer-single">
-              <span class="offer-badge" data-t="singleBadge">Por especialidade</span>
-              <h3 data-t="singleTitle">Material avulso</h3>
-              <p class="offer-desc" data-t="singleDesc">Adquira apenas a especialidade que precisa agora e comece a revisar imediatamente.</p>
+              <span class="offer-badge" data-t="singleBadge">Disponível agora</span>
+              <h3 data-t="singleTitle">Por especialidade ou volume</h3>
+              <p class="offer-desc" data-t="singleDesc">Navegue por especialidade, compare os volumes disponíveis e acesse a página completa de cada obra com amostras e bônus.</p>
               <ul class="offer-list">
-                <li><svg aria-hidden="true"><use href="#check"/></svg><span data-t="singleP1">Ideal para focar na disciplina do semestre atual</span></li>
-                <li><svg aria-hidden="true"><use href="#check"/></svg><span data-t="singleP2">Amostra gratuita liberada para conhecer antes de adquirir</span></li>
-                <li><svg aria-hidden="true"><use href="#check"/></svg><span data-t="singleP3">Acesso imediato para estudar no celular, tablet ou computador</span></li>
+                <li><svg><use href="#check"/></svg><span data-t="singleP1">Escolha exatamente o volume da área que está estudando ou atendendo</span></li>
+                <li><svg><use href="#check"/></svg><span data-t="singleP2">Cada página de oferta traz preview completo de páginas e guias inclusos</span></li>
+                <li><svg><use href="#check"/></svg><span data-t="singleP3">Acesso digital imediato para celular, tablet e computador</span></li>
               </ul>
               <div class="offer-actions">
-                <a class="secondary with-icon" href="#lancamentos"><span data-t="singleCta">Explorar materiais avulsos</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a class="secondary with-icon" href="/especialidades" data-nav="specialties"><span data-t="singleCta">Explorar todas as especialidades</span><svg><use href="#arrow"/></svg></a>
               </div>
             </article>
-
             <article class="offer-card offer-combo">
-              <span class="offer-badge" data-t="comboBadge">Acervo completo</span>
+              <div class="offer-badges-row">
+                <span class="offer-badge" data-t="comboBadge">Acervo completo</span>
+                <span class="offer-status-chip" data-t="underConstruction">Em construção</span>
+              </div>
               <h3 data-t="comboTitle">Combo OdontoLibrary</h3>
-              <p class="offer-desc" data-t="comboDesc">Todos os materiais atuais juntos em um único acesso com condição especial na Hotmart.</p>
+              <p class="offer-desc" data-t="comboDesc">Reunirá todas as especialidades e volumes da OdontoLibrary em uma única assinatura/combo especial.</p>
+              <p class="offer-building-note" data-t="comboBuildingNote">Em construção — em breve você poderá reunir todos os volumes da OdontoLibrary em um único acesso com condição especial.</p>
               <ul class="offer-list">
-                <li><svg aria-hidden="true"><use href="#check"/></svg><span data-t="comboP1">Inclui Endodontia, Cirurgia, Prótese e Odontopediatria</span></li>
-                <li><svg aria-hidden="true"><use href="#check"/></svg><span data-t="comboP2">Acesso unificado em uma única compra, pronto para consulta</span></li>
-                <li><svg aria-hidden="true"><use href="#check"/></svg><span data-t="comboP3">Condição especial em relação à aquisição separada</span></li>
+                <li><svg><use href="#check"/></svg><span data-t="comboP1">Incluirá Bucomaxilofacial, Odontopediatria, Endodontia e Prótese</span></li>
+                <li><svg><use href="#check"/></svg><span data-t="comboP2">Acesso unificado para consulta rápida em todas as disciplinas</span></li>
+                <li><svg><use href="#check"/></svg><span data-t="comboP3">Condição exclusiva de lançamento para quem entrar na lista</span></li>
               </ul>
-              <div class="offer-actions">
-                <a id="combo-cta" class="primary with-icon" href="#oferta-combo" data-offer-placement="combo" data-offer-item="acervo-completo"><svg aria-hidden="true"><use href="#bag"/></svg><span data-t="buyComplete">Adquirir acervo completo</span></a>
+              <div class="offer-actions" id="combo-actions">
+                <button type="button" class="primary with-icon" data-action="notify" data-topic="Combo OdontoLibrary Completo"><svg><use href="#bell"/></svg><span data-t="comboBuildingCta">Em construção · Quero ser avisado</span></button>
               </div>
             </article>
           </div>
@@ -303,90 +242,15 @@
             <div class="faq-head">
               <p class="band-eyebrow" data-t="faqTag">Dúvidas comuns</p>
               <h3 id="faq-title" data-t="faqTitle">Perguntas frequentes</h3>
-              <p class="band-lead" data-t="faqLead">Tudo o que você precisa saber sobre acesso, dispositivos, idiomas e o funcionamento da biblioteca.</p>
+              <p class="band-lead" data-t="faqLead">Como funciona a navegação pelo acervo, acesso aos volumes, idiomas e dispositivos compatíveis.</p>
             </div>
-            <div id="faq-list" class="faq-list">
-              <details class="faq-item">
-                <summary><span>Como recebo o acesso após adquirir um material?</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
-                <p>Assim que a compra é confirmada na Hotmart, você recebe o acesso automaticamente no e-mail cadastrado e pode abrir seu material de imediato.</p>
-              </details>
-              <details class="faq-item">
-                <summary><span>Posso estudar no celular, tablet e computador?</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
-                <p>Sim. Tanto o site quanto os materiais digitais foram pensados para leitura confortável em telas pequenas e grandes, com zoom detalhado nas pranchas.</p>
-              </details>
-              <details class="faq-item">
-                <summary><span>Em quais idiomas os materiais estão disponíveis?</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
-                <p>A interface da OdontoLibrary funciona em português, espanhol e inglês, e cada volume indica claramente o idioma do conteúdo (como PT-BR ou ES) na amostra e nos detalhes.</p>
-              </details>
-              <details class="faq-item">
-                <summary><span>Posso comprar uma especialidade separada ou o combo completo?</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
-                <p>Você escolhe livremente: pode adquirir apenas o volume avulso da especialidade que precisa agora ou optar pelo Combo Acervo Completo com condição especial.</p>
-              </details>
-              <details class="faq-item">
-                <summary><span>Como funciona a função "Meus livros"?</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
-                <p>Ao clicar no ícone de marcador de qualquer material, ele fica salvo na sua estante local dentro deste navegador para você consultar e abrir amostras rapidamente sempre que voltar.</p>
-              </details>
-            </div>
+            <div id="faq-list" class="faq-list"></div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- SEÇÃO 7: Rodapé editorial multi-páginas -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-top">
-          <div class="footer-brand-col">
-            <a class="brand" href="#inicio" aria-label="OdontoLibrary · Início" data-aria="brandHome"><img src="assets/marca.svg" width="80" height="60" alt="">OdontoLibrary</a>
-            <p class="footer-purpose" data-t="footerPurpose">Atlas visuais e guias práticos de odontologia criados para transformar o estudo clínico e anatômico.</p>
-          </div>
-          <nav class="footer-nav" aria-label="Navegação" data-aria="footerNavTitle">
-            <h3 class="footer-col-title" data-t="footerNavTitle">Navegação</h3>
-            <ul>
-              <li><a href="#inicio" data-t="home">Início</a></li>
-              <li><a href="#especialidades" data-t="areas">Especialidades</a></li>
-              <li><a href="#lancamentos" data-t="releases">Lançamentos</a></li>
-              <li><a href="#trilhas" data-t="tracksNav">Trilhas</a></li>
-              <li><a href="#proximos" data-t="upcomingTitle">Próximos lançamentos</a></li>
-              <li><a href="#faq" data-t="faqNav">FAQ</a></li>
-              <li><button type="button" data-action="about" data-t="about">Sobre</button></li>
-            </ul>
-          </nav>
-          <div class="footer-utils">
-            <h3 class="footer-col-title" data-t="footerAccessTitle">Acesso e idioma</h3>
-            <div class="footer-lang" role="group" aria-label="Idioma" data-aria="language">
-              <button type="button" data-lang="pt" lang="pt-BR">PT</button>
-              <button type="button" data-lang="es" lang="es">ES</button>
-              <button type="button" data-lang="en" lang="en">EN</button>
-            </div>
-            <div class="footer-actions">
-              <button type="button" class="footer-action with-icon" data-action="replay"><svg aria-hidden="true"><use href="#replay"/></svg><span data-t="replay">Rever abertura</span></button>
-              <a id="footer-member-link" class="footer-action footer-member with-icon" href="#" target="_blank" rel="noopener noreferrer" hidden><svg aria-hidden="true"><use href="#external"/></svg><span data-t="studentArea">Já sou aluno</span></a>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p class="footer-copy" data-t="footerCopyright">© 2026 OdontoLibrary. Todos os direitos reservados.</p>
-          <div id="footer-institutional" class="footer-links">
-            <a href="#contato" data-site-link="contact" data-t="footerContact">Contato</a>
-            <a href="#instagram" data-site-link="instagram" data-t="footerInstagram">Instagram</a>
-            <a href="#termos" data-site-link="terms" data-t="footerTerms">Termos</a>
-            <a href="#privacidade" data-site-link="privacy" data-t="footerPrivacy">Privacidade</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="site-footer"></div>
   </div>
-
-  <dialog id="panel" aria-labelledby="panel-title">
-    <div class="panel-head">
-      <button id="previous" class="icon-btn" aria-label="Voltar" data-aria="back" data-action="back" hidden><svg><use href="#back"/></svg></button>
-      <h2 id="panel-title" tabindex="-1"></h2>
-      <button class="icon-btn" data-action="close" data-aria="close" aria-label="Fechar"><svg><use href="#close"/></svg></button>
-    </div>
-    <div id="panel-content"></div>
-  </dialog>
 </body>
 </html>
