@@ -1,0 +1,161 @@
+DENTAL EDUCATOR  |  ANIMATION POSE INDEX
+
+20 new sheets, with six poses on each sheet.
+The earlier collection includes the original portrait and 10 earlier sheets.
+2 alternate takes are also included.
+186 individual PNG frames accompany the complete sheets and original portrait.
+
+01_New_Sheets contains the new six-pose sheets, S01 through S20.
+02_Earlier_Images contains the original portrait and earlier reference sheets, E00 through E10.
+03_Individual_Poses contains the frames grouped by set and sheet ID.
+
+04_Alternate_Sheets preserves the earlier takes of the idle and walking sequences.
+
+Read each six-pose sheet's top row from left to right, followed by the bottom row.
+Left and right in pose names refer to the viewer's screen. The two turnarounds read left to right.
+E01 is the stylized body reference used for the new set. E04 is the separate human-proportion study.
+The complete sheets retain their original pixels. Individual poses retain the source backgrounds.
+Frontal blink, gaze and lip-sync frames share one canvas size and upper-face alignment.
+The two screen-right speech sheets likewise share a canvas size and upper-face alignment.
+Frame numbers indicate panel order. The timing and holds can be set to your dialogue.
+
+QUICK PICKS
+
+Speaking to camera  |  E05-E08 for frontal speech, S01 for blinks, S02 for eye direction.
+Three-quarter dialogue  |  S05-S06 facing screen right and S07 facing screen left.
+Standing presenter  |  S09 for an idle stance, S14-S16 for hand gestures, S17 for reactions.
+Dental demonstration  |  E10 leads into S18 model handling and S19 toothbrush use.
+
+NEW IMAGES
+
+S01  Blink Cycle
+    01 Open  |  02 Closing  |  03 Nearly closed
+    04 Closed  |  05 Reopening  |  06 Open settle
+
+S02  Eye Directions
+    01 Center  |  02 Screen left  |  03 Screen right
+    04 Up  |  05 Down  |  06 Upper right
+
+S03  Listening and Reassurance
+    01 Attentive  |  02 Curious  |  03 Concerned
+    04 Acknowledging  |  05 Encouraging  |  06 Relieved
+
+S04  Thought to Realization
+    01 Puzzled  |  02 Focused  |  03 Thinking
+    04 Realization  |  05 Delighted  |  06 Confident
+
+S05  Three Quarter Right Vowels
+    01 M B P  |  02 AH father  |  03 EE see
+    04 OH go  |  05 OO moon  |  06 EH bed
+
+S06  Three Quarter Right Consonants
+    01 F V  |  02 TH  |  03 L
+    04 S Z  |  05 SH CH  |  06 Release
+
+S07  Three Quarter Left Speech
+    01 Closed rest  |  02 AH  |  03 EE
+    04 OH  |  05 OO  |  06 F V
+
+S08  Nod and Head Shake
+    01 Nod lift  |  02 Nod dip  |  03 Nod recover
+    04 Shake left  |  05 Shake center  |  06 Shake right
+
+S09  Idle and Weight Shifts
+    01 Breath rest  |  02 Breath in  |  03 Breath out
+    04 Weight left  |  05 Weight center  |  06 Weight right
+
+S10  Full Body Rotation
+    01 Front  |  02 Three quarter right  |  03 Profile right
+    04 Rear three quarter  |  05 Back  |  06 Three quarter left
+
+S11  Walk Cycle
+    01 Near contact  |  02 Near loading  |  03 Far leg passing
+    04 Far contact  |  05 Far loading  |  06 Near leg passing
+
+S12  Start Stop and Pivot
+    01 Ready  |  02 Anticipation  |  03 First step
+    04 Braking step  |  05 Pivot  |  06 Settled
+
+S13  Sit and Stand
+    01 Stand ready  |  02 Lower  |  03 Seated
+    04 Lean forward  |  05 Rise  |  06 Stand settled
+
+S14  Conversation Gestures
+    01 Resting hands  |  02 Begin explanation  |  03 Invite
+    04 Personal emphasis  |  05 Reassure  |  06 Return to rest
+
+S15  Screen Pointers
+    01 Point upper left  |  02 Point left  |  03 Point lower left
+    04 Point upper right  |  05 Point right  |  06 Point lower right
+
+S16  Compare and Describe
+    01 Tiny  |  02 Handspan  |  03 Wide
+    04 Option left  |  05 Option right  |  06 Compare both
+
+S17  Full Body Reactions
+    01 Listen  |  02 Shrug  |  03 Startled
+    04 Consider  |  05 Idea  |  06 Reassure
+
+S18  Tooth Model Handling
+    01 Reach  |  02 Cradle  |  03 Lift
+    04 Transfer  |  05 Rotate  |  06 Display
+
+S19  Toothbrush Demo
+    01 Introduce  |  02 Raise brush  |  03 Orient brush
+    04 Contact  |  05 Lift away  |  06 Present
+
+S20  Clipboard Sequence
+    01 Carry  |  02 Glance down  |  03 Prepare pen
+    04 Write  |  05 Look up  |  06 Finish
+
+EARLIER IMAGES
+
+E00  Original Avatar
+
+E01  Stylized Character Turnaround
+    01 Front  |  02 Profile left  |  03 Back
+
+E02  Original Facial Expressions
+    01 Laughing  |  02 Serious  |  03 Angry
+    04 Surprised  |  05 Sad  |  06 Wink
+
+E03  Original Three Quarter Poses
+    01 Address camera  |  02 Look right  |  03 Rear three quarter
+    04 Wave  |  05 Point  |  06 Show tooth
+
+E04  Human Proportion Reference 158cm
+    01 Front height reference  |  02 Profile left  |  03 Back
+
+E05  Front Lip Sync 1
+    01 M B P  |  02 AH  |  03 EE
+    04 OH  |  05 OO  |  06 EH
+
+E06  Front Lip Sync 2
+    01 F V  |  02 TH  |  03 L
+    04 S Z  |  05 SH CH  |  06 UH
+
+E07  Front Lip Sync 3
+    01 AE  |  02 IH  |  03 AW
+    04 R  |  05 T D N  |  06 K G
+
+E08  Front Lip Sync 4
+    01 Breath  |  02 Lip compression  |  03 Release
+    04 Glide my  |  05 Glide now  |  06 Closing smile
+
+E09  Turn and Wave Transitions
+    01 Begin turn  |  02 Profile  |  03 Turn away
+    04 Raise hand  |  05 Half wave  |  06 Open wave
+
+E10  Point and Model Transitions
+    01 Lower wave  |  02 Change hands  |  03 Point
+    04 Open palm  |  05 Lift molar  |  06 Indicate molar
+
+ALTERNATE IMAGES
+
+A01  Relaxed Idle Variation
+    01 Rest  |  02 Inhale  |  03 Exhale
+    04 Lean left  |  05 Centered  |  06 Relaxed lean
+
+A02  High Step Walk Variation
+    01 Heel contact A  |  02 Load A  |  03 High knee A
+    04 Heel contact B  |  05 Load B  |  06 High knee B
