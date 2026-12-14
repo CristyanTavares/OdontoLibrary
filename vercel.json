@@ -77,11 +77,11 @@
   "rewrites": [
     {
       "source": "/especialidades/:slug",
-      "destination": "/especialidade.html"
+      "destination": "/especialidade"
     },
     {
       "source": "/especialidades/:slug/",
-      "destination": "/especialidade.html"
+      "destination": "/especialidade"
     },
     {
       "source": "/bucomaxilo/",
