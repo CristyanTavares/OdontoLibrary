@@ -246,8 +246,6 @@ const copy = {
   filterAll: ['Todas', 'Todas', 'All'],
   filterAvailable: ['Disponíveis', 'Disponibles', 'Available'],
   filterUpcoming: ['Em breve', 'Próximamente', 'Coming soon'],
-  volumesCountSingle: ['volume', 'volumen', 'volume'],
-  volumesCountPlural: ['volumes', 'volúmenes', 'volumes'],
   activeAreasTitle: ['Especialidades disponíveis', 'Especialidades disponibles', 'Available specialties'],
   upcomingAreasTitle: ['Em produção na editora', 'En producción editorial', 'In editorial production'],
   matchingProductsTitle: ['Volumes encontrados na busca', 'Volúmenes encontrados en la búsqueda', 'Matching volumes'],
@@ -314,12 +312,12 @@ const specialties = [
       'From outpatient surgery to facial trauma and advanced reconstruction.'
     ],
     description: [
-      'A coleção mais completa de Cirurgia e Traumatologia Bucomaxilofacial em formato visual: estruturada em 3 volumes progressivos que acompanham o estudante da graduação à residência e à prática hospitalar.',
-      'La colección visual más completa de Cirugía y Traumatología Maxilofacial: estructurada en 3 volúmenes progresivos desde el pregrado hasta la residencia y la práctica hospitalaria.',
-      'Our most comprehensive visual Oral & Maxillofacial Surgery series: structured across 3 progressive volumes guiding you from dental school through residency and hospital practice.'
+      'A coleção mais completa de Cirurgia e Traumatologia Bucomaxilofacial em formato visual: estruturada em volumes progressivos que acompanham o estudante da graduação à residência e à prática hospitalar.',
+      'La colección visual más completa de Cirugía y Traumatología Maxilofacial: estructurada en volúmenes progresivos desde el pregrado hasta la residencia y la práctica hospitalaria.',
+      'Our most comprehensive visual Oral & Maxillofacial Surgery series: structured across progressive volumes guiding you from dental school through residency and hospital practice.'
     ],
     stats: [
-      ['3 volumes na série', '3 volúmenes en la serie', '3-volume series'],
+      ['Da graduação à residência', 'Del pregrado a la residencia', 'From school to residency'],
       ['500+ páginas ilustradas', '500+ páginas ilustradas', '500+ illustrated pages'],
       ['340+ pranchas clínicas', '340+ láminas clínicas', '340+ clinical plates']
     ],

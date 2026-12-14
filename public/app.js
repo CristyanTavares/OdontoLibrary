@@ -23,9 +23,6 @@
     $$('[data-nav="suggest"]').forEach(a => { a.href = homeUrl('#proximos'); });
   };
 
-  // Helper de contagem de volumes ("1 volume" / "3 volumes")
-  const formatVolumesCount = count => `${count} ${t(count === 1 ? 'volumesCountSingle' : 'volumesCountPlural')}`;
-
   // =========================================================================
   // PÁGINA 1: HOME (/)
   // =========================================================================
@@ -48,13 +45,10 @@
       container.innerHTML = homeOrder.map(slug => {
         const spec = specialtyBySlug(slug);
         if (!spec) return '';
-        const count = productsBySpecialty(spec.id).length;
-        const multiTag = count > 1 ? `<em class="tile-count">${escapeHtml(formatVolumesCount(count))}</em>` : '';
         return `
           <a class="tile ${escapeHtml(spec.theme)}" href="${escapeHtml(specialtyUrl(spec.slug))}">
             <img src="${escapeHtml(assetUrl(spec.artImage))}" alt="" loading="lazy">
             <span>${escapeHtml(pick(spec.shortName || spec.name))}</span>
-            ${multiTag}
           </a>`;
       }).join('');
     };
@@ -655,9 +649,6 @@
             return `
               <article class="specialty-directory-card">
                 <a class="specialty-card-banner theme-${escapeHtml(spec.theme)}" href="${escapeHtml(specialtyUrl(spec.slug))}">
-                  <div class="specialty-banner-top">
-                    <span class="pill-volume">${escapeHtml(formatVolumesCount(areaProducts.length))}</span>
-                  </div>
                   <div class="specialty-banner-visual">
                     <img class="specialty-banner-art" src="${escapeHtml(assetUrl(spec.artImage))}" alt="" loading="lazy">
                     <div class="specialty-cover-fan count-${Math.min(areaProducts.length, 3)}">${coverFan}</div>
@@ -766,7 +757,7 @@
           <div class="band-inner">
             <div class="progression-head">
               <p class="band-eyebrow">${escapeHtml(t('progressionTitle'))}</p>
-              <h2 id="progression-title">${escapeHtml(specName)} · ${escapeHtml(formatVolumesCount(areaProducts.length))}</h2>
+              <h2 id="progression-title">${escapeHtml(specName)}</h2>
               <p class="band-lead">${escapeHtml(t('progressionLead'))}</p>
             </div>
             <div class="progression-rail">
@@ -853,19 +844,15 @@
       // Outras especialidades para navegação contínua
       const othersHtml = specialties
         .filter(other => other.id !== spec.id)
-        .map(other => {
-          const count = productsBySpecialty(other.id).length;
-          return `
+        .map(other => `
             <a class="other-spec-card theme-${escapeHtml(other.theme)}" href="${escapeHtml(specialtyUrl(other.slug))}">
               <img src="${escapeHtml(assetUrl(other.artImage))}" alt="" loading="lazy">
               <div>
-                <span class="pill-volume">${escapeHtml(formatVolumesCount(count))}</span>
                 <h3>${escapeHtml(pick(other.name))}</h3>
                 <p>${escapeHtml(pick(other.tagline))}</p>
               </div>
               <svg><use href="#arrow"/></svg>
-            </a>`;
-        }).join('');
+            </a>`).join('');
 
       mount.innerHTML = `
         <section class="specialty-hero theme-${escapeHtml(spec.theme)}">

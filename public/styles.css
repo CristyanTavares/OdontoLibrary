@@ -117,11 +117,6 @@ h1 span+span{color:var(--blue)}
 .tile,.guide{position:relative;border-radius:calc(1.03 * var(--unit));text-align:left;isolation:isolate;font-weight:700;transition:transform .25s ease,box-shadow .25s ease}
 .tile{display:block;overflow:hidden;height:clamp(150px,15.6 * var(--unit),262px);font-family:var(--headline);font-size:clamp(15px,1.88 * var(--unit),31px);letter-spacing:-.045em}
 .tile span{position:absolute;top:6.7%;left:7%;right:7%;z-index:1;line-height:1.06}
-.tile-count{
-  position:absolute;left:7%;bottom:7%;z-index:2;
-  font-family:Inter,Arial,sans-serif;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.02em;
-  padding:4px 10px;border-radius:999px;background:#ffffffeb;color:var(--ink);box-shadow:0 4px 12px #070f3514;
-}
 .tile img{
   position:absolute;bottom:0;right:-2%;width:100%;object-fit:contain;object-position:center bottom;
   filter:drop-shadow(0 5px 6px rgb(39 30 55 / .13));transition:transform .4s ease;transform-origin:58% 100%;
@@ -526,9 +521,8 @@ h1 span+span{color:var(--blue)}
   transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
 }
 .specialty-card-banner{
-  display:block;position:relative;padding:20px 24px 0;min-height:236px;overflow:hidden;
+  display:block;position:relative;padding:22px 24px 0;min-height:214px;overflow:hidden;
 }
-.specialty-banner-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
 .specialty-banner-visual{
   position:relative;height:192px;display:flex;align-items:flex-end;justify-content:space-between;
 }
@@ -713,7 +707,7 @@ h1 span+span{color:var(--blue)}
 }
 .other-spec-card img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 6px rgb(39 30 55 / .12))}
 .other-spec-card>div{flex:1;min-width:0}
-.other-spec-card h3{font-size:17px;letter-spacing:-.03em;margin:6px 0 4px}
+.other-spec-card h3{font-size:17px;letter-spacing:-.03em;margin:0 0 4px}
 .other-spec-card p{font-size:13px;line-height:1.4;color:#33456b}
 .other-spec-card svg{width:20px;height:20px;color:var(--ink);flex:none}
 
@@ -854,7 +848,6 @@ h1 span+span{color:var(--blue)}
   .link{font-size:clamp(13.5px,3.88 * var(--phone),21px)}
   .tile{height:calc(32.9 * var(--phone));font-size:clamp(14.5px,4.93 * var(--phone),27px);border-radius:calc(2.75 * var(--phone))}
   .tile span{top:5.2%;left:7.4%;right:7.4%}
-  .tile-count{font-size:10.5px;padding:3px 8px;left:6%;bottom:6%}
   .tile img{filter:drop-shadow(0 3px 4px rgb(39 30 55 / .12))}
   .endodontia img{bottom:-22%}
   .cirurgia img{height:81%;right:0}
