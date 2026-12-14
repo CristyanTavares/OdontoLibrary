@@ -37,7 +37,43 @@
       ]
     }
   ],
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/bucomaxilo",
+      "destination": "/bucomaxilo/",
+      "permanent": true
+    },
+    {
+      "source": "/omfs",
+      "destination": "/omfs/",
+      "permanent": true
+    },
+    {
+      "source": "/odontopediatria",
+      "destination": "/odontopediatria/",
+      "permanent": true
+    },
+    {
+      "source": "/endodontia",
+      "destination": "/endodontia/",
+      "permanent": true
+    },
+    {
+      "source": "/es/endodontia",
+      "destination": "/es/endodontia/",
+      "permanent": true
+    },
+    {
+      "source": "/en/endodontics",
+      "destination": "/en/endodontics/",
+      "permanent": true
+    },
+    {
+      "source": "/it/endodonzia",
+      "destination": "/it/endodonzia/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/especialidades/:slug",
@@ -46,6 +82,62 @@
     {
       "source": "/especialidades/:slug/",
       "destination": "/especialidade.html"
+    },
+    {
+      "source": "/bucomaxilo/",
+      "destination": "https://ctbmf.vercel.app/"
+    },
+    {
+      "source": "/bucomaxilo/:path*",
+      "destination": "https://ctbmf.vercel.app/:path*"
+    },
+    {
+      "source": "/omfs/",
+      "destination": "https://omst.vercel.app/"
+    },
+    {
+      "source": "/omfs/:path*",
+      "destination": "https://omst.vercel.app/:path*"
+    },
+    {
+      "source": "/odontopediatria/",
+      "destination": "https://pediatriaodonto.vercel.app/"
+    },
+    {
+      "source": "/odontopediatria/:path*",
+      "destination": "https://pediatriaodonto.vercel.app/:path*"
+    },
+    {
+      "source": "/endodontia/",
+      "destination": "https://endodontiapt.vercel.app/"
+    },
+    {
+      "source": "/endodontia/:path*",
+      "destination": "https://endodontiapt.vercel.app/:path*"
+    },
+    {
+      "source": "/es/endodontia/",
+      "destination": "https://endodontiaes.vercel.app/"
+    },
+    {
+      "source": "/es/endodontia/:path*",
+      "destination": "https://endodontiaes.vercel.app/:path*"
+    },
+    {
+      "source": "/en/endodontics/",
+      "destination": "https://endodontic.vercel.app/"
+    },
+    {
+      "source": "/en/endodontics/:path*",
+      "destination": "https://endodontic.vercel.app/:path*"
+    },
+    {
+      "source": "/it/endodonzia/",
+      "destination": "https://endodonzia.vercel.app/"
+    },
+    {
+      "source": "/it/endodonzia/:path*",
+      "destination": "https://endodonzia.vercel.app/:path*"
     }
   ]
 }

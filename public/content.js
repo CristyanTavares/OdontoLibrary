@@ -472,9 +472,9 @@ const products = [
     spreads: ['/assets/amostras/odontopediatria-1.webp', '/assets/amostras/odontopediatria-2.webp'],
     languagesAvailable: ['PT-BR'],
     lpUrl: {
-      pt: '', // Ex.: '/odontopediatria/' (após conectar rewrite no vercel.json)
-      es: '',
-      en: ''
+      pt: '/odontopediatria/',
+      es: '/odontopediatria/',
+      en: '/odontopediatria/'
     },
     volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
     releaseBadge: ['Lançamento recente', 'Lanzamiento reciente', 'Recent release'],
@@ -530,9 +530,9 @@ const products = [
     spreads: ['/assets/amostras/cirurgia-1.webp', '/assets/amostras/cirurgia-2.webp'],
     languagesAvailable: ['PT-BR', 'EN'],
     lpUrl: {
-      pt: '', // Ex.: '/bucomaxilo/' (após conectar rewrite no vercel.json)
-      es: '',
-      en: ''  // Ex.: '/omfs/' (projeto Bucomaxilofacial.en)
+      pt: '/bucomaxilo/',
+      es: '/bucomaxilo/',
+      en: '/omfs/'
     },
     volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
     releaseBadge: ['Mais procurado', 'Más buscado', 'Most popular'],
@@ -588,9 +588,9 @@ const products = [
     spreads: ['/assets/amostras/endodontia-1.webp', '/assets/amostras/endodontia-2.webp'],
     languagesAvailable: ['PT-BR', 'ES', 'EN'],
     lpUrl: {
-      pt: '', // Ex.: '/endodontia/'
-      es: '', // Ex.: '/es/endodontia/'
-      en: ''  // Ex.: '/en/endodontics/'
+      pt: '/endodontia/',
+      es: '/es/endodontia/',
+      en: '/en/endodontics/'
     },
     volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
     releaseBadge: ['Clássico do acervo', 'Clásico del catálogo', 'Catalog bestseller'],
