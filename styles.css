@@ -9,8 +9,8 @@
   --muted:#4c5c7d;
   --line:#e4ebf7;
   --headline:Poppins,Inter,sans-serif;
-  --canvas:1680px;
-  --unit:min(1vw,16.8px);
+  --canvas:1304px;
+  --unit:min(1vw,10.4px);
   --gutter:calc(4.1 * var(--unit));
   color:var(--ink);
   background:#fff;
@@ -62,27 +62,42 @@ svg{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.9;fill:none;st
 .popover [aria-pressed=true],.popover button:hover,.icon-btn:hover:enabled{background:#edf4ff;color:var(--blue)}
 
 /* A ilustração varia conforme a largura. O texto fica sempre em HTML. */
-.hero{overflow:hidden;background:linear-gradient(100deg,#f2f8ff,#eaf5fe 47%,#cbeaff)}
-.hero-inner{
-  position:relative;isolation:isolate;max-width:var(--canvas);margin:auto;
-  padding:calc(3.8 * var(--unit)) var(--gutter) calc(4.1 * var(--unit));
-  min-height:calc(36.98 * var(--unit));
-  background:radial-gradient(ellipse 47% 58% at 9% 35%,#fff 10%,#ffffffc4 36%,transparent 100%),linear-gradient(108deg,#f0f6fe,#e9f6ff 41%,#d3eafc 72%);
+.hero{
+  overflow:hidden;
+  background:radial-gradient(ellipse 47% 90% at 23% 45%,#fff 10%,transparent 100%),
+             linear-gradient(110deg,#eef6ff,#e5f4ff 45%,#c9e7fc 79%,#c4e3fd);
 }
-.hero-art{position:absolute;top:0;right:0;bottom:0;width:60.75%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 4.7%)}
+.hero-inner{position:relative;isolation:isolate;max-width:var(--canvas);margin:auto}
+.hero-art{z-index:-1}
+@media (min-width:761px){
+  .hero-inner{
+    display:flex;flex-direction:column;justify-content:center;
+    min-height:calc(30.6 * var(--unit));padding:calc(2.85 * var(--unit)) var(--gutter);
+  }
+  .hero-art{
+    position:absolute;width:calc(43.35 * var(--unit));aspect-ratio:933/568;
+    top:50%;right:calc(5.5% + .5 * var(--unit));transform:translateY(-49%);
+    mask-image:linear-gradient(to right,transparent,#000 6%,#000 90%,transparent),
+               linear-gradient(to bottom,transparent,#000 1.3%,#000 91%,transparent),
+               linear-gradient(transparent,#000 30%),
+               radial-gradient(ellipse 23% 36% at 49% 31%,#000 85%,transparent);
+    mask-composite:intersect,intersect,add;
+  }
+}
 .hero-art img{width:100%;height:100%}
 .copy{width:42%}
-.eyebrow{display:flex;align-items:center;gap:1.3em;letter-spacing:.27em;font-size:clamp(12px,1.23 * var(--unit),21px);font-weight:700;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:1.3em;letter-spacing:.27em;font-size:clamp(12px,1.06 * var(--unit),14px);font-weight:700;text-transform:uppercase}
 .eyebrow::before{content:"";width:3.34em;height:.39em;border-radius:1em;background:var(--blue)}
 h1,h2,h3{font-family:var(--headline);letter-spacing:-.049em;line-height:1.05}
-h1{font-size:calc(5.395 * var(--unit));margin:calc(3.03 * var(--unit)) 0 calc(2.25 * var(--unit)) -.034em;line-height:1.027}
+h1{font-size:calc(4.15 * var(--unit));margin:calc(1.65 * var(--unit)) 0 calc(1.52 * var(--unit)) -.034em;line-height:1.08}
 h1 span{display:block;white-space:nowrap}
 h1 span+span{color:var(--blue)}
-.summary{font-size:clamp(15px,1.765 * var(--unit),30px);line-height:1.23;max-width:18.5em;letter-spacing:-.013em}
-.actions{gap:calc(2.18 * var(--unit));margin-top:calc(2.15 * var(--unit));font-size:clamp(14px,1.615 * var(--unit),27px);font-weight:700;letter-spacing:-.035em}
+.summary{font-size:clamp(15px,1.6 * var(--unit),20px);line-height:1.38;max-width:19em;text-wrap:balance;letter-spacing:-.013em}
+.actions{gap:calc(2.3 * var(--unit));margin-top:calc(1.85 * var(--unit));font-size:clamp(14px,1.47 * var(--unit),18px);font-weight:700;letter-spacing:-.035em}
 .primary{background:var(--blue);color:white;padding:0 1.25em;min-height:2.36em;border-radius:.45em;font-weight:700;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
 .secondary{background:#eef4ff;color:var(--blue);border:1.5px solid #cfe0ff;padding:0 1.2em;min-height:2.36em;border-radius:.45em;font-weight:700;transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.actions .primary{min-width:calc(19.3 * var(--unit))}
+.actions .primary{min-width:calc(17.6 * var(--unit));border-radius:10px}
+.actions .primary,.actions .sample{min-height:46px}
 .primary:active,.secondary:active,.tile:active,.guide:active{transform:scale(.98)}
 .sample{gap:.53em;min-height:2.36em}
 .sample svg{width:1.83em;height:1.83em;stroke-width:1.1}
@@ -99,29 +114,28 @@ h1 span+span{color:var(--blue)}
 .tile,.guide{position:relative;border-radius:calc(1.03 * var(--unit));text-align:left;isolation:isolate;font-weight:700;transition:transform .25s ease}
 .tile{overflow:hidden;height:clamp(150px,15.6 * var(--unit),262px);font-family:var(--headline);font-size:clamp(15px,1.88 * var(--unit),31px);letter-spacing:-.045em}
 .tile span{position:absolute;top:6.7%;left:7%;right:7%;z-index:1;line-height:1.06}
-.tile img{position:absolute;left:0;bottom:-1px;width:100%;height:80%;object-fit:cover;object-position:right bottom;transition:transform .4s ease;transform-origin:bottom center;mask-image:linear-gradient(transparent,#000 9%)}
-.endodontia{background:linear-gradient(115deg,#e7f4ff,#c8e3f6)}
-.cirurgia{background:linear-gradient(130deg,#ffeaed,#f9e1e2)}
-.protese{background:linear-gradient(130deg,#fff2e1,#f8eadf)}
-.cirurgia img,.protese img{
-  height:85%;object-fit:contain;object-position:right bottom;
-  mask-image:linear-gradient(transparent,#000 6%),linear-gradient(90deg,transparent,#000 15%);
-  mask-composite:intersect;
+.tile img{
+  position:absolute;bottom:0;right:-2%;width:100%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 5px 6px rgb(39 30 55 / .13));transition:transform .4s ease;transform-origin:58% 100%;
 }
+.endodontia{background:linear-gradient(115deg,#e7f4ff,#c8e3f6)}
+.endodontia img{height:100%;bottom:-20%;right:-8%;rotate:9deg;transform-origin:center}
+.cirurgia{background:linear-gradient(130deg,#ffeaed,#f9e1e2)}
+.cirurgia img{height:84%;bottom:1%}
+.protese{background:linear-gradient(130deg,#fff2e1,#f8eadf)}
+.protese img{height:97%;bottom:-14%;right:-4%;rotate:9deg;transform-origin:center}
 .odontopediatria{background:linear-gradient(145deg,#c3f6e8,#9be2c8)}
 .tile.odontopediatria{font-size:clamp(14px,1.68 * var(--unit),28px)}
-.odontopediatria img{height:76%;object-fit:cover;object-position:center bottom}
+.odontopediatria img{height:81%}
 .guide{
-  grid-column:1/-1;height:clamp(124px,11.2 * var(--unit),190px);margin-top:calc(.5 * var(--unit));
+  grid-column:1/-1;height:clamp(124px,11.2 * var(--unit),190px);margin-top:13px;
   padding:0 clamp(24px,3.6 * var(--unit),64px) 0 clamp(150px,14.8 * var(--unit),254px);
   display:flex;align-items:center;justify-content:flex-end;
   background:linear-gradient(110deg,#e4d5f8,#f3e5ff 58%,#e9d9fb);
 }
-.guide img{height:100%;width:100%;object-fit:contain;object-position:left bottom;border-bottom-left-radius:inherit}
-.guide picture{
-  position:absolute;z-index:-1;bottom:0;left:0;height:113%;width:auto;aspect-ratio:251/258;
-  mask-image:linear-gradient(to right,black 90%,transparent 100%),linear-gradient(to bottom,transparent 0,black 6%);
-  mask-composite:intersect;border-bottom-left-radius:inherit;
+.guide img{
+  position:absolute;z-index:-1;bottom:0;left:0;height:116%;width:auto;max-width:none;
+  transform:translateX(-13%);pointer-events:none;
 }
 .guide-text{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,2.5 * var(--unit),44px);
@@ -220,11 +234,11 @@ h1 span+span{color:var(--blue)}
   box-shadow:0 16px 34px #070f3524;border:1px solid #ffffff;
   overflow:hidden;
 }
-.collage-thumb img{width:100%;height:100%;object-fit:cover;border-radius:11px}
-.collage-thumb.theme-endodontia img{background:#dff1ff}
-.collage-thumb.theme-cirurgia img{background:#fde7ea}
-.collage-thumb.theme-protese img{background:#fdf0df}
-.collage-thumb.theme-odontopediatria img{background:#c2f4e5}
+.collage-thumb img{width:100%;height:100%;object-fit:contain;border-radius:11px}
+.collage-thumb.theme-endodontia img,:is(.track-book,.item-info)[data-id="endodontia"] img{background:#dff1ff}
+.collage-thumb.theme-cirurgia img,:is(.track-book,.item-info)[data-id="cirurgia"] img{background:#fde7ea}
+.collage-thumb.theme-protese img,:is(.track-book,.item-info)[data-id="protese"] img{background:#fdf0df}
+.collage-thumb.theme-odontopediatria img,:is(.track-book,.item-info)[data-id="odontopediatria"] img{background:#c2f4e5}
 
 .releases-dots-bar{background:#fff;padding:16px var(--gutter);border-top:1px solid #edf2fb}
 .releases-dots{max-width:var(--canvas);margin:auto;display:flex;align-items:center;justify-content:center;gap:10px}
@@ -275,9 +289,7 @@ h1 span+span{color:var(--blue)}
   border-radius:14px;background:#f7faff;border:1px solid #e7eefb;text-align:left;overflow:hidden;
   transition:background .18s ease,border-color .18s ease,transform .18s ease;
 }
-.track-book img{width:46px;height:42px;object-fit:cover;border-radius:9px;flex:none}
-.track-book[data-id="cirurgia"] img{background:#fbe6e9}
-.track-book[data-id="protese"] img{background:#fcf0e0}
+.track-book img{width:46px;height:42px;object-fit:contain;border-radius:9px;flex:none}
 .track-book span{flex:1;min-width:0}
 .track-book strong{display:block;font-size:14.5px;line-height:1.25;letter-spacing:-.02em}
 .track-book small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
@@ -368,7 +380,10 @@ h1 span+span{color:var(--blue)}
 .offer-single .offer-list svg{color:var(--blue)}
 .offer-combo .offer-list svg{color:#6fa4ff}
 .offer-actions{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
-.offer-actions .primary,.offer-actions .secondary{min-height:50px;padding:0 24px;border-radius:14px;font-size:16px}
+.offer-actions .primary,.offer-actions .secondary{
+  min-height:50px;max-width:100%;padding:0 24px;border-radius:14px;font-size:16px;
+  white-space:normal;text-align:center;text-wrap:balance;
+}
 .offer-combo .primary{background:#1855ff;box-shadow:0 12px 28px #063ff44d}
 
 .faq-block{
@@ -447,7 +462,28 @@ h1 span+span{color:var(--blue)}
   .footer-action:hover{border-color:var(--blue);color:var(--blue);background:#f0f6ff}
 }
 
-/* Telas intermediárias desktop (761px–1000px): protege legibilidade mínima e impede quebra na nav */
+/* Desktop compacto */
+@media (min-width:1101px){
+  :root{
+    --unit:clamp(10.4px,.82vw,12.4px);
+    --gutter:calc(5 * var(--unit));
+  }
+  .head-inner{height:clamp(64px,5vw,72px);padding-inline:var(--gutter)}
+  .nav,.utilities{font-size:clamp(14px,1.16vw,16px)}
+  .nav{margin-left:0}
+  .mine{min-height:38px}
+  .summary{font-size:max(17px,1.6 * var(--unit))}
+  .actions{font-size:clamp(16px,1.47 * var(--unit),18px)}
+  #especialidades{padding:calc(2.25 * var(--unit)) var(--gutter) calc(3 * var(--unit));gap:calc(1.32 * var(--unit))}
+  .section-head{margin:0 0 calc(.55 * var(--unit))}
+  .section-head h2{font-size:calc(3 * var(--unit))}
+  .link,.guide .with-icon{font-size:clamp(15px,1.38 * var(--unit),17px)}
+  .tile{height:calc(16.4 * var(--unit))}
+  .guide{margin-top:calc(.88 * var(--unit))}
+  .guide strong{font-size:calc(2.68 * var(--unit))}
+}
+
+/* Telas intermediárias (761px–1040px) */
 @media (min-width:761px) and (max-width:1040px){
   .head-inner{padding:0 2.6vw}
   .brand{font-size:clamp(17px,2.15vw,24px)}
@@ -455,10 +491,7 @@ h1 span+span{color:var(--blue)}
   .nav{margin-left:0;gap:clamp(10px,1.6vw,20px)}
   .utilities{gap:clamp(8px,1.2vw,16px)}
   .primary,.mine{min-height:40px}
-  .actions{font-size:clamp(14px,1.73vw,18px)}
-  .hero-inner{padding-bottom:3.5vw}
-  .summary{font-size:clamp(15px,1.94vw,20px)}
-  .eyebrow{font-size:clamp(12px,1.35vw,15px)}
+  .actions .primary,.actions .sample{min-height:40px}
   .link{font-size:clamp(14px,1.75vw,18px)}
   .guide .with-icon{font-size:clamp(14px,1.75vw,18px)}
   .benefits-grid,.upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -467,7 +500,7 @@ h1 span+span{color:var(--blue)}
   .footer-top{grid-template-columns:1.1fr 1fr}
 }
 
-/* Mobile (<= 760px): preserva integralmente a composição mobile da Home */
+/* Mobile (<= 760px) */
 @media (max-width:760px){
   :root{--phone:min(1vw,5.6px);--gutter:20px}
   .desktop{display:none!important}
@@ -490,8 +523,7 @@ h1 span+span{color:var(--blue)}
   .actions .primary{width:93.2%;border-radius:calc(2.93 * var(--phone));min-height:max(46px,11.36 * var(--phone))}
   #especialidades{max-width:560px;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(1.3 * var(--phone));padding:calc(6.8 * var(--phone)) calc(3.45 * var(--phone)) calc(6.5 * var(--phone))}
   .guide{grid-row:1;grid-column:1/-1;height:calc(33.2 * var(--phone));border-radius:calc(3.7 * var(--phone));margin:0 -.55%;padding:0}
-  .guide picture{height:120%;width:42.8%;aspect-ratio:auto;mask-image:linear-gradient(to right,black 90%,transparent),linear-gradient(to bottom,transparent 0,black 3%);mask-composite:intersect}
-  .guide img{object-fit:fill}
+  .guide img{height:118%;transform:translateX(-13.5%)}
   .guide-text{width:55.2%;display:block}
   .guide strong{display:block;font-size:clamp(22px,7.86 * var(--phone),44px);letter-spacing:-.043em;line-height:.96}
   .guide strong span{display:block}
@@ -501,10 +533,11 @@ h1 span+span{color:var(--blue)}
   .link{font-size:clamp(13.5px,3.88 * var(--phone),21px)}
   .tile{height:calc(32.9 * var(--phone));font-size:clamp(14.5px,4.93 * var(--phone),27px);border-radius:calc(2.75 * var(--phone))}
   .tile span{top:5.2%;left:7.4%;right:7.4%}
-  .tile img{height:81%;object-fit:fill;mask-image:linear-gradient(transparent,#000 9%)}
-  .cirurgia img,.protese img{height:86.5%;object-fit:fill;mask-image:linear-gradient(transparent,#000 5%)}
+  .tile img{filter:drop-shadow(0 3px 4px rgb(39 30 55 / .12))}
+  .endodontia img{bottom:-22%}
+  .cirurgia img{height:81%;right:0}
+  .protese img{bottom:-17%}
   .tile.odontopediatria{font-size:clamp(13.5px,4.38 * var(--phone),24px)}
-  .odontopediatria img{height:77%;object-fit:cover}
 
   .releases-arrows{display:none}
   .releases-bar-inner{padding:26px var(--gutter) 18px}
@@ -526,10 +559,9 @@ h1 span+span{color:var(--blue)}
   .link{font-size:clamp(15px,2.3vw,22px)}
   .tile,.guide{height:28vw;border-radius:2vw}
   .tile{font-size:clamp(18px,3.45vw,32px)}
-  .tile img{width:88%;left:auto;right:0;object-fit:cover;mask-image:linear-gradient(transparent,#000 6%),linear-gradient(90deg,transparent,#000 18%);mask-composite:intersect}
   .tile.odontopediatria{display:block!important;font-size:clamp(17px,3vw,29px)}
   .guide{grid-column:1/-1;height:21vw;margin-top:1.7vw;padding:0 3.5vw 0 26vw}
-  .guide picture{width:auto;height:114%;aspect-ratio:251/258}
+  .guide img{height:112%}
   .guide-text{width:100%;display:flex;align-items:center;justify-content:space-between;gap:3vw}
   .guide strong{font-size:clamp(24px,4.2vw,42px)}
   .guide .with-icon,html:not(:lang(pt)) .guide .with-icon{font-size:clamp(15px,2.3vw,24px);margin:0}
@@ -622,9 +654,7 @@ dialog::backdrop{background:#07102d6b;backdrop-filter:blur(5px)}
 .item{display:flex;align-items:center;gap:8px;min-height:84px;border-bottom:1px solid #e6ebf6;padding:12px 0}
 .item:last-child{border-bottom:0;padding-bottom:0}
 .item-info{display:flex;align-items:center;gap:15px;text-align:left;flex:1;letter-spacing:-.02em}
-.item-info img{width:80px;aspect-ratio:1.08;object-fit:cover;border-radius:12px}
-.item-info[data-id="cirurgia"] img{background:#fbe6e9}
-.item-info[data-id="protese"] img{background:#fcf0e0}
+.item-info img{width:80px;aspect-ratio:1.08;object-fit:contain;border-radius:12px}
 .item-info strong{display:block;font-size:17px;letter-spacing:-.035em}
 .item-info small{display:block;font-size:13px;color:#52617e;margin-top:3px}
 .saved-mark{color:var(--blue)}
@@ -686,8 +716,6 @@ dialog.reader{width:min(890px,98vw);height:94vh;height:94dvh;max-height:94dvh}
   .reader-buy.is-final{width:100%}
 }
 
-:lang(es) h1{font-size:calc(5.08 * var(--unit))}
-:lang(en) h1{font-size:calc(4.95 * var(--unit))}
 html:not(:lang(pt)) .tile.odontopediatria{font-size:clamp(13.5px,1.52 * var(--unit),25px)}
 html:not(:lang(pt)) .guide .with-icon{font-size:clamp(14px,1.5 * var(--unit),25px)}
 @media (min-width:761px) and (max-width:1100px) and (max-aspect-ratio:1/1){

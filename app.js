@@ -116,6 +116,7 @@
   const t = key => copy[key]?.[language] ?? copy[key]?.[0] ?? '';
 
   const bookById = id => books.find(book => book.id === id);
+  const bookArtURL = book => `assets/art/especialidades/${encodeURIComponent(book.id)}.webp`;
   const pageURL = (book, index) => `assets/amostras/${book.id}-${index}.webp`;
   const featuredBooks = () => books
     .filter(book => book.release && book.release.featured)
@@ -193,7 +194,7 @@
             <img class="collage-page back" src="${escapeHtml(page2)}" alt="" loading="${loadingAttr}">
             <img class="collage-page front" src="${escapeHtml(page1)}" alt="" loading="${loadingAttr}">
             <div class="collage-thumb theme-${escapeHtml(theme)}">
-              <img src="assets/art/${escapeHtml(book.id)}.webp" alt="" loading="${loadingAttr}">
+              <img src="${bookArtURL(book)}" alt="" loading="${loadingAttr}">
             </div>
           </div>`;
 
@@ -247,7 +248,7 @@
       const recommended = track.bookIds.map(id => bookById(id)).filter(Boolean);
       const bookButtons = recommended.map(book => `
         <button type="button" class="track-book" data-action="details" data-id="${escapeHtml(book.id)}">
-          <img src="assets/art/${escapeHtml(book.id)}.webp" alt="" loading="lazy">
+          <img src="${bookArtURL(book)}" alt="" loading="lazy">
           <span>
             <strong>${escapeHtml(t(book.id))}</strong>
             <small>${escapeHtml(book.name[language])}</small>
@@ -669,7 +670,7 @@
     $('#results').innerHTML = filtered.map(book => `
       <div class="item">
         <button class="item-info" data-action="details" data-id="${book.id}">
-          <img src="assets/art/${book.id}.webp" alt="">
+          <img src="${bookArtURL(book)}" alt="">
           <span><strong>${escapeHtml(t(book.id))}</strong><small>${escapeHtml(book.name[language])} · ${escapeHtml(book.lang)}</small></span>
         </button>${mark(book)}
       </div>`).join('') || `<div class="empty"><p>${escapeHtml(t(name === 'saved' ? 'empty' : 'noMatches'))}</p>

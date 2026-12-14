@@ -31,7 +31,7 @@ Site editorial da **OdontoLibrary** (arquitetura preparada para múltiplas pági
 
 Toda atualização editorial acontece em `content.js`:
 
-1. **Novo lançamento no carrossel:** adicione o novo livro em `books` (com `release.featured = true` e `release.order` no topo), coloque a miniatura em `assets/art/ID.webp` e as amostras em `assets/amostras/ID-1.webp`, `ID-2.webp`, etc. O carrossel atualiza automaticamente em PT, ES e EN.
+1. **Novo lançamento no carrossel** — Adicione o novo livro em `books` (com `release.featured = true` e `release.order` no topo), coloque a miniatura em `assets/art/especialidades/ID.webp` e as amostras em `assets/amostras/ID-1.webp`, `ID-2.webp`, etc. O carrossel atualiza automaticamente em PT, ES e EN.
    - Se quiser uma arte exclusiva no slide do carrossel, preencha `release.bannerImage`. Se deixar vazio, o site monta automaticamente a composição com a miniatura e as páginas de amostra.
 2. **Links de venda (Hotmart / LPs):**
    - Preencha `buyUrl` (LP dedicada do livro) e opcionalmente `checkoutUrl` (checkout direto Hotmart) em cada item de `books`.
