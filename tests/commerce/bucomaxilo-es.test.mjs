@@ -20,30 +20,56 @@ function open(links, pixel = '123456789') {
   }
   w.HTMLDialogElement.prototype.showModal = function(){ this.open = true; };
   w.HTMLDialogElement.prototype.close = function(){ this.open = false; };
+  w.matchMedia = query => ({ matches: false, addEventListener() {} });
+  w.HTMLImageElement.prototype.decode = async function() {};
+  w.Image = function() {
+    return {
+      naturalWidth: 600,
+      decode: async () => {},
+      set src(value) { queueMicrotask(() => this.onload()); }
+    };
+  };
   w.eval(file('atlas.js'));
   w.eval(file('../../assets/ofertas/campanhas.js'));
   return w;
 }
 
-test('El catálogo ES abre la página local y todas las muestras existen', () => {
+test('La página ES conserva las once secciones, el lector, las muestras y las dos galerías del original', async () => {
   const w = open([]);
   const d = w.document;
   assert.match(file('../../content.js'),/es: '\/es\/bucomaxilo\/'/);
   assert.equal(d.documentElement.lang,'es-419');
-  assert.equal(d.querySelectorAll('[data-page]').length,16);
-  assert.equal(d.querySelectorAll('.guideArt').length,3);
-  for(const el of d.querySelectorAll('[src],[href^="muestras/"],link[rel=stylesheet]')){
+  assert.deepEqual(Array.from(d.querySelectorAll('main section'), el => el.id || el.getAttribute('aria-labelledby') || ''), [
+    'top','pain-title','method','','samples','modules','audience-title','guides','','offer','faq'
+  ]);
+  const samples = JSON.parse(d.getElementById('sample-data').textContent);
+  assert.equal(samples.filter(x=>x.group==='atlas').length,16);
+  assert.equal(samples.filter(x=>x.group==='guides').length,9);
+  assert.equal(d.querySelectorAll('[data-carousel-pause]').length,2);
+  assert.equal(d.querySelectorAll('.ctbmf_galleryItem').length,36);
+  assert.equal(d.querySelectorAll('#faq details').length,6);
+  for(const el of d.querySelectorAll('[src],link[rel="stylesheet"],link[rel="preload"]')){
     const name = el.getAttribute('src') || el.getAttribute('href');
     assert.ok(existsSync(new URL(name,base)),name);
   }
-  d.querySelector('#next').click();
-  assert.equal(d.querySelector('.spread:not([hidden]) a').dataset.page,'4');
-  d.querySelector('.spread:not([hidden]) a').click();
-  assert.match(d.querySelector('#page').src,/atlas-4\.webp$/);
-  d.querySelector('#forward').click();
-  assert.match(d.querySelector('#page').src,/atlas-5\.webp$/);
-  d.querySelector('#viewer [data-close]').click();
-  assert.equal(d.querySelector('#viewer').open,false);
+  for(const {src,thumb,id} of samples) {
+    for (const path of [src,thumb]) assert.ok(existsSync(new URL(path,base)),id);
+  }
+  for (const link of d.querySelectorAll('a[href^="#"]')) assert.ok(d.getElementById(link.hash.slice(1)));
+  await d.querySelector('#book-open').onclick();
+  assert.equal(d.querySelector('#book-spread').hidden,false);
+  assert.match(d.querySelector('#book-left img').src,/atlas-4\.webp$/);
+  assert.match(d.querySelector('#book-right img').src,/atlas-5\.webp$/);
+  d.querySelector('#book-next').click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(d.querySelector('#book-left img').src,/atlas-26\.webp$/);
+  d.querySelector('#book-close').click();
+  d.querySelector('[data-sample="guia3-051"]').click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(d.querySelector('#sample-dialog').open,true);
+  assert.match(d.querySelector('#sample-full').src,/guia3-51\.webp$/);
+  d.querySelector('#sample-close').click();
+  assert.equal(d.querySelector('#sample-dialog').open,false);
   w.close();
 });
 
@@ -56,7 +82,7 @@ test('Sin los tres destinos ES, solo hay avisos de lanzamiento, sin Pixel ni eve
     assert.equal(d.body.dataset.sales,'preview');
     assert.equal(w.fbq,undefined);
     assert.equal(d.querySelectorAll('[data-checkout],a[href*="pay.hotmart.com"],script[src^="https:"]').length,0);
-    for (const button of d.querySelectorAll('.plans a')) {
+    for (const button of d.querySelectorAll('#cta-basic,#cta-complete,#upgrade-accept,#upgrade-decline')) {
       const target = new URL(button.href);
       assert.equal(target.searchParams.get('lang'), 'es');
       assert.match(target.searchParams.get('topic'), /CTBMF Vol\. I ES/);
@@ -81,10 +107,10 @@ test('Hotmart ES con tres enlaces simulados conserva la atribución y envía USD
   const queue = w.fbq.queue;
   assert.deepEqual(Array.from(queue, a => a[1]),['123456789','PageView','ViewContent']);
   assert.equal(d.querySelectorAll('script[src*="cdn.utmify.com.br"]').length,1);
-  d.querySelector('#basic').click();
-  assert.ok(d.querySelector('#upgrade').open);
+  d.querySelector('#cta-basic').click();
+  assert.ok(d.querySelector('#upgrade-dialog').open);
   assert.equal(queue.length,3);
-  const expected = [['decline','basico',14.90],['complete','completo',24.90],['accept','upgrade',19.90]];
+  const expected = [['upgrade-decline','basico',14.90],['cta-complete','completo',24.90],['upgrade-accept','upgrade',19.90]];
   for (const [id,offer,total] of expected) {
     const link = d.getElementById(id);
     const params = new URL(link.href).searchParams;
