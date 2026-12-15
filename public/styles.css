@@ -398,7 +398,16 @@ h1 span+span{color:var(--blue)}
   transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;
 }
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.suggest-form{display:grid;gap:14px}
+.suggest-form{display:grid;gap:14px;min-width:0;position:relative}
+.suggest-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suggest-permission{display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:14px;line-height:1.45;color:var(--ink)}
+.suggest-permission input{flex:none;width:18px;height:18px;accent-color:var(--blue);margin:1px 0 0}
+.suggest-note{font-size:13px;color:#4b5b78;line-height:1.45}
+.suggest-actions button:disabled{opacity:.72;cursor:wait}
+.area-preview{padding:18px;background:#f1f6ff;border:1px solid #dce7ff;border-radius:16px}
+.area-tag{display:inline-flex;font-size:13px;font-weight:700;background:#dae7ff;color:#123cb5;border-radius:18px;padding:5px 12px;margin-bottom:10px}
+.area-preview p{font-size:15px}
+.saved-here{margin:22px 0 6px;font-size:18px;letter-spacing:-.025em}
 .field{display:grid;gap:6px}
 .field span{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
 .field input{

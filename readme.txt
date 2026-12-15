@@ -2,6 +2,9 @@
 
 Portal editorial multi-páginas da **OdontoLibrary** (HTML, CSS e JS puros, isolado em `public/` para deploy seguro na Vercel).
 
+## Sugestões
+A função odonto-suggestions grava as sugestões no Supabase exclusivo da OdontoLibrary. O e-mail é opcional e requer consentimento. Para conferir o banco, os testes e o Resend, consulte README.md. A área do usuário está em construção. As compras permanecem na Wiapy ou Hotmart.
+
 ## Estrutura principal
 - `public/index.html` — Home (Hero, Especialidades, Carrossel Últimos Lançamentos, Benefícios, Seletor Rápido por Perfil, Próximas Especialidades + Sugestões, Combo Completo *Em construção* e FAQ).
 - `public/especialidades.html` — Página de todas as especialidades ("Explorar acervo").

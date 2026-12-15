@@ -9,9 +9,7 @@ const siteConfig = {
   // basta preencher o lpUrl de cada produto abaixo (ex.: '/endodontia/' ou 'https://sua-lp.vercel.app/').
   bundleUrl: '',              // Em construção — quando pronto, preencha com a URL da oferta do Combo Completo
   bundleStatus: 'building',   // 'building' exibe selo e comentário "Em construção"
-  memberAreaUrl: '',          // Opcional: URL da área de membros — ativa o link "Já sou aluno" no rodapé
-  suggestionEndpoint: '',     // Opcional: endpoint POST JSON para sugestões/lista de espera
-  suggestionWhatsapp: '',     // Opcional: número com DDI (ex.: '5511999999999') ou link wa.me
+  suggestionEndpoint: 'https://byacldrpqyjkhbehkdhg.supabase.co/functions/v1/odonto-suggestions',
   metaPixelId: '',            // Opcional: Pixel institucional do Hub (o Hub NUNCA dispara InitiateCheckout; só PageView/ViewContent)
   utmifyScriptUrl: '',        // Opcional: ex. 'https://cdn.utmify.com.br/scripts/utms/latest.js'
   links: {
@@ -88,7 +86,14 @@ const copy = {
     'OdontoLibrary es una editorial digital dedicada a atlas visuales y guías clínicas ilustradas de odontología. Elige tu especialidad, compara los volúmenes y accede a la página completa de cada obra.',
     'OdontoLibrary is a digital publisher dedicated to visual dental atlases and illustrated clinical guides. Pick your specialty, compare volumes, and open each edition’s complete page.'
   ],
-  studentArea: ['Já sou aluno', 'Ya soy alumno', 'Member area'],
+  studentArea: ['Área do usuário', 'Área de usuario', 'My account'],
+  areaBuilding: ['Em construção', 'En construcción', 'Under construction'],
+  areaHelp: [
+    'Estamos preparando sua área do usuário. Se já comprou, consulte o e-mail de acesso enviado pela Wiapy ou pela Hotmart, conforme a plataforma da compra.',
+    'Estamos preparando tu área de usuario. Si ya compraste, consulta el correo de acceso que te envió Wiapy o Hotmart, según la plataforma de compra.',
+    'Your account area is under construction. If you already purchased a title, check the access email from the platform you used, Wiapy or Hotmart.'
+  ],
+  savedHere: ['Favoritos neste navegador', 'Favoritos en este navegador', 'Bookmarks in this browser'],
   offerPendingNotice: [
     'A página oficial desta oferta está sendo finalizada. Você pode explorar os detalhes da especialidade ou deixar seu e-mail para ser avisado.',
     'La página oficial de esta oferta se está preparando. Puedes explorar la especialidad o dejar tu correo para recibir aviso.',
@@ -177,26 +182,32 @@ const copy = {
     'Introduce un correo válido o deja este campo en blanco.',
     'Enter a valid email address or leave this field blank.'
   ],
-  suggestSuccessLocal: [
-    'Interesse registrado! Obrigado por ajudar a definir os próximos lançamentos da OdontoLibrary.',
-    '¡Interés registrado! Gracias por ayudar a definir los próximos lanzamientos de OdontoLibrary.',
-    'Interest recorded! Thank you for helping shape the next OdontoLibrary releases.'
+  suggestConsent: [
+    'Quero receber por e-mail a confirmação e o aviso de lançamento deste tema.',
+    'Quiero recibir por correo la confirmación y el aviso de lanzamiento de este tema.',
+    'Email me a confirmation and a release alert for this topic.'
   ],
-  suggestSuccessRemote: [
-    'Enviado com sucesso! Avisaremos assim que houver novidades.',
-    '¡Enviado con éxito! Te avisaremos en cuanto haya novedades.',
-    'Sent successfully! We will let you know as soon as there is news.'
+  suggestConsentRequired: [
+    'Marque a opção de aviso ou apague o e-mail para enviar só a sugestão.',
+    'Activa el aviso o borra el correo para enviar solo la sugerencia.',
+    'Select the alert option or clear your email to send just the suggestion.'
+  ],
+  suggestSuccess: ['Sugestão recebida. Obrigado por participar!', 'Recibimos tu sugerencia. ¡Gracias por participar!', 'Thank you for your suggestion!'],
+  suggestAlertSuccess: [
+    'Pedido registrado. Você está na lista de avisos deste tema.',
+    'Solicitud registrada. Estás en la lista de avisos de este tema.',
+    'Your request is saved. You’re on the alert list for this topic.'
   ],
   suggestErrorRemote: [
-    'Não foi possível enviar ao servidor agora, mas deixamos sua sugestão salva neste navegador.',
-    'No fue posible enviarlo ahora, pero dejamos tu sugerencia guardada en este navegador.',
-    'Could not reach the server right now, so we saved your suggestion in this browser.'
+    'Não foi possível confirmar o envio. Confira sua conexão e tente novamente.',
+    'No pudimos confirmar el envío. Comprueba tu conexión e inténtalo de nuevo.',
+    'We couldn’t confirm your submission. Check your connection and try again.'
   ],
-  suggestWhatsappCta: ['Enviar no WhatsApp', 'Enviar por WhatsApp', 'Send via WhatsApp'],
-  suggestWhatsappText: [
-    'Olá! Gostaria de sugerir / receber aviso sobre este material da OdontoLibrary:',
-    '¡Hola! Me gustaría sugerir / recibir aviso sobre este material de OdontoLibrary:',
-    'Hi! I would like to suggest / be notified about this OdontoLibrary title:'
+  suggestLimited: ['Muitos envios. Tente novamente em 10 minutos.', 'Demasiados envíos. Vuelve a intentarlo en 10 minutos.', 'Too many submissions. Try again in 10 minutes.'],
+  suggestPrivacy: [
+    'Use este espaço só para temas de estudo. Não inclua dados de pacientes.',
+    'Sugiere solo temas de estudio. No incluyas datos de pacientes.',
+    'Only suggest study topics. Please leave out patient information.'
   ],
   // Acesso / Combo
   offerTag: ['Formatos de acesso', 'Formatos de acceso', 'Access formats'],
@@ -220,7 +231,7 @@ const copy = {
   comboBadge: ['Acervo completo', 'Biblioteca completa', 'Full library'],
   comboTitle: ['Combo OdontoLibrary', 'Combo OdontoLibrary', 'OdontoLibrary Full Bundle'],
   comboDesc: [
-    'Reunirá todas as especialidades e volumes da OdontoLibrary em uma única assinatura/combo especial.',
+    'Estamos preparando uma seleção de volumes de diferentes especialidades em um só combo.',
     'Reunirá todas las especialidades y volúmenes de OdontoLibrary en un único acceso especial.',
     'Will bring together every OdontoLibrary specialty and volume under one special access pass.'
   ],
@@ -949,6 +960,10 @@ const suggestionChips = [
 ];
 
 const faqItems = [
+  {
+    q: ['Como acesso minha compra?', '¿Cómo accedo a mi compra?', 'How do I access my purchase?'],
+    a: copy.areaHelp
+  },
   {
     q: [
       'Como funciona o portal da OdontoLibrary?',

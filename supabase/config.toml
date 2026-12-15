@@ -1,0 +1,5 @@
+project_id = "odontolibrary"
+# Entrada pública para sugestões sem conta. O banco só aceita chamadas do servidor.
+[functions.odonto-suggestions]
+verify_jwt = false
+entrypoint = "./functions/odonto-suggestions/index.js"

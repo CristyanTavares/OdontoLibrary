@@ -1,0 +1,8 @@
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+supabase/.temp/
+supabase/.branches/
