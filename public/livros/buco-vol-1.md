@@ -17,8 +17,8 @@ Estudantes de graduação em Cirurgia, recém-formados e dentistas que operam em
 - 253 páginas
 - 10 módulos · 120 temas
 - + 3 Guias (442 págs.)
-- PT-BR · EN
-- Idiomas indicados — PT-BR, EN
+- PT-BR · ES · EN
+- Idiomas indicados — PT-BR, ES, EN
 
 ## Temas em destaque
 
@@ -37,6 +37,7 @@ A coleção de 442 páginas reúne o atlas de 253 páginas e os três guias. A o
 ## Onde encontrar a edição?
 
 - [CTBMF em português • Volume 1](https://odontolibrary.com/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Cirugía y traumatología bucomaxilofacial • Volumen I](https://odontolibrary.com/es/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/es-bucomaxilo.md)
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
 
 ## Leitura aberta

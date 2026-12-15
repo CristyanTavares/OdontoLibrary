@@ -539,10 +539,10 @@ const products = [
     coverImage: '/assets/capas/buco-vol1-3d.webp',
     coverStyle: '3d',
     spreads: ['/assets/amostras/cirurgia-1.webp', '/assets/amostras/cirurgia-2.webp'],
-    languagesAvailable: ['PT-BR', 'EN'],
+    languagesAvailable: ['PT-BR', 'ES', 'EN'],
     lpUrl: {
       pt: '/bucomaxilo/',
-      es: '/bucomaxilo/',
+      es: '/es/bucomaxilo/',
       en: '/omfs/'
     },
     volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
@@ -577,7 +577,7 @@ const products = [
       ['253 páginas', '253 páginas', '253 pages'],
       ['10 módulos · 120 temas', '10 módulos · 120 temas', '10 modules · 120 spreads'],
       ['+ 3 Guias (442 págs.)', '+ 3 Guías (442 págs.)', '+ 3 Guides (442 pp.)'],
-      ['PT-BR · EN', 'PT-BR · EN', 'PT-BR · EN']
+      ['PT-BR · ES · EN', 'PT-BR · ES · EN', 'PT-BR · ES · EN']
     ],
     highlights: [
       ['Anatomia cirúrgica detalhada de mandíbula, maxila, nervos e vasos', 'Anatomía quirúrgica detallada de mandíbula, maxilar, nervios y vasos', 'Detailed surgical anatomy of mandible, maxilla, nerves, and vessels'],

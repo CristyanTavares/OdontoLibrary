@@ -8,6 +8,9 @@
     return;
   }
   const produto = document.body.dataset.product;
+  const moeda = document.body.dataset.currency || 'BRL';
+  const pixelId = document.body.hasAttribute('data-sales')
+    ? document.body.dataset.pixelId : '1390555636571453';
   const chaves = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id',
     'fbclid','gclid','ttclid','src','sck','xcod'];
   const parametros = new URLSearchParams(location.search);
@@ -21,6 +24,7 @@
     if (valor) campanha[chave] = valor;
   }
   try { sessionStorage.setItem('odonto.attribution',JSON.stringify(campanha)); } catch {}
+  if (document.body.dataset.sales === 'preview') return;
 
   const produtoMeta = {content_ids:[produto], content_type:'product', content_name:document.title};
   for (const link of document.querySelectorAll('[data-checkout]')) {
@@ -30,7 +34,7 @@
     }
     link.href = url.href;
     link.addEventListener('click', () => {
-      window.fbq?.('track','InitiateCheckout',{...produtoMeta, currency:'BRL',value:Number(link.dataset.checkout)});
+      window.fbq?.('track','InitiateCheckout',{...produtoMeta, currency:moeda,value:Number(link.dataset.checkout)});
     });
   }
 
@@ -43,7 +47,7 @@
     for (const atributo of atributos) script.setAttribute(atributo,'');
     document.head.append(script);
   }
-  if (!window.fbq) {
+  if (pixelId && !window.fbq) {
     const fila = function() {
       if (fila.callMethod) fila.callMethod.apply(fila,arguments);
       else fila.queue.push(arguments);
@@ -51,10 +55,10 @@
     Object.assign(fila,{push:fila,loaded:true,version:'2.0',queue:[]});
     window.fbq = window._fbq = fila;
     carregar('https://connect.facebook.net/en_US/fbevents.js');
-    fila('init','1390555636571453');
+    fila('init',pixelId);
     fila('track','PageView');
   }
-  window.fbq('track','ViewContent',produtoMeta);
+  if (pixelId) window.fbq?.('track','ViewContent',produtoMeta);
   carregar('https://cdn.utmify.com.br/scripts/utms/latest.js',
     ['data-utmify-prevent-xcod-sck','data-utmify-prevent-subids']);
 })();

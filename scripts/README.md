@@ -10,6 +10,21 @@ O portal é estático. Rode `node scripts/gerar.mjs` na raiz do repositório dep
 - Edite preços, planos, links e amostras em `scripts/ofertas.mjs`. Cada campo `checkout` vazio ativa o aviso de lançamento daquele plano. Para abrir as vendas de Prótese, informe os links Wiapy corretos do básico e do completo e rode o gerador. Confira idioma, preço e conteúdo dos dois pedidos. O modelo em `scripts/pagina-oferta.mjs` gera `public/endodontia/index.html` e `public/protese/index.html`. As imagens de amostra seguem a numeração de páginas dos PDFs, contando a capa.
 - Mantenha arquivos pagos, telas pós-compra, dados pessoais e parâmetros de campanhas fora do acervo público. O arquivo robots.txt orienta rastreadores. O acesso a dados restritos depende de autorização no servidor.
 
+## Bucomaxilo em espanhol
+
+A página do Volume I fica em `public/es/bucomaxilo/`. Edite `ofertas.js` nesse diretório. Os valores são totais em centavos de dólar.
+
+| Campo | Conteúdo |
+|---|---|
+| `pixelId` | ID do Pixel da Meta específico para espanhol |
+| `basic.checkout` | Link Hotmart ES do Atlas a US$ 14,90 |
+| `complete.checkout` | Link Hotmart ES do Atlas com três guias a US$ 24,90 |
+| `upgrade.checkout` | Link Hotmart ES do pacote com desconto a US$ 19,90, total após escolher o básico |
+
+Enquanto faltar um link válido, os botões oferecem o formulário de aviso em espanhol. Com três links distintos a página habilita os checkouts. O Pixel só carrega com o ID preenchido no domínio de produção. A UTMify usa o mesmo script das outras páginas locais.
+
+Antes de liberar anúncios, confira na Hotmart o idioma, o preço e os arquivos de cada oferta. Inclua o produto ES no webhook internacional e as três ofertas no painel de vendas. Teste a página no celular, inclusive a recusa e o aceite do upgrade. Use `node --test tests/commerce/bucomaxilo-es.test.mjs` para verificar o fluxo com URLs simuladas.
+
 ## Conferência da página inicial após a publicação
 
 1. Confirme que `https://odontolibrary.com/` abre com o título “OdontoLibrary | Atlas e Livros Ilustrados de Odontologia”. O título e a descrição vêm de `scripts/gerar.mjs`. Ao editar os textos visíveis, mantenha a versão em português de `public/content.js` alinhada com `public/index.html`.

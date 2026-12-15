@@ -21,6 +21,12 @@
       ]
     },
     {
+      "source": "/es/bucomaxilo/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/es-bucomaxilo.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
       "source": "/omfs/",
       "headers": [
         { "key": "Link", "value": "<https://odontolibrary.com/edicoes/omfs.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
@@ -123,6 +129,11 @@
     {
       "source": "/bucomaxilo",
       "destination": "/bucomaxilo/",
+      "permanent": true
+    },
+    {
+      "source": "/es/bucomaxilo",
+      "destination": "/es/bucomaxilo/",
       "permanent": true
     },
     {

@@ -15,6 +15,7 @@ Trocar a interface não traduz um livro adquirido. Confira o idioma na página d
 ## Páginas por idioma
 
 - [CTBMF em português • Volume 1](https://odontolibrary.com/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Cirugía y traumatología bucomaxilofacial • Volumen I](https://odontolibrary.com/es/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/es-bucomaxilo.md)
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
 - [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
 - [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)

@@ -55,6 +55,7 @@ Escolha uma prancha de anatomia, identifique o lado e a vista, depois cubra a le
 ## Edições relacionadas
 
 - [CTBMF em português • Volume 1](https://odontolibrary.com/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Cirugía y traumatología bucomaxilofacial • Volumen I](https://odontolibrary.com/es/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/es-bucomaxilo.md)
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
 
 ## Continue explorando
