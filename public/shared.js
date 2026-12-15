@@ -454,6 +454,7 @@
                 <ul>
                   <li><a href="${escapeHtml(homeHref)}" data-t="home">${escapeHtml(t('home'))}</a></li>
                   <li><a href="${escapeHtml(specialtiesUrl())}" data-t="areas">${escapeHtml(t('areas'))}</a></li>
+                  <li><a href="/guias" lang="pt-BR">Guias de estudo (PT)</a></li>
                   <li><a href="${escapeHtml(releasesHref)}" data-t="releases">${escapeHtml(t('releases'))}</a></li>
                   <li><a href="${escapeHtml(profilesHref)}" data-t="profilesNav">${escapeHtml(t('profilesNav'))}</a></li>
                   <li><a href="${escapeHtml(upcomingHref)}" data-t="upcomingNav">${escapeHtml(t('upcomingNav'))}</a></li>
