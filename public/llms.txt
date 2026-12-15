@@ -1,0 +1,79 @@
+# OdontoLibrary
+
+> Editora digital de odontologia. Guias de estudo com referências, catálogo de especialidades, fichas de volumes e ajuda do portal. Conteúdo predominantemente em português do Brasil, com páginas de edições também em inglês, espanhol e italiano.
+
+As fichas informam o estado editorial dos títulos. As condições comerciais são as da oferta vigente. Os guias são educacionais e não substituem a avaliação clínica.
+
+## Portal
+
+- [OdontoLibrary • Biblioteca digital de odontologia](https://odontolibrary.com/index.md)
+- [Especialidades odontológicas e volumes da OdontoLibrary](https://odontolibrary.com/especialidades.md)
+- [Guias abertos de odontologia](https://odontolibrary.com/guias.md)
+
+## Especialidades
+
+- [Bucomaxilofacial • Acervo OdontoLibrary](https://odontolibrary.com/especialidades/bucomaxilofacial.md)
+- [Odontopediatria • Acervo OdontoLibrary](https://odontolibrary.com/especialidades/odontopediatria.md)
+- [Endodontia • Acervo OdontoLibrary](https://odontolibrary.com/especialidades/endodontia.md)
+- [Prótese sobre Implantes • Acervo OdontoLibrary](https://odontolibrary.com/especialidades/protese.md)
+
+## Guias de estudo
+
+- [“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares.md)
+- [Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo.md)
+- [Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2.md)
+- [Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa.md)
+
+## Livros e volumes
+
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md)
+- [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md)
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md)
+- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3](https://odontolibrary.com/livros/buco-vol-3.md)
+
+## Perfis de estudo
+
+- [Graduação • Plano de revisão em odontologia](https://odontolibrary.com/perfis/graduacao.md)
+- [Clínica Geral • Plano de revisão em odontologia](https://odontolibrary.com/perfis/clinica-geral.md)
+- [Cirurgia & Residência • Plano de revisão em odontologia](https://odontolibrary.com/perfis/cirurgia-residencia.md)
+- [Revisão & Provas • Plano de revisão em odontologia](https://odontolibrary.com/perfis/revisao-provas.md)
+
+## Funções do portal
+
+- [O que é a OdontoLibrary?](https://odontolibrary.com/funcoes/sobre.md)
+- [Como chegar de um tema ao volume certo?](https://odontolibrary.com/funcoes/navegacao.md)
+- [Como rever a abertura da OdontoLibrary?](https://odontolibrary.com/funcoes/abertura.md)
+- [Como encontrar um livro por tema ou volume?](https://odontolibrary.com/funcoes/busca.md)
+- [Como separar as especialidades disponíveis das próximas?](https://odontolibrary.com/funcoes/filtros.md)
+- [Como navegar pelos últimos lançamentos?](https://odontolibrary.com/funcoes/lancamentos.md)
+- [Como estudar com as pranchas ilustradas?](https://odontolibrary.com/funcoes/beneficios.md)
+- [Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md)
+- [Como comparar os volumes de uma coleção?](https://odontolibrary.com/funcoes/volumes.md)
+- [Onde posso ver páginas de uma obra?](https://odontolibrary.com/funcoes/amostras.md)
+- [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+- [Como mudar o idioma do portal e conferir o da obra?](https://odontolibrary.com/funcoes/idiomas.md)
+- [Quais especialidades estão em produção?](https://odontolibrary.com/funcoes/proximos.md)
+- [Como sugerir um tema sem informar e-mail?](https://odontolibrary.com/funcoes/sugestoes.md)
+- [Como pedir um aviso de lançamento?](https://odontolibrary.com/funcoes/avisos.md)
+- [O Combo OdontoLibrary já está disponível?](https://odontolibrary.com/funcoes/combo.md)
+- [Como conferir exatamente o que está incluído na oferta?](https://odontolibrary.com/funcoes/compra.md)
+- [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+- [A área do usuário já reúne minhas compras?](https://odontolibrary.com/funcoes/area-do-usuario.md)
+- [Perguntas frequentes sobre o acervo digital](https://odontolibrary.com/funcoes/faq.md)
+
+## Edições por idioma
+
+- [CTBMF em português • Volume 1](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/edicoes/omfs.md)
+- [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/edicoes/odontopediatria.md)
+- [Endodontia Clínica em português](https://odontolibrary.com/edicoes/endodontia.md)
+- [Endodoncia clínica en español](https://odontolibrary.com/edicoes/es-endodontia.md)
+- [Clinical endodontics in English](https://odontolibrary.com/edicoes/en-endodontics.md)
+- [Endodonzia clinica in italiano](https://odontolibrary.com/edicoes/it-endodonzia.md)
+
+## Optional
+
+- [Acervo textual consolidado](https://odontolibrary.com/llms-full.txt)
+- [Mapa de páginas HTML](https://odontolibrary.com/sitemap.xml)

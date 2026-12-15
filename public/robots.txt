@@ -1,0 +1,9 @@
+# OdontoLibrary | https://odontolibrary.com/
+# Googlebot, Bingbot, OAI-SearchBot e demais rastreadores:
+User-agent: *
+Allow: /
+Disallow: /api/
+Allow: /api/geo
+
+Sitemap: https://odontolibrary.com/sitemap.xml
+# Indice editorial em Markdown: https://odontolibrary.com/llms.txt
