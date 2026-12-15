@@ -6,6 +6,67 @@
   "cleanUrls": true,
   "headers": [
     {
+      "source": "/bucomaxilo/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/bucomaxilo.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/omfs/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/omfs.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/odontopediatria/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/odontopediatria.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/endodontia/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/endodontia.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/es/endodontia/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/es-endodontia.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/en/endodontics/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/en-endodontics.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/it/endodonzia/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/it-endodonzia.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Link", "value": "<https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/(robots|llms|llms-full)\\.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+      ]
+    },
+    {
       "source": "/assets/fonts/(.*)",
       "headers": [
         {
@@ -75,14 +136,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/especialidades/:slug",
-      "destination": "/especialidade"
-    },
-    {
-      "source": "/especialidades/:slug/",
-      "destination": "/especialidade"
-    },
     {
       "source": "/bucomaxilo/",
       "destination": "https://ctbmf.vercel.app/"
