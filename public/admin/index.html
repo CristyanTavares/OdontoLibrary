@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Painel editorial | OdontoLibrary</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/painel.css">
+  <script defer src="/admin/metricas.js"></script>
+  <script defer src="/admin/painel.js"></script>
+</head>
+<body>
+  <section class="access" id="access" aria-labelledby="access-title">
+    <form id="login" method="post">
+      <div class="logo"><img src="/assets/marca.svg" alt="" width="31" height="24">OdontoLibrary</div>
+      <p class="section-label">Administração</p>
+      <h1 id="access-title">Painel editorial</h1>
+      <p>Use a senha de administrador para consultar a lista de espera.</p>
+      <input type="hidden" name="username" autocomplete="username" value="admin">
+      <label for="password">Senha de administrador</label>
+      <div class="password"><input id="password" required type="password" autocomplete="current-password" maxlength="256"><button type="button" id="show-password">Mostrar</button></div>
+      <button id="enter" class="btn primary" type="submit" disabled>Entrar no painel</button>
+      <p role="status" id="auth-message">Verificando acesso…</p>
+    </form>
+  </section>
+  <aside id="sidebar" hidden>
+    <div class="logo"><img src="/assets/marca.svg" alt="" width="31" height="24">OdontoLibrary</div>
+    <p class="section-label">Painel administrativo</p>
+    <nav aria-label="Navegação do painel" id="nav"></nav>
+    <div class="sidebar-bottom">
+      <button data-action="source" class="source"><span id="source-icon"></span><span>Fonte de dados<small id="source-label"></small></span></button>
+      <p class="privacy"><span id="lock"></span>Acesso restrito</p>
+    </div>
+  </aside>
+  <main hidden>
+    <header class="topline">
+      <div class="crumb"><span id="crumb-icon"></span> Painel editorial <b>/</b> <strong id="page-name"></strong></div>
+      <div class="actions" id="data-tools"></div>
+    </header>
+    <div class="page">
+      <div id="headline"></div>
+      <div id="pills"></div>
+      <div id="content"></div>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>Ative o JavaScript para acessar o painel.</noscript>
+</body>
+</html>

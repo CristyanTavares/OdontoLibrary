@@ -6,6 +6,15 @@
   "cleanUrls": true,
   "headers": [
     {
+      "source": "/admin/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    },
+    {
       "source": "/bucomaxilo/",
       "headers": [
         { "key": "Link", "value": "<https://odontolibrary.com/edicoes/bucomaxilo.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }

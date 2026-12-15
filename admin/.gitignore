@@ -1,0 +1,8 @@
+# Dados administrativos e credenciais locais
+*.csv
+*.tsv
+*.xlsx
+*.env
+*.env.*
+*.local
+exports/
