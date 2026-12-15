@@ -88,29 +88,17 @@ p { line-height: 1.65; }
   border-bottom: 1px solid var(--line);
 }
 .ctbmf_brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  font-size: 14.5px;
-  font-weight: 500;
-  letter-spacing: .06em;
-  color: var(--navy);
-}
-.ctbmf_brand svg { color: var(--teal); flex-shrink: 0; }
-.ctbmf_brand b { font-weight: 850; }
-.ctbmf_brand small {
   display: block;
-  font-size: 9px;
-  letter-spacing: .22em;
-  font-weight: 650;
-  margin-top: 4px;
-  color: var(--muted);
+  width: clamp(176px, 21vw, 224px);
+  height: auto;
+  min-width: 0;
 }
+.ctbmf_brand img { display: block; width: 100%; height: auto; }
 .ctbmf_nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(14px, 2vw, 24px);
+  white-space: nowrap;
 }
 .ctbmf_nav a.nav-link {
   font-size: 13px;
@@ -123,21 +111,17 @@ p { line-height: 1.65; }
 .ctbmf_headerLink {
   font-size: 13px;
   text-decoration: none;
-  color: var(--navy);
+  color: #fff;
   font-weight: 700;
-  padding: 10px 16px;
-  border: 1px solid #d9bfc3;
+  padding: 12px 17px;
   border-radius: 8px;
-  background: var(--soft);
+  background: var(--teal);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background .15s, border-color .15s;
+  transition: background .15s;
 }
-.ctbmf_headerLink:hover {
-  background: var(--blush);
-  border-color: var(--teal);
-}
-.ctbmf_headerLink span { margin-left: 8px; color: var(--teal); }
+.ctbmf_headerLink:hover { background: var(--teal-hover); }
+.ctbmf_headerLink span { margin-left: 8px; }
 
 /* HERO */
 .ctbmf_hero {
@@ -252,7 +236,7 @@ p { line-height: 1.65; }
   color: var(--teal);
   font-weight: 800;
 }
-.ctbmf_heroArt { margin: 0; min-width: 0; }
+.ctbmf_heroArt { position: relative; margin: 0; min-width: 0; }
 .ctbmf_heroImage {
   width: 100%;
   height: auto;
@@ -260,6 +244,18 @@ p { line-height: 1.65; }
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: 0 18px 48px rgba(59, 7, 18, .12);
+}
+.ctbmf_seal {
+  position: absolute;
+  right: 3%;
+  top: 2.3%;
+  width: 16%;
+  height: auto;
+  border-radius: 50%;
+  padding: 3px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(59, 7, 18, .1);
+  transform: rotate(10deg);
 }
 .ctbmf_heroArt figcaption {
   font-size: 10.5px;
@@ -1440,7 +1436,6 @@ p { line-height: 1.65; }
   display: block;
   max-width: 900px;
 }
-.ctbmf_footer .ctbmf_brand small { font-size: 9px; }
 
 /* SAMPLE ZOOM DIALOG */
 .sample_dialog {
@@ -1470,6 +1465,7 @@ p { line-height: 1.65; }
   border-bottom: 1px solid var(--line);
   background: #fff;
 }
+.sample_header > div { flex: 1; }
 .sample_header small { font-size: 10px; letter-spacing: .12em; color: var(--teal); font-weight: 800; }
 .sample_header h3 { font-size: 18px; line-height: 1.25; margin: 4px 0 0; color: var(--navy); }
 #sample-close {
@@ -1542,6 +1538,7 @@ p { line-height: 1.65; }
   text-align: left;
 }
 .upgrade_panel { position: relative; padding: 34px; }
+.upgrade_logo { display: block; margin-bottom: 24px; }
 .upgrade_close {
   position: absolute;
   right: 14px;
@@ -1652,11 +1649,9 @@ p { line-height: 1.65; }
 }
 @media (max-width: 760px) {
   .ctbmf_container, .ctbmf_topbar { width: calc(100% - 32px); }
-  .ctbmf_topbar { min-height: 74px; }
-  .ctbmf_brand { font-size: 12px; gap: 8px; }
-  .ctbmf_brand svg { width: 32px; }
-  .ctbmf_brand small { font-size: 7.5px; letter-spacing: .13em; }
-  .ctbmf_headerLink { font-size: 11px; padding: 8px 11px; }
+  .ctbmf_topbar { min-height: 74px; gap: 12px; }
+  .ctbmf_brand { width: min(48vw, 198px); }
+  .ctbmf_headerLink { font-size: 11px; padding: 12px 11px; }
   .ctbmf_headerLink span { margin-left: 4px; }
   .ctbmf_heroProof { flex-wrap: wrap; gap: 6px 12px; font-size: 10.5px; }
   .ctbmf_heroProof span + span:before { display: none; }
@@ -1702,6 +1697,14 @@ p { line-height: 1.65; }
   .ctbmf_galleryTrack { gap: 16px; }
 }
 @media (max-width: 480px) {
+  .sample_header { padding: 12px; gap: 10px; }
+  .sample_header img { width: 30px; height: auto; }
+  .sample_header h3 { font-size: 15px; }
+  .sample_controls { padding: 10px 12px; }
+  .sample_controls button { padding-inline: 10px; }
+  .upgrade_panel { padding: 20px; }
+  .upgrade_logo { margin-bottom: 18px; }
+  .upgrade_price { flex-wrap: wrap; }
   .ctbmf_cta { width: 100%; font-size: 14px; padding-inline: 16px; }
   .ctbmf_workflow { grid-template-columns: 1fr; }
   .ctbmf_ebookControls button span { display: none; }

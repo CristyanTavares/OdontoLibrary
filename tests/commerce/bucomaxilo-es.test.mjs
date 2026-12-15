@@ -73,6 +73,25 @@ test('La página ES conserva las once secciones, el lector, las muestras y las d
   w.close();
 });
 
+test('La edición ES conserva la identidad de OdontoLibrary en color burdeos', () => {
+  const d = new JSDOM(file('index.html')).window.document;
+  assert.equal(d.querySelector('meta[property="og:site_name"]').content, 'OdontoLibrary');
+  assert.equal(d.querySelector('meta[name="theme-color"]').content, '#7a1226');
+  assert.equal(d.querySelector('link[rel="icon"]').getAttribute('href'), 'marca/simbolo.svg');
+  for (const [selector, name] of [
+    ['.ctbmf_topbar .ctbmf_brand img', 'odontolibrary'],
+    ['.ctbmf_heroArt .ctbmf_seal', 'selo'],
+    ['.ctbmf_footer .ctbmf_brand', 'odontolibrary'],
+    ['.sample_header img', 'simbolo'],
+    ['.upgrade_panel .upgrade_logo', 'odontolibrary-horizontal']
+  ]) {
+    const src = d.querySelector(selector).getAttribute('src');
+    assert.equal(src, 'marca/' + name + '.svg');
+    assert.match(file(src), /#7a1226/i);
+  }
+  d.defaultView.close();
+});
+
 test('Sin los tres destinos ES, solo hay avisos de lanzamiento, sin Pixel ni eventos de venta', () => {
   for(const links of [[],offers.slice(0,2),[offers[0],offers[0],offers[2]],
     [offers[0],offers[1],'https://pay.hotmart.com/Y108903735A?off=wa7e55c8'],
