@@ -6,22 +6,22 @@ A OdontoLibrary está se consolidando como uma editora digital internacional de 
 
 ## 1. Onde estamos e o que vem primeiro
 
-**O painel administrativo está online. A prioridade comercial é publicar e validar as ofertas brasileiras de Endodontia e Prótese.** O modelo de página de vendas já atende aos dois produtos. Os três planos precisam ser acompanhados separadamente do anúncio até a entrega.
+**As páginas brasileiras de Endodontia e Prótese estão publicadas.** A próxima entrega técnica é ativar e conciliar os [webhooks da Wiapy e da Hotmart](admin/WIAPY.md). O código e os testes estão preparados localmente. O responsável pelo projeto mantém o controle do push e da publicação.
 
 | Frente | Situação em 15/12 | Próxima decisão ou verificação |
 |---|---|---|
 | Portal e busca | Home com marca no título, favicon, catálogo, guias e conteúdo multilíngue | Confirmar redirecionamento permanente do domínio e acompanhar a home no Google |
 | Lista de espera | Sugestões e inscrições no Supabase, confirmações pelo Resend | Preparar o primeiro aviso de lançamento por tema |
 | Painel administrativo | Acesso online confirmado pelo responsável | Conciliar os totais com o banco e acompanhar a procura por produto |
-| Endodontia em português | Checkout brasileiro confirmado. A nova LP oferece apenas a coleção completa por R$ 27,90. A versão pública consultada ainda era a anterior | Conferir a entrega em português e publicar a reformulação |
-| Prótese em português | Nova LP com duas opções e cadastro de interesse. A rota pública consultada retornou 404 | Publicar a página, confirmar preços e associar os dois checkouts corretos |
-| Vendas e CRM | Os pedidos de aviso já têm origem e tema. Compras e reembolsos ainda não chegam ao painel | Mapear os planos comerciais e iniciar a integração de vendas |
+| Endodontia em português | Página publicada e checkout brasileiro confirmado por R$ 27,90 | Conferir a entrega em português, bônus e atribuição |
+| Prótese em português | Página publicada com dois planos e cadastro de interesse | Confirmar preços e associar os dois checkouts corretos |
+| Vendas e CRM | Catálogo e relatórios por moeda preparados localmente com eventos simulados | Aplicar a migração, configurar os dois tokens, publicar e validar as entregas de cada plataforma |
 
 ### Sequência recomendada para a próxima publicação
 
 - [x] Confirmar o link brasileiro de Endodontia e manter a coleção completa em pagamento único de R$ 27,90.
 - [ ] Confirmar preços e links de Prótese na Wiapy. Verificar o idioma e os arquivos entregues nos dois produtos.
-- [ ] Publicar as duas páginas brasileiras. Se os links de Prótese continuarem pendentes, manter o cadastro de interesse e anunciar apenas a lista de espera.
+- [x] Publicar as duas páginas brasileiras. Manter Prótese na lista de espera enquanto os links estiverem pendentes.
 - [ ] Conferir no celular e no desktop as rotas, capas, amostras, ampliação, botões e destino final de cada plano.
 - [ ] Testar uma visita direta de anúncio e outra vinda do catálogo. Conferir os parâmetros da campanha e os eventos de cada fluxo antes de iniciar tráfego pago para compra.
 - [ ] Testar a entrega de cada oferta liberada e registrar qual identificador da Wiapy corresponde a cada plano.
@@ -63,10 +63,10 @@ A pasta `tmp/ofertas-ol/` reúne páginas de vendas e checkouts salvos, prévias
 |---|---|---|
 | Bucomaxilofacial · Vol. 1 | Principal produto de aquisição | Manter a [oferta brasileira](https://odontolibrary.com/bucomaxilo/) e a [edição em inglês](https://odontolibrary.com/omfs/) |
 | Bucomaxilofacial · Vol. 2 | Upsell, com venda individual planejada por R$ 68,90 | Criar bônus próprios e página individual. O catálogo ainda não tem link de venda direta para esse volume |
-| Bucomaxilofacial · Vol. 3 | Conteúdo finalizado e lançamento comercial em preparação | Acompanhar avisos, definir bônus, preço e página de vendas |
+| Bucomaxilofacial · Vol. 3 | Conteúdo finalizado e adicional no checkout do Vol. 2 | Acompanhar avisos, definir bônus, preço e página de vendas |
 | 50 casos avançados de Bucomaxilo | Adicional pago no checkout, ou *order bump* | Preservar o valor comercial independente |
 | Galeria interativa em HTML | Candidata à assinatura | Planejar acesso e atualização recorrente |
-| [Odontopediatria](https://odontolibrary.com/odontopediatria/) | Produto e oferta desenvolvidos | Manter a página existente e incorporar seus pedidos à integração de vendas |
+| [Odontopediatria](https://odontolibrary.com/odontopediatria/) | Produto e oferta desenvolvidos | Validar a identificação dos planos pelo preço-base da Wiapy |
 | Endodontia e Prótese | Primeiras ofertas brasileiras com o novo modelo compartilhado | Concluir a validação dos três planos da seção 2 |
 | Dentística, Periodontia, Radiologia e Ortodontia | Expansão editorial prevista | Usar inscrições por tema, procura internacional e viabilidade editorial para priorizar a produção |
 
@@ -122,7 +122,7 @@ A numeração mantém a sequência do planejamento original. A expansão comerci
 | 2 · Inteligência comercial | Primeira versão online | Conferir os totais do painel com o banco, acompanhar falhas de envio e validar a exportação por tema |
 | 3 · CRM e lançamentos | Planejada | Cadastrar preferências e cancelamentos. Enviar o primeiro aviso segmentado apenas ao público autorizado e registrar o resultado |
 | 4 · Expansão comercial | Em andamento | Publicar Endodontia e Prótese, validar pedidos e entregas, preparar os volumes 2 e 3, combos, upsells, downsells e expansão internacional |
-| 5 · Integração de vendas | Próxima integração recomendada | Começar com um produto na Wiapy. Validar uma compra, um evento repetido e um reembolso. Em seguida, incluir Hotmart e outras moedas |
+| 5 · Integração de vendas | Wiapy BR e Hotmart internacional implementadas localmente | Conciliar pagamentos, adicionais, duplicatas e estornos nas duas plataformas. Conferir os códigos de eventuais adicionais internacionais |
 | 6 · Assinatura | Em avaliação | Testar valor recorrente com galerias, casos interativos, simulados, flashcards, revisão e novos conteúdos mensais |
 | 7 · Área do leitor | Adiada por decisão estratégica | Implementar Supabase Auth, recuperação de senha, biblioteca pessoal, compras, permissões, assinatura, favoritos e progresso |
 

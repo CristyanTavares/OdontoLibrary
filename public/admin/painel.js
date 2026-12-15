@@ -10,6 +10,7 @@ const dateFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:D.timezone,dateStyle:'sh
 const countries=new Intl.DisplayNames(['pt-BR'],{type:'region'});
 const country=k=>k==='--'?'Não informado':countries.of(k);
 const pictos={
+  wallet:'M20 9V6H5a2 2 0 0 1 0-4h13v4 M3 4v15a2 2 0 0 0 2 2h15v-5 M21 10h-6a3 3 0 0 0 0 6h6z M15 13h1',
   dashboard:'M3 3h7v10H3z M14 3h7v6h-7z M3 17h7v4H3z M14 13h7v8h-7z',
   bars:'M4 3v18h17 M8 16v-4 M13 16V6 M18 16V9',
   people:'M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 3.5a4 4 0 0 1 0 7.2 M21 21v-2a4 4 0 0 0-3-3.9',
@@ -35,12 +36,13 @@ const button=(act,text,cls='btn',attr='')=>`<button type="button" class="${cls}"
 const empty=(text='Sem registros neste período.')=>`<div class="empty">${ico('search',22)}${text}</div>`;
 const pages={
   home:['dashboard','Visão geral','Acompanhe a demanda pelos próximos lançamentos.'],
+  sales:['wallet','Vendas'],
   interests:['bars','Interesses','Compare a procura por especialidades, produtos e outros temas.'],
   history:['people','Inscrições','Histórico de pedidos de aviso e sugestões anônimas.'],
   origin:['globe','Origens','Veja de onde vieram as sugestões registradas.'],
   emails:['mail','Confirmações','Acompanhe o envio dos e-mails de confirmação pelo Resend.']
 };
-const compactLabels={home:'Início', interests:'Temas', history:'Lista', origin:'Origens', emails:'E-mails'};
+const compactLabels={home:'Início', sales:'Vendas', interests:'Temas', history:'Lista', origin:'Origens', emails:'E-mails'};
 const labels={theme:'Tema',area:'Especialidade',lang:'Idioma',country:'País',source:'Origem',campaign:'Campanha',status:'Status do envio'};
 const colors=['#144ffe','#24b2a0','#9171e8','#ffab51','#6089d0','#c3cedf'];
 const metrics=[['total','Sugestões','chat','Todos os pedidos, incluindo sugestões anônimas.'],
@@ -50,6 +52,8 @@ const metrics=[['total','Sugestões','chat','Todos os pedidos, incluindo sugest�
 let today=D.day(Date.now());
 let period='30', from=D.shift(today,-29), to=today, page='home', filters={}, pageIndex=0, tab='theme', chart='volume', query='';
 let mode='login', data, filtered=[], points=[], reading=false, lastUpdated;
+const sales=window.createSalesView({D,call,esc,n,ico,button,section,empty,dateFmt,dialog,country,
+  active:expires=>online&&page==='sales'&&(expires===undefined||expires===expiry)});
 
 const valueLabel=(field,key)=>({lang:D.languages[key],status:D.statuses[key]})[field] ||
     (field==='country'?country(key):field==='theme'?data.rows.find(r=>r.theme===key)?.label:key);
@@ -60,7 +64,11 @@ function options(field,selected='',source=data.rows,all='Todos') {
     `<option value="${esc(key)}" ${selected===key?'selected':''}>${esc(label)}</option>`).join('');
 }
 function go(next) {
-  page=next; pageIndex=0; query='';tab='theme'; render(); window.scrollTo(0,0);
+  if(page==='sales'&&next!=='sales')sales.cancel();
+  page=next;pageIndex=0;query='';tab='theme';
+  if(page==='sales'){toolHeader();sales.load();}
+  else render();
+  window.scrollTo(0,0);
 }
 function setPeriod(value) {
   period=value;
@@ -84,6 +92,7 @@ function toolHeader() {
   $('#page-name').textContent=pages[page][1];
   $('#nav').innerHTML=Object.entries(pages).map(([key,[icon,label]])=>button('page',ico(icon,19)+'<span class="wide">'+label+'</span><span class="compact">'+compactLabels[key]+'</span>','nav-link',
     `data-key="${key}" ${page===key?'aria-current="page"':''}`)).join('');
+  if(page==='sales')return sales.header();
   const status=mode==='live'?'Supabase · '+new Date(lastUpdated).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):modeName;
   $('#data-tools').innerHTML=button('source','<i></i>'+status,'mode '+mode)+
     button('reload',ico('refresh',16)+(reading?'Lendo…':'Atualizar'),'btn',reading?'disabled':'')+
@@ -261,6 +270,7 @@ function historyView() {
 }
 function render() {
   if(!online || !data)return;
+  if(page==='sales')return sales.render();
   const base=data.rows.filter(row=>D.matches(row,filters));
   filtered=D.range(base,from,to);
   toolHeader();
@@ -274,7 +284,7 @@ function render() {
 }
 
 const modal=$('#modal');
-const closeDialog=()=>modal.close();
+const closeDialog=()=>{if(modal.open)modal.close();};
 function dialog(title,content,action='',submit='Aplicar') {
   modal.innerHTML=`<form id="form" data-form="${action}">
     <div class="panel-heading"><h2 id="dialog-title">${title}</h2>${button('close',ico('x'),'plain','aria-label="Fechar"')}</div>
@@ -283,14 +293,17 @@ function dialog(title,content,action='',submit='Aplicar') {
   if(!modal.open) modal.showModal();
 }
 function editFilters() {
-  dialog('Filtrar o painel',`<p>Os filtros valem para todas as seções do painel.</p><div class="fields">
+  dialog('Filtrar o painel',`<p>Estes filtros valem para sugestões e inscrições. Vendas tem filtros próprios.</p><div class="fields">
     ${Object.entries(labels).map(([field,title])=>`<label>${title}<select name="${field}">${options(field,filters[field])}</select></label>`).join('')}</div>`,'filters','Aplicar filtros');
 }
 function editDates() {
-  dialog('Período personalizado',`<div class="fields"><label>Início<input type="date" name="start" value="${from}" required min="2000-01-01" max="${today}"></label>
-    <label>Fim<input type="date" name="end" value="${to}" required min="2000-01-01" max="${today}"></label></div>`,'dates');
+  const [start,end]=page==='sales'?sales.dates():[from,to];
+  const max=D.day(Date.now());
+  dialog('Período personalizado',`<div class="fields"><label>Início<input type="date" name="start" value="${start}" required min="2000-01-01" max="${max}"></label>
+    <label>Fim<input type="date" name="end" value="${end}" required min="2000-01-01" max="${max}"></label></div>`,'dates');
 }
 function sourceDialog() {
+  if(page==='sales')return dialog('Fontes de vendas','<p>O painel reúne os eventos da Wiapy no Brasil e da Hotmart nos demais países desde a ativação de cada webhook. Confira a transação na plataforma de origem.</p><p>Cada moeda tem totais próprios. O saldo desconta devoluções conciliadas. Taxas da plataforma e anúncios ficam fora do cálculo. O rastreamento da UTMify continua separado.</p>'+button('reload',ico('refresh')+'Atualizar','btn primary'));
   dialog('Dados da OdontoLibrary','<p>O painel consulta as sugestões e inscrições do Supabase. Use Atualizar para incluir as mais recentes.</p>'+
     '<p>A sessão vale por uma hora. Use Sair ao terminar.</p>'+button('reload',ico('refresh')+'Atualizar','btn primary'));
 }
@@ -309,6 +322,8 @@ function exportCount() {
 }
 
 const AUTH_ERRORS={
+  offer:'Confira os identificadores, o idioma e a moeda da oferta. Use BRL apenas na Wiapy.',
+  conflict:'Essa oferta já está cadastrada ou mudou em outra sessão. Atualize o catálogo.',
   login:'Senha incorreta. Confira e tente de novo.',
   session:'Sua sessão encerrou. Entre novamente.',
   configuration:'Falta configurar o acesso do painel na Vercel.',
@@ -320,6 +335,7 @@ const AUTH_ERRORS={
 let generation=0, expiryTimer, expiry=0, online=false;
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('odonto-admin'):null;
 function clearSession(message=''){
+  sales.cancel();
   generation++; online=false; reading=false; expiry=0; clearTimeout(expiryTimer);
   data=null; filtered=[]; points=[]; filters={}; query=''; mode='login';
   closeDialog();modal.replaceChildren();
@@ -453,13 +469,27 @@ document.addEventListener('click',event=>{
     case 'next': case 'prev': pageIndex+=action==='next'?1:-1;$('#records').innerHTML=historyRows();break;
     case 'source':sourceDialog();break;
     case 'logout':logout();break;
-    case 'reload':closeDialog();reload();break;
+    case 'reload':closeDialog();if(page==='sales')sales.load();else reload();break;
+    case 'sales-catalog': sales.showCatalog(true);break;
+    case 'sales-back': sales.showCatalog(false);break;
+    case 'offer-add': sales.edit();break;
+    case 'offer-toggle': sales.edit(key);break;
+    case 'sales-prev': sales.move(-1);break;
+    case 'sales-next': sales.move(1);break;
+    case 'sales-review': sales.filter('sales-status','review');break;
+    case 'sales-dates': editDates();break;
     case 'export':exportDialog();break;
     case 'close':closeDialog();break;
   }
 });
 document.addEventListener('change',async event=>{
   const el=event.target;
+  if(el.id==='offer-platform'||el.id==='offer-kind'){sales.fields(el.id==='offer-platform');return;}
+  if(el.id.startsWith('sales-')){
+    if(el.value==='custom'){sales.header();editDates();}
+    else sales.filter(el.id,el.value);
+    return;
+  }
   if(el.id==='period') {
     if(el.value==='custom'){el.value=period;editDates();}
     else {setPeriod(el.value);render();}
@@ -467,6 +497,7 @@ document.addEventListener('change',async event=>{
   if(el.id==='export-theme')exportCount();
 });
 document.addEventListener('input',event=>{
+  if(event.target.id==='offer-search')sales.search(event.target.value);
   if(event.target.id==='search') {query=event.target.value;pageIndex=0;$('#records').innerHTML=historyRows();}
 });
 modal.addEventListener('submit',async event=>{
@@ -476,7 +507,16 @@ modal.addEventListener('submit',async event=>{
     if(form.dataset.form==='filters')filters=Object.fromEntries(Object.entries(values).filter(([,v])=>v));
     if(form.dataset.form==='dates') {
       if(values.start>values.end)throw Error('A data inicial deve vir antes da final.');
+      if(page==='sales'){closeDialog();sales.custom(values.start,values.end);return;}
       [from,to,period]=[values.start,values.end,'custom'];
+    }
+    if(form.dataset.form==='offer') {
+      const save=form.querySelector('[type=submit]');
+      if(save.disabled)return;
+      save.disabled=true;
+      try {await sales.save(values);if(form.isConnected)closeDialog();}
+      finally {save.disabled=false;}
+      return;
     }
     if(form.dataset.form==='export') {
       const save=form.querySelector('[type=submit]');

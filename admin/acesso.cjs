@@ -1,6 +1,7 @@
 'use strict';
 const {createHash,createHmac,timingSafeEqual,randomBytes}=require('node:crypto');
 const D=require('./dados.js');
+const sales=require('./vendas.cjs');
 
 const HOST='odontolibrary.com';
 const TABLE='https://byacldrpqyjkhbehkdhg.supabase.co/rest/v1/odonto_suggestions';
@@ -47,7 +48,7 @@ function readBody(req) {
   if(Buffer.isBuffer(value)||typeof value==='string')return JSON.parse(value.toString());
   return value;
 }
-function createHandler({secret,password,request=fetch,now=Date.now}) {
+function createHandler({secret,password,salesToken,hotmartToken,request=fetch,now=Date.now}) {
   const ready=typeof secret==='string' && secret.startsWith('sb_secret_') &&
     typeof password==='string' && password.trim().length>=20;
   const signingKey=ready && mac(secret,'odonto/admin/v1/'+password);
@@ -102,6 +103,26 @@ function createHandler({secret,password,request=fetch,now=Date.now}) {
     if(body.action==='session')return reply(200,{expires:auth.expires});
     const identify=(kind,value)=>mac(auth.key,kind+'/'+value);
     try {
+      if(['vendas','ofertas','salvarOferta'].includes(body.action)) {
+        const platforms={wiapy:sales.configured(salesToken),hotmart:sales.configured(hotmartToken,'hotmart')};
+        const info={platforms,expires:auth.expires};
+        const rpc=(name,params={})=>sales.rpc({secret,request},name,params);
+        if(body.action==='salvarOferta'){
+          const change=sales.change(body.change);
+          if(!change)return fail(400,'offer');
+          const result=await rpc('odonto_manage_offer',{change});
+          if(result==='conflict')return fail(409,'conflict');
+          if(result!=='saved')throw Error('save');
+          return reply(200,{ok:true,expires:auth.expires});
+        }
+        const catalog=async()=>sales.catalog(await rpc('odonto_offer_catalog'));
+        if(body.action==='ofertas')return reply(200,{...info,...await catalog()});
+        const params=sales.parameters(body,time);
+        if(!params)return fail(400,'selection');
+        if(!platforms.wiapy&&!platforms.hotmart)return reply(200,{...info,enabled:false});
+        const [report,list]=await Promise.all([rpc('odonto_sales_report',params),catalog()]);
+        return reply(200,{enabled:true,...info,...list,...sales.project(report)});
+      }
       if(body.action==='dados') {
         const offset=body.offset??0;
         if(!Number.isSafeInteger(offset)||offset<0)return fail(400,'offset');

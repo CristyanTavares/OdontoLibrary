@@ -6,10 +6,12 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="same-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Painel editorial | OdontoLibrary</title>
+  <title>Painel administrativo | OdontoLibrary</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/admin/painel.css">
   <script defer src="/admin/metricas.js"></script>
+  <script defer src="/admin/ofertas.js"></script>
+  <script defer src="/admin/vendas.js"></script>
   <script defer src="/admin/painel.js"></script>
 </head>
 <body>
@@ -17,8 +19,8 @@
     <form id="login" method="post">
       <div class="logo"><img src="/assets/marca.svg" alt="" width="31" height="24">OdontoLibrary</div>
       <p class="section-label">Administração</p>
-      <h1 id="access-title">Painel editorial</h1>
-      <p>Use a senha de administrador para consultar a lista de espera.</p>
+      <h1 id="access-title">Painel administrativo</h1>
+      <p>Entre para acompanhar as vendas e a lista de espera.</p>
       <input type="hidden" name="username" autocomplete="username" value="admin">
       <label for="password">Senha de administrador</label>
       <div class="password"><input id="password" required type="password" autocomplete="current-password" maxlength="256"><button type="button" id="show-password">Mostrar</button></div>
@@ -37,7 +39,7 @@
   </aside>
   <main hidden>
     <header class="topline">
-      <div class="crumb"><span id="crumb-icon"></span> Painel editorial <b>/</b> <strong id="page-name"></strong></div>
+      <div class="crumb"><span id="crumb-icon"></span> Painel administrativo <b>/</b> <strong id="page-name"></strong></div>
       <div class="actions" id="data-tools"></div>
     </header>
     <div class="page">

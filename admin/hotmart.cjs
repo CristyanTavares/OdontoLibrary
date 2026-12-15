@@ -1,0 +1,54 @@
+'use strict';
+const {receiver,identifier,isMap,attribution,contact}=require('./webhook.cjs');
+const {validCurrency,ucode,validCountry}=require('./vendas.cjs');
+
+// https://developers.hotmart.com/docs/pt-BR/2.0.0/webhook/purchase-webhook/
+const events=new Map([
+  ['PURCHASE_APPROVED','paid'],['PURCHASE_COMPLETE','paid'],['PURCHASE_REFUNDED','refunded'],
+  ['PURCHASE_CHARGEBACK','chargedback'],['PURCHASE_CANCELED','canceled'],['PURCHASE_EXPIRED','canceled'],
+  ['PURCHASE_BILLET_PRINTED','unpaid'],['PURCHASE_DELAYED','unpaid']
+]);
+function stamp(n) {
+  if(typeof n==='string'&&/^\d{13}$/.test(n))n=Number(n);
+  if(!Number.isSafeInteger(n)||n<946684800000||n>9999999999999)throw Error('date');
+  return new Date(n).toISOString();
+}
+// Converter uma única vez, sem misturar moeda da oferta, moeda cobrada e comissão.
+function minor(value,currency) {
+  const scale=new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits;
+  const [units,frac='']=String(value).split('.');
+  if(typeof value!=='number'||!Number.isFinite(value)||value<0||!/^\d+$/.test(units)||
+     !/^\d*$/.test(frac)||frac.length>scale)throw Error('amount');
+  const amount=Number(units+frac.padEnd(scale,'0'));
+  if(!Number.isSafeInteger(amount))throw Error('amount');
+  return amount;
+}
+function normalize(body) {
+  if(!isMap(body)||body.version!=='2.0.0'||!identifier(body.id)||typeof body.event!=='string')throw Error('event');
+  if(!events.has(body.event))return null;
+  const {purchase:p,product,buyer,subscription}=body.data||{};
+  if(!isMap(p)||!identifier(p.transaction)||typeof product?.ucode!=='string'||!ucode.test(product.ucode))throw Error('purchase');
+  if(subscription?.subscriber?.code||subscription?.id||p.recurrence_number>1)return null;
+  const country=String(p.checkout_country?.iso||'').toUpperCase();
+  if(country==='BR')return null;
+  if(!validCountry(country))throw Error('country');
+  const currency=p.full_price?.currency_value;
+  if(currency==='BRL')return null;
+  if(!validCurrency(currency))throw Error('currency');
+  let status=events.get(body.event);
+  if(p.status==='PARTIALLY_REFUNDED')status='partial';
+  if(status==='paid'&&!['APPROVED','COMPLETE'].includes(p.status))throw Error('status');
+  const when=stamp(status==='paid'?(p.approved_date??body.creation_date):body.creation_date);
+  // A Hotmart também marca a transação principal do grupo, com pai vazio.
+  const parent=p.order_bump?.is_order_bump===true?(p.order_bump.parent_purchase_transaction||null):null;
+  if(parent!==null&&(!identifier(parent)||parent===p.transaction))throw Error('parent');
+  const method=new Map([['CREDIT_CARD','credit_card'],['BILLET','boleto'],['BOLETO','boleto'],['PIX','pix']]).get(p.payment?.type)||null;
+  const origin=p.origin||{};
+  const utm=attribution({src:origin.src,sck:origin.sck,xcod:origin.xcod,utm_source:origin.src,utm_campaign:origin.sck||origin.xcod});
+  return {platform:'hotmart',checkout_id:product.ucode.toLowerCase(),variant:identifier(p.offer?.code)?p.offer.code:'missing',
+    payment_id:p.transaction,country,currency,status,minor_amount:minor(p.full_price.value,currency),
+    occurred_at:when,created_at:stamp(p.order_date??p.approved_date??body.creation_date),
+    parent_payment:parent,method,email:contact(buyer?.email,status),utm,bumps:[]};
+}
+const createWebhook=options=>receiver(options,'hotmart','x-hotmart-hottok',normalize);
+module.exports={createWebhook,normalize,minor};

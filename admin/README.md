@@ -1,6 +1,6 @@
 # Painel online da OdontoLibrary
 
-Acesse [odontolibrary.com/admin/](https://odontolibrary.com/admin/) após a publicação. O navegador exibe o formulário de acesso. Os registros vêm da tabela `public.odonto_suggestions` do projeto `byacldrpqyjkhbehkdhg`, somente após autenticação.
+Acesse [odontolibrary.com/admin/](https://odontolibrary.com/admin/) após a publicação. As sugestões vêm da tabela `public.odonto_suggestions` do projeto `byacldrpqyjkhbehkdhg`. **Vendas** reúne pedidos e o cadastro de ofertas da OdontoLibrary. Ambas as consultas exigem autenticação. Consulte o [guia de ativação da Wiapy e da Hotmart](WIAPY.md) para a migração, os dois tokens, a publicação e a conciliação dos pedidos.
 
 ## Ativação na Vercel
 
@@ -13,7 +13,7 @@ No projeto que atende `odontolibrary.com`, entre em **Settings → Environment V
 
 O login usa somente a senha de administrador. A chave secreta tem privilégios elevados e pertence exclusivamente ao servidor. Não a envie por mensagem, não a inclua no Git e não a digite na tela de login. A função de sugestões continua com as credenciais próprias do ambiente Supabase.
 
-Publique o commit. Se o deploy ocorreu antes de salvar as variáveis, use **Redeploy** na Vercel. A API aceita apenas a origem HTTPS de produção. Nenhuma migração ou mudança nas políticas da tabela é necessária.
+Publique o commit. Se o deploy ocorreu antes de salvar as variáveis, use **Redeploy** na Vercel. A API administrativa aceita apenas a origem HTTPS de produção. A migração de vendas é independente da lista de espera.
 
 ## Verificação de produção
 
@@ -23,7 +23,7 @@ Publique o commit. Se o deploy ocorreu antes de salvar as variáveis, use **Rede
 
 ## Privacidade e operação
 
-- A função `/api/admin` lê somente a tabela de sugestões. A chave nunca é enviada ao navegador. As páginas de venda e o site público não recebem o cookie, limitado ao caminho da API. O painel usa um acesso administrativo único, sem criar contas para clientes.
+- A função `/api/admin` lê as sugestões e consulta as vendas e permite cadastrar, pausar e reativar ofertas. A chave permanece no servidor. O cookie fica limitado à API administrativa. O painel usa um acesso administrativo único, sem criar contas para clientes.
 - A sessão assinada dura uma hora. Sair limpa o cookie do navegador. Para invalidar todas as sessões, substitua a senha na Vercel e publique novamente. Há limite de tentativas por instância. Para um bloqueio centralizado, configure também a limitação de acessos no firewall da Vercel para `/api/admin`, considerando as requisições de paginação.
 - O painel usa números de contato para a visualização. A exportação consulta novamente o banco e confere tema e consentimento. Proteja os arquivos exportados e guarde-os fora do repositório.
 

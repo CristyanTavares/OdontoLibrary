@@ -11,7 +11,7 @@ A função pública `odonto-suggestions` recebe sugestões sem e-mail e inscriç
 - A migração inicial de 15/12/2026 foi aplicada pelo SQL Editor no projeto OdontoLibrary. O arquivo em `supabase/migrations/` é para novos ambientes. Não repita no mesmo banco. Antes de usar o CLI com o banco existente, reconcilie o histórico de migrações.
 - A função em `supabase/functions/odonto-suggestions/index.js` foi publicada pelo editor do Supabase como `index.ts`. A configuração de acesso sem login vale exclusivamente para essa função. A checagem de origem restringe navegadores e não autentica visitantes.
 - Para habilitar recibos, configure os segredos `RESEND_API_KEY` e `RESEND_FROM` da editora nas Edge Functions, com remetente verificado. A coluna `receipt_status` indica se o recibo não foi solicitado ou configurado (none), está pendente (pending), foi aceito pelo provedor (sent) ou falhou (failed). Não há campanhas automáticas de lançamento.
-- A área do usuário está em construção. Favoritos ficam no navegador. Wiapy e Hotmart continuam nas páginas de venda. O portal não cria contas, assinaturas, registros de compra ou cópias dos livros no Supabase.
+- A área do usuário está em construção. Favoritos ficam no navegador. Wiapy e Hotmart continuam nas páginas de venda. O [painel de vendas](admin/WIAPY.md) recebe pedidos da Wiapy no Brasil e da Hotmart nos demais países quando ativado, sem criar contas, assinaturas ou cópias dos livros no Supabase.
 
 Rode `node --test tests/suggestions.test.mjs` com Node 22.18 ou superior. A suíte usa dados sintéticos e simula banco e e-mail. Para acompanhar os interesses sem listar e-mails, use esta consulta no SQL Editor.
 
