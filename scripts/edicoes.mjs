@@ -1,4 +1,4 @@
-// Páginas de apresentação servidas pela OdontoLibrary a partir de projetos independentes.
+// Páginas de apresentação locais e edições servidas por proxy.
 export const edicoes = [
   ['/bucomaxilo/', 'buco-vol-1', 'pt-BR', 'CTBMF em português • Volume 1',
     'A pergunta que organiza esta edição é “consigo localizar a estrutura que acabei de ler?”. O primeiro volume aproxima anatomia cirúrgica e cirurgia ambulatorial. Foi pensado para graduação, revisão pré-clínica e profissionais que querem retomar referências de anatomia oral.',
@@ -19,11 +19,17 @@ export const edicoes = [
     'O que integra cada modalidade?',
     'O atlas principal apresenta 199 páginas distribuídas em nove módulos. Na coleção de 270 páginas, os três complementos abordam consulta de bancada, comunicação pediátrica e documentos de consultório. Confira os itens no resumo da modalidade apresentada.'],
   ['/endodontia/', 'endodontia-vol-1', 'pt-BR', 'Endodontia Clínica em português',
-    'De onde vem a impressão de que o canal “sumiu” quando a vista do dente muda? Esta edição reúne mais de 120 pranchas para comparar anatomia interna, acesso, preparo e obturação. O material atende estudantes e profissionais em revisão de Endodontia.',
+    'De onde vem a impressão de que o canal “sumiu” quando a vista do dente muda? Esta edição reúne 120 mapas em dez módulos para comparar anatomia interna, acesso, preparo e obturação. O material atende estudantes e profissionais em revisão de Endodontia.',
     'Roteiro para comparar duas pranchas',
     'Identifique a câmara na vista oclusal e procure a mesma região no corte longitudinal. Anote o que cada vista permite observar sobre as entradas e o trajeto dos canais. Passe ao instrumental e associe o nome de cada grupo ao desenho correspondente.',
     'Quais complementos aparecem na apresentação?',
     'A página descreve um atlas de erros e acidentes, um guia de limas, brocas e grampos de isolamento e 50 mapas de bolso. Use os mapas para testar a memória depois de estudar as pranchas maiores. Confira os itens da oferta atual antes de concluir o pedido.'],
+  ['/protese/', 'protese-vol-1', 'pt-BR', 'Prótese sobre Implantes em português',
+    'Qual é a função de cada peça entre o implante e a coroa? O Atlas Visual de Prótese sobre Implantes acompanha o percurso da reabilitação, do planejamento à revisão das complicações. Estudantes e profissionais podem folhear uma seleção de páginas reais antes de escolher o material.',
+    'Como usar a amostra?',
+    'Comece pela imagem das peças separadas e tente nomear cada componente. Depois abra a página sobre o transfer e compare a posição dele na moldagem com a do análogo no modelo de trabalho. Amplie a figura para conferir os detalhes.',
+    'O que muda entre as duas opções?',
+    'O plano básico reúne 50 mapas essenciais. A coleção completa traz o atlas de 120 mapas em doze módulos, o Atlas Visual de Erros e Complicações Protéticas, o Guia Visual de Componentes Protéticos e 50 mapas de bolso para revisão no celular.'],
   ['/es/endodontia/', 'endodontia-vol-1', 'es', 'Endodoncia clínica en español',
     '¿Cuántas entradas se ven en la cámara pulpar y qué parte del trayecto queda fuera del dibujo? La edición en español reúne más de 120 láminas para estudiar la anatomía interna del diente y relacionarla con el acceso, la preparación y la obturación.',
     'Cómo aprovechar la muestra',

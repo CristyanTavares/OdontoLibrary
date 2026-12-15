@@ -14,7 +14,7 @@ La presentación incluye información sobre errores y accidentes, una guía visu
 
 ## Recursos relacionados en portugués
 
-[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Material educativo. La atención individual requiere una evaluación profesional.
 

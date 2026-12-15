@@ -41,28 +41,24 @@ group by 1, 2 order by 3 desc;
 | `public/shared.js` | Núcleo compartilhado: idioma automático por IP (`/api/geo` + override manual), shell (cabeçalho, rodapé, busca global, Meus livros), e blindagem UTMify/Meta Ads (`captureAttribution`, `buildOfferUrl`, `trackEvent`). |
 | `public/app.js` | Controladores da Home (abertura, carrossel com autoplay/progresso, Seletor por Perfil, formulário), `/especialidades` e `/especialidades/:slug`. |
 | `public/styles.css` | Design system responsivo completo (desktop, tablet e mobile). |
-| `public/assets/capas/` | Mockups 3D e capas reais dos produtos (`buco-vol1-3d.webp`, `buco-vol2-3d.webp`, `buco-vol3.webp`, `odontopediatria-vol1-3d.webp`, `endodontia-vol1.webp`, `protese-vol1.webp`). |
+| `public/assets/capas/` | Mockups 3D e capas reais dos produtos (`buco-vol1-3d.webp`, `buco-vol2-3d.webp`, `buco-vol3.webp`, `odontopediatria-vol1-3d.webp`, `endodontia-vol1-3d.webp`, `protese-vol1-3d.webp`). |
+| `public/assets/ofertas/` | Imagens das coleções, marcas, amostras, leitor e rastreamento das ofertas locais. |
 | `public/assets/amostras/` | Pranchas reais usadas apenas como composição visual de palco (o leitor interativo fica exclusivamente nas LPs). |
 | `public/assets/art/` | Avatar animado, ilustrações do hero e artes transparentes de `especialidades/`. |
 | `public/assets/fonts/` | Fontes locais Poppins e Inter (`.woff`) com licenças OFL. |
 
 ## Como conectar as LPs de projetos separados (Vercel + Git) sem quebrar UTMify nem Meta Ads
 
-Cada LP (`endodontia.pt`, `Odontopediatria`, `Bucomaxilofacial`, etc.) continua no seu próprio repositório Git e projeto Vercel independente. Para servi-las sob o **mesmo domínio** (`odontolibrary.com`) preservando cookies first-party (`_fbp`, `_fbc`) e `localStorage` da UTMify:
+As ofertas de Odontopediatria e Bucomaxilofacial continuam em projetos independentes e usam proxy no mesmo domínio. Endodontia e Prótese em português são geradas neste repositório. O proxy de Endodontia atende apenas subcaminhos legados.
 
 1. No `vercel.json`, adicione um `redirect` (sem barra → com barra) e dois `rewrites` (com barra final `/`, essencial para os caminhos relativos `assets/...`, `css/...`, `images/...` das LPs funcionarem sem 404):
 
 ```json
 "redirects": [
-  { "source": "/endodontia", "destination": "/endodontia/", "permanent": true },
   { "source": "/odontopediatria", "destination": "/odontopediatria/", "permanent": true },
   { "source": "/bucomaxilo", "destination": "/bucomaxilo/", "permanent": true }
 ],
 "rewrites": [
-  { "source": "/especialidades/:slug", "destination": "/especialidade" },
-  { "source": "/especialidades/:slug/", "destination": "/especialidade" },
-  { "source": "/endodontia/", "destination": "https://SEU-PROJETO-ENDO.vercel.app/" },
-  { "source": "/endodontia/:path*", "destination": "https://SEU-PROJETO-ENDO.vercel.app/:path*" },
   { "source": "/odontopediatria/", "destination": "https://SEU-PROJETO-ODONTOPED.vercel.app/" },
   { "source": "/odontopediatria/:path*", "destination": "https://SEU-PROJETO-ODONTOPED.vercel.app/:path*" },
   { "source": "/bucomaxilo/", "destination": "https://SEU-PROJETO-BUCO.vercel.app/" },
@@ -77,10 +73,9 @@ Cada LP (`endodontia.pt`, `Odontopediatria`, `Bucomaxilofacial`, etc.) continua 
 - **Fallback orgânico limpo:** só adiciona `utm_source=odontolibrary&utm_medium=site&utm_campaign=<produto>&utm_content=<origem>&src=site_<origem>_<produto>` quando não há parâmetros de anúncio.
 - **Zero conflito de Meta Pixel:** o Hub nunca dispara `InitiateCheckout` (evento reservado 100% ao checkout real dentro das LPs).
 
-## Como trocar as capas provisórias de Endodontia e Prótese por Mockups 3D
+## Ofertas locais de Endodontia e Prótese
 
-1. Substitua `public/assets/capas/endodontia-vol1.webp` e/ou `public/assets/capas/protese-vol1.webp` pelo novo mockup 3D.
-2. Em `public/content.js`, mude `coverStyle: '2d'` para `coverStyle: '3d'` no produto correspondente.
+Edite os planos e links brasileiros em `scripts/ofertas.mjs`. Rode `node scripts/gerar.mjs` e confira `/endodontia/` e `/protese/`. Cada plano sem link encaminha o leitor ao formulário de avisos. O arquivo [scripts/README.md](scripts/README.md) descreve o fluxo de publicação.
 
 ## Detecção automática de idioma por IP
 

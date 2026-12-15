@@ -12,7 +12,7 @@ Uma raiz pode abrigar mais de um canal. Em um molar superior, a sigla MB2 identi
 
 ## Como escolher a obra
 
-### +120 Atlas Visuais de Endodontia Clínica
+### Atlas Visual de Endodontia Clínica
 
 Comece por duas vistas do mesmo dente. O objetivo é conseguir explicar onde a câmara termina e como os canais se distribuem nas raízes. Depois relacione a imagem ao vocabulário de acesso, odontometria, instrumentação, irrigação e obturação.
 

@@ -32,7 +32,7 @@ Em vez de começar pelo número de páginas, escreva uma pergunta. Se o objetivo
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
 - [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md) — Com página de apresentação. Clínica Pediátrica Completa.
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
 
 ## Próximas áreas da editora
 

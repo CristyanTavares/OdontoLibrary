@@ -6,3 +6,10 @@
 node_modules/
 supabase/.temp/
 supabase/.branches/
+
+# Capturas locais de checkout, arquivos de trabalho e diagnóstico
+/tmp/
+/debug.log
+
+# O conteúdo do arquivo já está versionado em avatar 3d/
+/avatar 3d.zip

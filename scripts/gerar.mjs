@@ -6,6 +6,8 @@ import { runInNewContext } from 'node:vm';
 import { edicao, aviso, guias } from './guias.mjs';
 import { leituras, planos, funcoes } from './acervo.mjs';
 import { edicoes } from './edicoes.mjs';
+import { ofertas } from './ofertas.mjs';
+import { paginaOferta } from './pagina-oferta.mjs';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const read = file => readFileSync(resolve(root, file), 'utf8').replace(/\r\n/g, '\n');
@@ -163,14 +165,21 @@ const brandHeader=`      <header class="top">
         </nav>
       </header>`;
 function page(path,source,name,description,opts={}) {
-  const url=base+path, md=path==='/'?'/index.md':path+'.md', image=base+(opts.image||'/assets/art/livro-desktop.webp');
+  const url=base+path, md=opts.oferta?offerMd(path):path==='/'?'/index.md':path+'.md', image=base+(opts.image||'/assets/art/livro-desktop.webp');
   if(!docs.has(md)) throw Error('Sem Markdown '+path);
-  const type=opts.guide?'Article':path==='/'?'WebPage':'CollectionPage';
+  const type=opts.guide?'Article':opts.oferta?'Product':path==='/'?'WebPage':'CollectionPage';
   const title=path==='/' ? site.name+' | '+name : name+' | '+site.name;
   const schema={'@type':type,'@id':url+'#conteudo',name:path==='/'?title:name,description,url,image,inLanguage:'pt-BR',
     isPartOf:{'@id':site['@id']},publisher:{'@id':org['@id']}};
   if(opts.guide) Object.assign(schema,{headline:name,author:{'@id':org['@id']},datePublished:edicao,
     citation:opts.guide.fontes.map(f=>f[1]),mainEntityOfPage:url});
+  if(opts.oferta) {
+    schema.brand={'@id':org['@id']};
+    schema.offers=opts.oferta.planos.map(p=>({
+      '@type':'Offer',name:p.nome,url:url+'#oferta',price:p.valor.toFixed(2),priceCurrency:'BRL',
+      availability:'https://schema.org/'+(p.checkout?'InStock':'OutOfStock')
+    }));
+  }
   if(opts.items) schema.mainEntity={'@type':'ItemList',itemListElement:opts.items.map(([label,route],i)=>({
     '@type':'ListItem',position:i+1,name:label,url:base+route
   }))};
@@ -190,13 +199,15 @@ function page(path,source,name,description,opts={}) {
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${image}">
-  <link rel="stylesheet" href="/guias.css">
+  <link rel="stylesheet" href="${opts.oferta?'/assets/ofertas/estilo.css':'/guias.css'}">
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[org,site,schema]}).replaceAll('<','\\u003c')}</script>`;
   const html=source.replace('  <meta name="robots" content="noindex,follow">\n','')
     .replace(/  (?:<meta name="description"|<title>)[\s\S]*?(?=  <link rel="icon")/,()=> '  '+head+'\n');
   if(!html.includes(head)) throw Error('Cabeçalho inesperado '+path);
   pages.add(path);
-  put(path==='/'?'/index.html':path+'.html',mount(html,'site-header',brandHeader,'    '));
+  // As ofertas ficam um nível abaixo da raiz. Caminhos relativos também permitem revisão local.
+  if(opts.oferta) put(path+'index.html',html.replace(/(href|src)="\/(assets\/|favicon\.svg)/g,'$1="../$2'));
+  else put(path==='/'?'/index.html':path+'.html',mount(html,'site-header',brandHeader,'    '));
 }
 function mount(source,id,markup,indent='        ') {
   const re=new RegExp('(<div id="'+id+'"[^>]*>)[\\s\\S]*?</div>');
@@ -274,9 +285,16 @@ for (const s of specialties) {
     <p class="study-tools">${a('Livros de '+name,specUrl(s))} · ${a('Outros guias','/guias')} · ${a('Ler em Markdown',guideUrl(g)+'.md')}</p>
   </article>`),g.titulo,g.descricao,{guide:g,image:s.artImage});
 }
-// As ofertas são publicadas em outros projetos. Só entram no sitemap as que
-// não apontam o canonical para a página inicial do domínio.
-const mapRoutes=[...pages,...edicoes.filter(([,id])=>id!=='endodontia-vol-1').map(([path])=>path)];
+for (const [slug,oferta] of Object.entries(ofertas)) {
+  const path='/'+slug+'/';
+  const produto=products.find(p=>p.lpUrl?.pt===path && p.specialtyId===slug);
+  if (!produto) throw Error('Link da oferta desatualizado '+path);
+  const image='/assets/ofertas/'+slug+'/colecao.webp';
+  const html=paginaOferta({slug,oferta,produto,image,guia:guideUrl(guias[slug]),esc});
+  page(path,html,oferta.titulo,oferta.descricao,{oferta,image});
+}
+// As edições internacionais de Endodontia ainda apontam o canonical para a raiz.
+const mapRoutes=[...pages,...edicoes.filter(([path,id])=>!pages.has(path) && id!=='endodontia-vol-1').map(([path])=>path)];
 put('/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${mapRoutes.map(path=>`  <url><loc>${esc(base+path)}</loc></url>`).join('\n')}

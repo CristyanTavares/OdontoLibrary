@@ -8,7 +8,7 @@ Separe meia hora. Use os primeiros dez minutos para reconhecer uma estrutura em 
 
 ## Seleção da editora para este perfil
 
-### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+### [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Domine anatomia interna, abertura e sequência endodôntica sem decorar texto solto.
 

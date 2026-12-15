@@ -12,7 +12,7 @@ Em uma prótese unitária sobre implante, o corpo do implante fica no osso, o pi
 
 ## Como escolher a obra
 
-### +120 Mapas Visuais de Prótese sobre Implantes
+### Atlas Visual de Prótese sobre Implantes
 
 A ficha de Prótese sobre Implantes organiza a reabilitação pelo ponto de vista protético. O objetivo de leitura é reconhecer a função de cada peça, entender como as ilustrações representam a interface entre componentes e revisar o vocabulário da moldagem e da oclusão.
 
@@ -22,11 +22,15 @@ Público da obra — Clínicos gerais, implantodontistas, protesistas e estudant
 - Atlas de Erros e Complicações Protéticas para evitar retrabalho em clínica
 - 50 Mapas de Bolso para revisão ágil antes da moldagem e instalação
 
-Cadastrado, com página de oferta em preparação no portal. [Ficha do volume](https://odontolibrary.com/livros/protese-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1)
+Com página de apresentação. [Ficha do volume](https://odontolibrary.com/livros/protese-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1)
 
 ## Roteiro de estudo
 
 Monte uma tabela com nome da peça, posição no desenho, função e informação ausente. Faça uma segunda passagem cobrindo as legendas. Ao comparar dois sistemas, registre a origem de cada figura e procure a documentação correspondente antes de concluir que as peças são equivalentes.
+
+## Edições relacionadas
+
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 
 ## Continue explorando
 

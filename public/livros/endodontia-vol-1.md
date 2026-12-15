@@ -1,4 +1,4 @@
-# +120 Atlas Visuais de Endodontia Clínica
+# Atlas Visual de Endodontia Clínica
 
 [Página da OdontoLibrary](https://odontolibrary.com/especialidades/endodontia#volume-endodontia-vol-1) · pt-BR
 
@@ -14,7 +14,7 @@ Estudantes de graduação, clínicos gerais e dentistas que buscam revisão visu
 
 ## O que a ficha informa?
 
-- +120 pranchas visuais
+- 120 mapas visuais
 - + 3 Bônus inclusos
 - 50 Mapas de Bolso
 - PT · ES · EN

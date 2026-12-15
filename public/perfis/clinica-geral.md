@@ -8,11 +8,11 @@ Parta do tema da próxima discussão clínica. Escolha uma prancha anatômica, u
 
 ## Seleção da editora para este perfil
 
-### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+### [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Pranchas objetivas + guia de erros e acidentes para consultar antes de cada sessão.
 
-### [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
+### [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
 
 Identifique componentes protéticos e evite complicações na reabilitação sobre implantes.
 

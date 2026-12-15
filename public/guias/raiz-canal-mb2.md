@@ -37,7 +37,7 @@ Para revisar em dupla, cubra as legendas e peça ao colega que explique cada sig
 
 ## Obras relacionadas
 
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
 
 [Catálogo de Endodontia](https://odontolibrary.com/especialidades/endodontia)
 

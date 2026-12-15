@@ -8,7 +8,7 @@ Escolha três questões do programa da prova. Para cada uma, identifique uma ima
 
 ## Seleção da editora para este perfil
 
-### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+### [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 +120 pranchas + 50 Mapas de Bolso para revisão ativa rápida no celular.
 

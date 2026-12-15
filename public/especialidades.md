@@ -27,13 +27,13 @@ O catálogo agrupa as obras por disciplina. A busca também aceita termos como �
 
 ## Endodontia
 
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
 
 [Ver a especialidade](https://odontolibrary.com/especialidades/endodontia)
 
 ## Prótese sobre Implantes
 
-- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Cadastrado, com página de oferta em preparação no portal. Prótese sobre Implantes.
+- [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Com página de apresentação. Prótese sobre Implantes.
 
 [Ver a especialidade](https://odontolibrary.com/especialidades/protese)
 
@@ -50,6 +50,7 @@ O catálogo agrupa as obras por disciplina. A busca também aceita termos como �
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
 - [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
 - [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 - [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
 - [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
 - [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)

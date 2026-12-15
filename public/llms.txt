@@ -29,8 +29,8 @@ As fichas informam o estado editorial dos títulos. As condições comerciais s�
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md)
 - [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md)
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md)
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
-- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+- [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3](https://odontolibrary.com/livros/buco-vol-3.md)
 
 ## Perfis de estudo
@@ -69,6 +69,7 @@ As fichas informam o estado editorial dos títulos. As condições comerciais s�
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/edicoes/omfs.md)
 - [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/edicoes/odontopediatria.md)
 - [Endodontia Clínica em português](https://odontolibrary.com/edicoes/endodontia.md)
+- [Prótese sobre Implantes em português](https://odontolibrary.com/edicoes/protese.md)
 - [Endodoncia clínica en español](https://odontolibrary.com/edicoes/es-endodontia.md)
 - [Clinical endodontics in English](https://odontolibrary.com/edicoes/en-endodontics.md)
 - [Endodonzia clinica in italiano](https://odontolibrary.com/edicoes/it-endodonzia.md)

@@ -14,7 +14,7 @@ La presentazione descrive un atlante di errori e complicanze, una guida a lime, 
 
 ## Risorse correlate in portoghese
 
-[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Materiale didattico. Le decisioni sul singolo caso richiedono una valutazione professionale.
 

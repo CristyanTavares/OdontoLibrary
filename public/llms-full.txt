@@ -32,7 +32,7 @@ Em vez de começar pelo número de páginas, escreva uma pergunta. Se o objetivo
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
 - [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md) — Com página de apresentação. Clínica Pediátrica Completa.
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
 
 ## Próximas áreas da editora
 
@@ -125,13 +125,13 @@ O catálogo agrupa as obras por disciplina. A busca também aceita termos como �
 
 ## Endodontia
 
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
 
 [Ver a especialidade](https://odontolibrary.com/especialidades/endodontia)
 
 ## Prótese sobre Implantes
 
-- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Cadastrado, com página de oferta em preparação no portal. Prótese sobre Implantes.
+- [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Com página de apresentação. Prótese sobre Implantes.
 
 [Ver a especialidade](https://odontolibrary.com/especialidades/protese)
 
@@ -148,6 +148,7 @@ O catálogo agrupa as obras por disciplina. A busca também aceita termos como �
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
 - [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
 - [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 - [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
 - [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
 - [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)
@@ -426,7 +427,7 @@ Uma raiz pode abrigar mais de um canal. Em um molar superior, a sigla MB2 identi
 
 ## Como escolher a obra
 
-### +120 Atlas Visuais de Endodontia Clínica
+### Atlas Visual de Endodontia Clínica
 
 Comece por duas vistas do mesmo dente. O objetivo é conseguir explicar onde a câmara termina e como os canais se distribuem nas raízes. Depois relacione a imagem ao vocabulário de acesso, odontometria, instrumentação, irrigação e obturação.
 
@@ -500,7 +501,7 @@ Para revisar em dupla, cubra as legendas e peça ao colega que explique cada sig
 
 ## Obras relacionadas
 
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
 
 [Catálogo de Endodontia](https://odontolibrary.com/especialidades/endodontia)
 
@@ -524,7 +525,7 @@ Em uma prótese unitária sobre implante, o corpo do implante fica no osso, o pi
 
 ## Como escolher a obra
 
-### +120 Mapas Visuais de Prótese sobre Implantes
+### Atlas Visual de Prótese sobre Implantes
 
 A ficha de Prótese sobre Implantes organiza a reabilitação pelo ponto de vista protético. O objetivo de leitura é reconhecer a função de cada peça, entender como as ilustrações representam a interface entre componentes e revisar o vocabulário da moldagem e da oclusão.
 
@@ -534,11 +535,15 @@ Público da obra — Clínicos gerais, implantodontistas, protesistas e estudant
 - Atlas de Erros e Complicações Protéticas para evitar retrabalho em clínica
 - 50 Mapas de Bolso para revisão ágil antes da moldagem e instalação
 
-Cadastrado, com página de oferta em preparação no portal. [Ficha do volume](https://odontolibrary.com/livros/protese-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1)
+Com página de apresentação. [Ficha do volume](https://odontolibrary.com/livros/protese-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1)
 
 ## Roteiro de estudo
 
 Monte uma tabela com nome da peça, posição no desenho, função e informação ausente. Faça uma segunda passagem cobrindo as legendas. Ao comparar dois sistemas, registre a origem de cada figura e procure a documentação correspondente antes de concluir que as peças são equivalentes.
+
+## Edições relacionadas
+
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 
 ## Continue explorando
 
@@ -590,7 +595,7 @@ Agora faça o exercício inverso. Leia os quatro termos em inglês e descreva a 
 
 ## Obras relacionadas
 
-- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Cadastrado, com página de oferta em preparação no portal. Prótese sobre Implantes.
+- [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Com página de apresentação. Prótese sobre Implantes.
 
 [Catálogo de Prótese sobre Implantes](https://odontolibrary.com/especialidades/protese)
 
@@ -763,7 +768,7 @@ Material de estudo para estudantes e profissionais de odontologia. A análise de
 
 ---
 
-# +120 Atlas Visuais de Endodontia Clínica
+# Atlas Visual de Endodontia Clínica
 
 [Página da OdontoLibrary](https://odontolibrary.com/especialidades/endodontia#volume-endodontia-vol-1) · pt-BR
 
@@ -779,7 +784,7 @@ Estudantes de graduação, clínicos gerais e dentistas que buscam revisão visu
 
 ## O que a ficha informa?
 
-- +120 pranchas visuais
+- 120 mapas visuais
 - + 3 Bônus inclusos
 - 50 Mapas de Bolso
 - PT · ES · EN
@@ -820,11 +825,11 @@ Material de estudo para estudantes e profissionais de odontologia. A análise de
 
 ---
 
-# +120 Mapas Visuais de Prótese sobre Implantes
+# Atlas Visual de Prótese sobre Implantes
 
 [Página da OdontoLibrary](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1) · pt-BR
 
-Componentes Protéticos, Fluxo Reabilitador e Erros Clínicos + 3 Bônus. Cadastrado, com página de oferta em preparação no portal.
+Componentes Protéticos, Fluxo Reabilitador e Erros Clínicos + 3 Bônus. Com página de apresentação.
 
 ## Qual material ajuda a distinguir pilares, conexões e parafusos?
 
@@ -836,7 +841,7 @@ Clínicos gerais, implantodontistas, protesistas e estudantes de reabilitação 
 
 ## O que a ficha informa?
 
-- +120 mapas visuais
+- 120 mapas visuais
 - Guia de Componentes
 - Erros & Complicações
 - 50 Mapas de Bolso
@@ -854,11 +859,11 @@ Monte uma tabela com nome da peça, posição no desenho, função e informaçã
 
 ## Como comparar as opções?
 
-O conteúdo apresentado varia com a edição. Em português, a ficha destaca mapas visuais. A descrição em espanhol enfatiza listas de revisão. Confirme a composição no idioma de interesse.
+Em português, o plano básico traz 50 mapas essenciais. A coleção completa inclui os 120 mapas do atlas, o guia de componentes protéticos, o atlas de erros e complicações e 50 mapas de bolso.
 
 ## Onde encontrar a edição?
 
-A ficha do portal ainda não tem link direto para esta oferta. [Registrar interesse no tema](https://odontolibrary.com/#proximos).
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 
 ## Leitura aberta
 
@@ -938,7 +943,7 @@ Separe meia hora. Use os primeiros dez minutos para reconhecer uma estrutura em 
 
 ## Seleção da editora para este perfil
 
-### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+### [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Domine anatomia interna, abertura e sequência endodôntica sem decorar texto solto.
 
@@ -978,11 +983,11 @@ Parta do tema da próxima discussão clínica. Escolha uma prancha anatômica, u
 
 ## Seleção da editora para este perfil
 
-### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+### [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Pranchas objetivas + guia de erros e acidentes para consultar antes de cada sessão.
 
-### [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
+### [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
 
 Identifique componentes protéticos e evite complicações na reabilitação sobre implantes.
 
@@ -1056,7 +1061,7 @@ Escolha três questões do programa da prova. Para cada uma, identifique uma ima
 
 ## Seleção da editora para este perfil
 
-### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+### [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 +120 pranchas + 50 Mapas de Bolso para revisão ativa rápida no celular.
 
@@ -1221,7 +1226,7 @@ Um livro pode fazer parte do catálogo sem estar em destaque no carrossel. Para 
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
 - [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md) — Com página de apresentação. Clínica Pediátrica Completa.
 - [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
-- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+- [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
 
 ## Consulte também
 
@@ -1381,6 +1386,7 @@ Trocar a interface não traduz um livro adquirido. Confira o idioma na página d
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
 - [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
 - [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 - [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
 - [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
 - [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)
@@ -1678,7 +1684,7 @@ Material de estudo para estudantes e profissionais de odontologia. A análise de
 
 [Página da OdontoLibrary](https://odontolibrary.com/endodontia/) · pt-BR
 
-De onde vem a impressão de que o canal “sumiu” quando a vista do dente muda? Esta edição reúne mais de 120 pranchas para comparar anatomia interna, acesso, preparo e obturação. O material atende estudantes e profissionais em revisão de Endodontia.
+De onde vem a impressão de que o canal “sumiu” quando a vista do dente muda? Esta edição reúne 120 mapas em dez módulos para comparar anatomia interna, acesso, preparo e obturação. O material atende estudantes e profissionais em revisão de Endodontia.
 
 ## Roteiro para comparar duas pranchas
 
@@ -1690,7 +1696,31 @@ A página descreve um atlas de erros e acidentes, um guia de limas, brocas e gra
 
 ## Leitura aberta e ficha da obra
 
-[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Prótese sobre Implantes em português
+
+[Página da OdontoLibrary](https://odontolibrary.com/protese/) · pt-BR
+
+Qual é a função de cada peça entre o implante e a coroa? O Atlas Visual de Prótese sobre Implantes acompanha o percurso da reabilitação, do planejamento à revisão das complicações. Estudantes e profissionais podem folhear uma seleção de páginas reais antes de escolher o material.
+
+## Como usar a amostra?
+
+Comece pela imagem das peças separadas e tente nomear cada componente. Depois abra a página sobre o transfer e compare a posição dele na moldagem com a do análogo no modelo de trabalho. Amplie a figura para conferir os detalhes.
+
+## O que muda entre as duas opções?
+
+O plano básico reúne 50 mapas essenciais. A coleção completa traz o atlas de 120 mapas em doze módulos, o Atlas Visual de Erros e Complicações Protéticas, o Guia Visual de Componentes Protéticos e 50 mapas de bolso para revisão no celular.
+
+## Leitura aberta e ficha da obra
+
+[Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa) · [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
 
 Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
 
@@ -1714,7 +1744,7 @@ La presentación incluye información sobre errores y accidentes, una guía visu
 
 ## Recursos relacionados en portugués
 
-[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Material educativo. La atención individual requiere una evaluación profesional.
 
@@ -1738,7 +1768,7 @@ The presentation covers errors and complications, a visual guide to files, burs 
 
 ## Related resources in Portuguese
 
-[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 For dental education. Individual care requires a professional assessment.
 
@@ -1762,7 +1792,7 @@ La presentazione descrive un atlante di errori e complicanze, una guida a lime, 
 
 ## Risorse correlate in portoghese
 
-[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 Materiale didattico. Le decisioni sul singolo caso richiedono una valutazione professionale.
 

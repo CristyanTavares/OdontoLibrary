@@ -36,7 +36,7 @@ Agora faça o exercício inverso. Leia os quatro termos em inglês e descreva a 
 
 ## Obras relacionadas
 
-- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Cadastrado, com página de oferta em preparação no portal. Prótese sobre Implantes.
+- [Atlas Visual de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Com página de apresentação. Prótese sobre Implantes.
 
 [Catálogo de Prótese sobre Implantes](https://odontolibrary.com/especialidades/protese)
 

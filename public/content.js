@@ -376,7 +376,7 @@ const specialties = [
       'Crisp visual plates to master pulp chamber anatomy, access cavities, working length, irrigation, obturation, and complication management without dense walls of text.'
     ],
     stats: [
-      ['+120 pranchas visuais', '+120 láminas visuales', '120+ visual plates'],
+      ['120 mapas visuais', '+120 láminas visuales', '120+ visual plates'],
       ['+ 3 bônus clínicos', '+ 3 bonos clínicos', '+ 3 clinical bonuses'],
       ['PT · ES · EN', 'PT · ES · EN', 'PT · ES · EN']
     ],
@@ -400,7 +400,7 @@ const specialties = [
       'Focused visual reference for implant-supported rehabilitation: abutment selection, impression workflows, occlusion, step-by-step checklists, and troubleshooting prosthetic errors.'
     ],
     stats: [
-      ['+120 mapas visuais', '35 listas · +120 mapas', '120+ visual maps'],
+      ['120 mapas visuais', '120 mapas visuales', '120 visual maps'],
       ['+ 3 guias bônus', '+ guías prácticas', '+ 3 bonus guides'],
       ['PT-BR · ES', 'PT-BR · ES', 'PT-BR · ES']
     ],
@@ -594,8 +594,8 @@ const products = [
     status: 'available',
     featured: true,
     releaseOrder: 4, // #4 no Carrossel de Últimos Lançamentos
-    coverImage: '/assets/capas/endodontia-vol1.webp',
-    coverStyle: '2d', // Provisória 2D — trocar para mockup 3D quando chegar
+    coverImage: '/assets/capas/endodontia-vol1-3d.webp',
+    coverStyle: '3d',
     spreads: ['/assets/amostras/endodontia-1.webp', '/assets/amostras/endodontia-2.webp'],
     languagesAvailable: ['PT-BR', 'ES', 'EN'],
     lpUrl: {
@@ -607,7 +607,7 @@ const products = [
     releaseBadge: ['Clássico do acervo', 'Clásico del catálogo', 'Catalog bestseller'],
     stageLabel: ['Endodontia Clínica Completa', 'Endodoncia Clínica Completa', 'Complete Clinical Endodontics'],
     name: [
-      '+120 Atlas Visuais de Endodontia Clínica',
+      'Atlas Visual de Endodontia Clínica',
       '+120 Atlas Visuales de Endodoncia Clínica',
       '120+ Visual Atlases of Clinical Endodontics'
     ],
@@ -617,7 +617,7 @@ const products = [
       'Pulp Anatomy, Clinical Workflow + 3 Exclusive Bonuses'
     ],
     pitch: [
-      'Visualize câmara pulpar, canais radiculares, instrumentação e prevenção de erros clínicos em mais de 120 pranchas didáticas diretas ao ponto.',
+      'Revise a anatomia dos canais, a instrumentação e a obturação em 120 mapas visuais organizados em 10 módulos.',
       'Visualiza cámara pulpar, conductos radiculares, instrumentación y prevención de errores en más de 120 láminas didácticas.',
       'Visualize pulp chambers, root canals, instrumentation, and error prevention across 120+ crisp clinical plates.'
     ],
@@ -632,7 +632,7 @@ const products = [
       'Complete multi-language edition paired with 3 quick-reference clinical bonuses.'
     ],
     specs: [
-      ['+120 pranchas visuais', '+120 láminas visuales', '120+ visual plates'],
+      ['120 mapas visuais', '+120 láminas visuales', '120+ visual plates'],
       ['+ 3 Bônus inclusos', '+ 3 Bonos incluidos', '+ 3 Included bonuses'],
       ['50 Mapas de Bolso', '50 Mapas de Bolsillo', '50 Pocket Maps'],
       ['PT · ES · EN', 'PT · ES · EN', 'PT · ES · EN']
@@ -652,8 +652,8 @@ const products = [
     status: 'available',
     featured: false,
     releaseOrder: 5,
-    coverImage: '/assets/capas/protese-vol1.webp',
-    coverStyle: '2d', // Provisória 2D — trocar para mockup 3D quando chegar
+    coverImage: '/assets/capas/protese-vol1-3d.webp',
+    coverStyle: '3d',
     spreads: ['/assets/amostras/protese-pt-1.webp', '/assets/amostras/protese-pt-2.webp'],
     spreadsByLang: {
       pt: ['/assets/amostras/protese-pt-1.webp', '/assets/amostras/protese-pt-2.webp'],
@@ -662,26 +662,26 @@ const products = [
     },
     languagesAvailable: ['PT-BR', 'ES'],
     lpUrl: {
-      pt: '', // Ex.: '/protese/'
-      es: '',
+      pt: '/protese/',
+      es: 'https://buenaoferta.online/odonto/',
       en: ''
     },
     volumeLabel: ['Volume 01', 'Volumen 01', 'Volume 01'],
     releaseBadge: ['Reabilitação visual', 'Rehabilitación visual', 'Visual rehabilitation'],
     stageLabel: ['Prótese sobre Implantes', 'Prótesis sobre Implantes', 'Implant Prosthodontics'],
     name: [
-      '+120 Mapas Visuais de Prótese sobre Implantes',
-      '35 listas de revisión de prótesis sobre implantes',
+      'Atlas Visual de Prótese sobre Implantes',
+      'Atlas visual de prótesis sobre implantes',
       '120+ Visual Maps of Implant Prosthodontics'
     ],
     subtitle: [
       'Componentes Protéticos, Fluxo Reabilitador e Erros Clínicos + 3 Bônus',
-      'Checklists paso a paso para rehabilitación implantosoportada sin errores',
+      'Componentes, conexiones y etapas de la rehabilitación sobre implantes',
       'Prosthetic Components, Rehabilitation Workflows & Clinical Errors + 3 Bonuses'
     ],
     pitch: [
       'Domine conexões protéticas, seleção de pilares, moldagem, oclusão e resolução de complicações em prótese sobre implantes com mapas visuais claros.',
-      '35 listas de comprobación objetivas y mapas visuales para revisar cada fase de la rehabilitación implantosoportada sin olvidar ningún detalle.',
+      'Compara pilares, conexiones, tipos de prótesis y técnicas de impresión en los mapas de la colección completa.',
       'Master implant connections, abutment selection, impression techniques, occlusion, and troubleshooting with crisp visual maps.'
     ],
     idealFor: [
@@ -695,7 +695,7 @@ const products = [
       'Focused on the complete implant prosthetic sequence, from component selection to final delivery.'
     ],
     specs: [
-      ['+120 mapas visuais', '35 listas · mapas', '120+ visual maps'],
+      ['120 mapas visuais', '120 mapas visuales', '120 visual maps'],
       ['Guia de Componentes', 'Guía de Componentes', 'Components Guide'],
       ['Erros & Complicações', 'Errores y Complicaciones', 'Errors & Complications'],
       ['50 Mapas de Bolso', '50 Mapas de Bolsillo', '50 Pocket Maps']

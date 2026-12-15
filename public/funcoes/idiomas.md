@@ -18,6 +18,7 @@ Trocar a interface não traduz um livro adquirido. Confira o idioma na página d
 - [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
 - [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
 - [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 - [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
 - [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
 - [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)

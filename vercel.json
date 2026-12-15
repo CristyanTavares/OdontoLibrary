@@ -39,6 +39,12 @@
       ]
     },
     {
+      "source": "/protese/",
+      "headers": [
+        { "key": "Link", "value": "<https://odontolibrary.com/edicoes/protese.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
       "source": "/es/endodontia/",
       "headers": [
         { "key": "Link", "value": "<https://odontolibrary.com/edicoes/es-endodontia.md>; rel=\"alternate\"; type=\"text/markdown\", <https://odontolibrary.com/llms.txt>; rel=\"describedby\"" }
@@ -135,6 +141,11 @@
       "permanent": true
     },
     {
+      "source": "/protese",
+      "destination": "/protese/",
+      "permanent": true
+    },
+    {
       "source": "/es/endodontia",
       "destination": "/es/endodontia/",
       "permanent": true
@@ -176,11 +187,7 @@
       "destination": "https://pediatriaodonto.vercel.app/:path*"
     },
     {
-      "source": "/endodontia/",
-      "destination": "https://endodontiapt.vercel.app/"
-    },
-    {
-      "source": "/endodontia/:path*",
+      "source": "/endodontia/:path+",
       "destination": "https://endodontiapt.vercel.app/:path*"
     },
     {

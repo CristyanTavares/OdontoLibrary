@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { edicoes } from '../scripts/edicoes.mjs';
+import { ofertas } from '../scripts/ofertas.mjs';
 import { guias } from '../scripts/guias.mjs';
 import { funcoes } from '../scripts/acervo.mjs';
 
@@ -16,6 +17,61 @@ const md = readdirSync(root,{recursive:true}).filter(f=>f.endsWith('.md')).map(f
 const html = path=>path==='/'?'/index.html':path+'.html';
 const links = str=>[...str.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(m=>new URL(m[1]));
 const offers = new Set(edicoes.map(e=>e[0]));
+
+for (const [slug,oferta] of Object.entries(ofertas)) {
+  test('oferta local, amostras e planos de '+slug,()=>{
+    const path='/'+slug+'/', url=origin+path;
+    const body=read(path+'index.html');
+    assert.ok(offers.has(path) && sitemap.some(u=>u.href===url));
+    assert.ok(config.headers.some(h=>h.source===path));
+    assert.ok(config.redirects.some(r=>r.source===path.slice(0,-1) && r.destination===path));
+    assert.ok(!config.rewrites.some(r=>[path,path+':path*'].includes(r.source)));
+    assert.ok(read('/especialidades/'+slug+'.html').includes('href="'+path+'"'));
+    assert.ok(body.includes('rel="canonical" href="'+url+'"'));
+    assert.ok(body.includes('type="text/markdown" href="'+origin+'/edicoes/'+slug+'.md"'));
+    assert.equal(body.match(/<h1\b/g)?.length,1);
+    assert.doesNotMatch(body,/noindex|\.pdf\b|undefined|#checkout-|\[object Object\]/i);
+    assert.equal(body.match(/data-book="atlas"/g)?.length,16);
+    assert.equal(body.match(/data-book="bonus-\d"/g)?.length,6);
+    for (const [,ref] of body.matchAll(/(?:src|href)="(\.\.\/[^"]+)"/g)) {
+      assert.ok(existsSync(file(new URL(ref,url).pathname)),ref);
+    }
+    const product=JSON.parse(body.match(/application\/ld\+json">(.+)<\/script>/)[1])['@graph'].at(-1);
+    assert.equal(product['@type'],'Product');
+    assert.equal(product.url,url);
+    assert.ok(existsSync(file(new URL(product.image).pathname)));
+    assert.equal(product.offers.length,oferta.planos.length);
+    const cards=body.split('<article class="plano ').slice(1);
+    oferta.planos.forEach(({checkout,valor},i)=>{
+      const card=cards[i].split('</article>')[0];
+      assert.ok(card.includes(valor.toFixed(2).replace('.',',')));
+      assert.equal(product.offers[i].price,valor.toFixed(2));
+      assert.equal(product.offers[i].availability,'https://schema.org/'+(checkout?'InStock':'OutOfStock'));
+      if(checkout) {
+        assert.equal(new URL(checkout).hostname,'pay.wiapy.com');
+        assert.ok(card.includes('href="'+checkout+'"'));
+        assert.ok(card.includes('data-checkout="'+valor.toFixed(2)+'"'));
+      } else {
+        assert.doesNotMatch(card,/data-checkout|pay\./);
+        assert.match(card,/href="\/\?topic=[^"]+#proximos"/);
+      }
+    });
+  });
+}
+
+test('Endodontia BR oferece somente a coleção completa por R$ 27,90 em pagamento único',()=>{
+  const body=read('/endodontia/index.html');
+  const planos=ofertas.endodontia.planos;
+  assert.equal(planos.length,1);
+  assert.equal(planos[0].nome,'Coleção completa');
+  assert.equal(planos[0].valor,27.90);
+  assert.equal(body.match(/<article class="plano /g)?.length,1);
+  assert.match(body,/Pagamento único/);
+  assert.deepEqual([...body.matchAll(/data-checkout="([^"]+)"/g)].map(m=>m[1]),['27.90']);
+  const texto=body.replace(/<[^>]+>/g,' ');
+  const precos=[...texto.matchAll(/R\$\s*([\d.,]+)/g)].map(m=>m[1]);
+  assert.deepEqual([...new Set(precos)],['27,90']);
+});
 
 test('catálogo regenera os mesmos arquivos',()=>{
   execFileSync(process.execPath,['scripts/gerar.mjs','--check'],{cwd:new URL('../',root)});
@@ -94,7 +150,7 @@ test('índice inclui todos os Markdown e não expõe dados privados, subpáginas
   assert.deepEqual(paths.sort(),md.sort());
   for(const key of Object.keys(funcoes)) assert.ok(paths.includes('/funcoes/'+key+'.md'));
   for(const [path] of edicoes) {
-    assert.ok(config.rewrites.some(rule=>rule.source===path));
+    assert.ok(existsSync(file(path+'index.html')) || config.rewrites.some(rule=>rule.source===path));
     assert.ok(full.includes('('+origin+path+')'));
   }
   for(const path of md){

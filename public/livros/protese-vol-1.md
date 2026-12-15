@@ -1,8 +1,8 @@
-# +120 Mapas Visuais de Prótese sobre Implantes
+# Atlas Visual de Prótese sobre Implantes
 
 [Página da OdontoLibrary](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1) · pt-BR
 
-Componentes Protéticos, Fluxo Reabilitador e Erros Clínicos + 3 Bônus. Cadastrado, com página de oferta em preparação no portal.
+Componentes Protéticos, Fluxo Reabilitador e Erros Clínicos + 3 Bônus. Com página de apresentação.
 
 ## Qual material ajuda a distinguir pilares, conexões e parafusos?
 
@@ -14,7 +14,7 @@ Clínicos gerais, implantodontistas, protesistas e estudantes de reabilitação 
 
 ## O que a ficha informa?
 
-- +120 mapas visuais
+- 120 mapas visuais
 - Guia de Componentes
 - Erros & Complicações
 - 50 Mapas de Bolso
@@ -32,11 +32,11 @@ Monte uma tabela com nome da peça, posição no desenho, função e informaçã
 
 ## Como comparar as opções?
 
-O conteúdo apresentado varia com a edição. Em português, a ficha destaca mapas visuais. A descrição em espanhol enfatiza listas de revisão. Confirme a composição no idioma de interesse.
+Em português, o plano básico traz 50 mapas essenciais. A coleção completa inclui os 120 mapas do atlas, o guia de componentes protéticos, o atlas de erros e complicações e 50 mapas de bolso.
 
 ## Onde encontrar a edição?
 
-A ficha do portal ainda não tem link direto para esta oferta. [Registrar interesse no tema](https://odontolibrary.com/#proximos).
+- [Prótese sobre Implantes em português](https://odontolibrary.com/protese/) · [Markdown](https://odontolibrary.com/edicoes/protese.md)
 
 ## Leitura aberta
 

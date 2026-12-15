@@ -14,7 +14,7 @@ The presentation covers errors and complications, a visual guide to files, burs 
 
 ## Related resources in Portuguese
 
-[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [Atlas Visual de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
 
 For dental education. Individual care requires a professional assessment.
 

@@ -34,7 +34,7 @@ export const leituras = {
     'Qual material ajuda a distinguir pilares, conexões e parafusos?',
     'A ficha de Prótese sobre Implantes organiza a reabilitação pelo ponto de vista protético. O objetivo de leitura é reconhecer a função de cada peça, entender como as ilustrações representam a interface entre componentes e revisar o vocabulário da moldagem e da oclusão.',
     'Monte uma tabela com nome da peça, posição no desenho, função e informação ausente. Faça uma segunda passagem cobrindo as legendas. Ao comparar dois sistemas, registre a origem de cada figura e procure a documentação correspondente antes de concluir que as peças são equivalentes.',
-    'O conteúdo apresentado varia com a edição. Em português, a ficha destaca mapas visuais. A descrição em espanhol enfatiza listas de revisão. Confirme a composição no idioma de interesse.'
+    'Em português, o plano básico traz 50 mapas essenciais. A coleção completa inclui os 120 mapas do atlas, o guia de componentes protéticos, o atlas de erros e complicações e 50 mapas de bolso.'
   ]
 };
 
