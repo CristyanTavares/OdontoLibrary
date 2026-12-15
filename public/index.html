@@ -179,15 +179,21 @@
               <p data-t="suggestLead">Toque em um tema abaixo ou escreva a especialidade que mais ajudaria seus estudos agora — ou deixe seu e-mail para ser avisado.</p>
               <div id="suggest-chips" class="suggest-chips" role="group" aria-label="Sugira o próximo lançamento" data-aria="suggestTitle"></div>
             </div>
-            <form id="suggest-form" class="suggest-form" novalidate>
+            <form id="suggest-form" class="suggest-form" method="post" novalidate>
+              <label class="suggest-trap" aria-hidden="true">Website<input type="text" id="suggest-website" tabindex="-1" autocomplete="off"></label>
               <label class="field">
                 <span data-t="suggestTopicLabel">Especialidade, volume ou tema desejado</span>
-                <input id="suggest-topic" name="topic" type="text" required autocomplete="off" placeholder="Ex.: Bucomaxilo Vol. 3, Dentística, Periodontia..." data-placeholder="suggestTopicPlaceholder">
+                <input id="suggest-topic" name="topic" type="text" required maxlength="160" autocomplete="off" placeholder="Ex.: Bucomaxilo Vol. 3, Dentística, Periodontia..." data-placeholder="suggestTopicPlaceholder">
               </label>
               <label class="field">
                 <span data-t="suggestEmailLabel">E-mail para ser avisado (opcional)</span>
-                <input id="suggest-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" data-placeholder="suggestEmailPlaceholder">
+                <input id="suggest-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com" data-placeholder="suggestEmailPlaceholder">
               </label>
+              <label id="suggest-permission" class="suggest-permission" hidden>
+                <input type="checkbox" id="suggest-consent" name="consent">
+                <span data-t="suggestConsent">Quero receber por e-mail a confirmação e o aviso de lançamento deste tema.</span>
+              </label>
+              <p class="suggest-note" data-t="suggestPrivacy">Use este espaço só para temas de estudo. Não inclua dados de pacientes.</p>
               <div class="suggest-actions">
                 <button type="submit" class="primary with-icon"><svg><use href="#send"/></svg><span data-t="suggestSubmit">Enviar sugestão</span></button>
               </div>
@@ -225,7 +231,7 @@
                 <span class="offer-status-chip" data-t="underConstruction">Em construção</span>
               </div>
               <h3 data-t="comboTitle">Combo OdontoLibrary</h3>
-              <p class="offer-desc" data-t="comboDesc">Reunirá todas as especialidades e volumes da OdontoLibrary em uma única assinatura/combo especial.</p>
+              <p class="offer-desc" data-t="comboDesc">Estamos preparando uma seleção de volumes de diferentes especialidades em um só combo.</p>
               <p class="offer-building-note" data-t="comboBuildingNote">Em construção — em breve você poderá reunir todos os volumes da OdontoLibrary em um único acesso com condição especial.</p>
               <ul class="offer-list">
                 <li><svg><use href="#check"/></svg><span data-t="comboP1">Incluirá Bucomaxilofacial, Odontopediatria, Endodontia e Prótese</span></li>

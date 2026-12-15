@@ -296,6 +296,7 @@
       clearTimeout(timer);
       if (!response.ok) return;
       const data = await response.json();
+      if (/^[A-Z]{2}$/.test(data?.country)) store.set('odonto.geo.country', data.country, sessionStorage);
       if (data && data.lang && langToIndex(data.lang) >= 0) {
         store.set('odonto.geo.lang', data.lang, sessionStorage);
         // Só aplica se o visitante não clicou manualmente durante o fetch
@@ -470,7 +471,9 @@
                 </div>
                 <div class="footer-actions">
                   ${isHome ? `<button type="button" class="footer-action with-icon" data-action="replay"><svg><use href="#replay"/></svg><span data-t="replay">${escapeHtml(t('replay'))}</span></button>` : ''}
-                  <a id="footer-member-link" class="footer-action footer-member with-icon" href="#acesso-completo" hidden><svg><use href="#external"/></svg><span data-t="studentArea">${escapeHtml(t('studentArea'))}</span></a>
+                  <button type="button" class="footer-action footer-member" data-action="saved">
+                    <span data-t="studentArea"></span> · <span data-t="areaBuilding"></span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -578,10 +581,15 @@
 
     if (activePanel === 'search' || activePanel === 'saved') {
       const isSavedMode = activePanel === 'saved';
-      titleEl.textContent = t(isSavedMode ? 'saved' : 'search');
+      titleEl.textContent = t(isSavedMode ? 'studentArea' : 'search');
       const baseList = isSavedMode ? getSavedProducts() : products;
       contentEl.innerHTML = isSavedMode
-        ? `<p class="compact">${escapeHtml(t(canPersist ? 'inBrowser' : 'inMemory'))}</p><div class="items" id="panel-results">${renderProductSearchList(baseList, 'empty')}</div>`
+        ? `<section class="area-preview">
+             <span class="area-tag">${escapeHtml(t('areaBuilding'))}</span>
+             <p>${escapeHtml(t('areaHelp'))}</p>
+           </section>
+           <h3 class="saved-here">${escapeHtml(t('savedHere'))}</h3>
+           <p class="compact">${escapeHtml(t(canPersist ? 'inBrowser' : 'inMemory'))}</p><div class="items" id="panel-results">${renderProductSearchList(baseList, 'empty')}</div>`
         : `<label class="search-box">
              <svg><use href="#search"/></svg>
              <input id="panel-query" type="search" placeholder="${escapeHtml(t('searchPlaceholder'))}" autocomplete="off">
@@ -693,19 +701,6 @@
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLangCode()));
     });
 
-    // Área de membros opcional
-    const memberLink = $('#footer-member-link');
-    if (memberLink) {
-      if (isNavigableOfferUrl(siteConfig.memberAreaUrl)) {
-        memberLink.href = siteConfig.memberAreaUrl;
-        memberLink.target = '_blank';
-        memberLink.rel = 'noopener noreferrer';
-        memberLink.hidden = false;
-      } else {
-        memberLink.hidden = true;
-      }
-    }
-
     // Links institucionais do rodapé
     $$('[data-site-link]').forEach(link => {
       const key = link.dataset.siteLink;
@@ -803,10 +798,11 @@
       }
       if (action === 'notify') {
         closePanel();
-        const topicText = topic || '';
+        const topicText = actionBtn.closest('#combo-actions') ? t('comboTitle') : (topic || '');
         const input = $('#suggest-topic');
         if (input) {
           input.value = topicText;
+          input.dispatchEvent(new Event('input'));
           input.scrollIntoView({ behavior: 'smooth', block: 'center' });
           setTimeout(() => input.focus({ preventScroll: true }), 420);
         } else {
@@ -826,6 +822,7 @@
           const input = $('#suggest-topic');
           if (input) {
             input.value = topicText;
+            input.dispatchEvent(new Event('input'));
             input.scrollIntoView({ behavior: 'smooth', block: 'center' });
           } else {
             setTimeout(() => {
@@ -861,6 +858,6 @@
     specialtyBySlug, productById, productsBySpecialty, featuredReleases,
     resolveProductLpUrl, buildOfferUrl, buildProductCta, isNavigableOfferUrl,
     bookmarkButton, isSaved, toggleSaved,
-    trackEvent, showToast, openPanel, closePanel
+    getAttribution, trackEvent, showToast, openPanel, closePanel
   };
 })();

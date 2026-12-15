@@ -284,84 +284,119 @@
       // Pré-preenche se veio de outra página clicando em "Avise-me no lançamento"
       const urlTopic = new URLSearchParams(location.search).get('topic');
       if (urlTopic && !topicInput.value) {
-        topicInput.value = urlTopic.trim();
+        topicInput.value = urlTopic.trim().slice(0,160);
       }
 
-      const showFeedback = (message, isError = false, topicText = '') => {
-        feedbackEl.className = `suggest-feedback ${isError ? 'is-error' : 'is-success'}`;
-        let extra = '';
-        const rawWa = String(siteConfig.suggestionWhatsapp || '').trim();
-        if (!isError && rawWa) {
-          const text = encodeURIComponent(`${t('suggestWhatsappText')} ${topicText}`);
-          const waHref = /^https?:\/\//i.test(rawWa)
-            ? `${rawWa}${rawWa.includes('?') ? '&' : '?'}text=${text}`
-            : `https://wa.me/${rawWa.replace(/\D/g, '')}?text=${text}`;
-          extra = `<a class="whatsapp-btn" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('suggestWhatsappCta'))}</a>`;
-        }
-        feedbackEl.innerHTML = `<span>${escapeHtml(message)}</span>${extra}`;
+      const permission = $('#suggest-permission');
+      const consent = $('#suggest-consent');
+      const submit = $('button[type="submit"]', form);
+      const label = $('span', submit);
+      let requestId = null;
+      let lastFeedback = null;
+      const showFeedback = (key, error = false) => {
+        lastFeedback = { key, error };
+        feedbackEl.className = 'suggest-feedback ' + (error ? 'is-error' : 'is-success');
+        feedbackEl.textContent = t(key);
         feedbackEl.hidden = false;
       };
 
-      const syncChipsState = () => {
+      // Agrupa a mesma escolha nos três idiomas sem copiar o texto livre para o Pixel.
+      const knownTopics = [
+        ...products.map(p => [p.id, p.name]),
+        ...specialties.map(s => [s.id, s.name]),
+        ...upcoming.map(s => [s.id, s.name]),
+        ['combo', copy.comboTitle], ['buco-vol-3', suggestionChips[0]],
+        ['anestesiologia', suggestionChips.at(-1)]
+      ];
+      const interestCode = value => knownTopics.find(([,names]) =>
+        names.some(name => normalizeText(name) === normalizeText(value)))?.[0] || null;
+
+      const syncFields = () => {
         const val = normalizeText(topicInput.value.trim());
         $$('#suggest-chips .chip').forEach(chip => {
           chip.setAttribute('aria-pressed', String(Boolean(val) && normalizeText(chip.dataset.chip) === val));
         });
+        permission.hidden = !emailInput.value.trim();
+        if (permission.hidden) consent.checked = false;
       };
-
-      topicInput.addEventListener('input', syncChipsState);
+      const edited = () => {
+        requestId = null;
+        feedbackEl.hidden = true;
+        lastFeedback = null;
+        syncFields();
+      };
+      topicInput.addEventListener('input', edited);
+      emailInput.addEventListener('input', edited);
+      consent.addEventListener('change', edited);
+      onLanguageChange(() => {
+        if (lastFeedback) showFeedback(lastFeedback.key, lastFeedback.error);
+        if (submit.disabled) label.textContent = t('suggestSending');
+      });
+      syncFields();
 
       form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (submit.disabled) return;
         const topic = topicInput.value.trim();
         const email = emailInput.value.trim();
-        if (!topic) {
-          showFeedback(t('suggestErrorEmpty'), true);
+        syncFields();
+        if (!topic || topic.length > 160) {
+          showFeedback('suggestErrorEmpty', true);
           topicInput.focus();
           return;
         }
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          showFeedback(t('suggestErrorEmail'), true);
+        if (email && (!emailInput.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+          showFeedback('suggestErrorEmail', true);
           emailInput.focus();
           return;
         }
-
-        const payload = { topic, email, language: getLangCode(), createdAt: new Date().toISOString() };
-        try {
-          const list = JSON.parse(store.get('odonto.suggestions') || '[]');
-          list.push(payload);
-          store.set('odonto.suggestions', JSON.stringify(list.slice(-30)));
-        } catch {}
-
-        trackEvent('Lead', { content_name: 'specialty_suggestion', topic });
-
-        const endpoint = String(siteConfig.suggestionEndpoint || '').trim();
-        if (endpoint) {
-          const submitBtn = $('button[type="submit"]', form);
-          const span = submitBtn ? $('span', submitBtn) : null;
-          if (submitBtn) submitBtn.disabled = true;
-          if (span) span.textContent = t('suggestSending');
-          try {
-            const resp = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (!resp.ok) throw new Error('HTTP ' + resp.status);
-            showFeedback(t('suggestSuccessRemote'), false, topic);
-          } catch {
-            showFeedback(t('suggestErrorRemote'), false, topic);
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-            if (span) span.textContent = t('suggestSubmit');
-          }
-        } else {
-          showFeedback(t('suggestSuccessLocal'), false, topic);
+        if (email && !consent.checked) {
+          showFeedback('suggestConsentRequired', true);
+          consent.focus();
+          return;
         }
-
-        topicInput.value = '';
-        emailInput.value = '';
-        syncChipsState();
+        submit.disabled = true;
+        label.textContent = t('suggestSending');
+        feedbackEl.hidden = true;
+        lastFeedback = null;
+        form.setAttribute('aria-busy', 'true');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+          requestId ||= crypto.randomUUID();
+          const submittedId = requestId;
+          const campaign = O.getAttribution();
+          const attribution = {};
+          for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','xcod']) {
+            const value = campaign[key];
+            if (typeof value === 'string' && !value.includes('@')) attribution[key] = value.slice(0,240);
+          }
+          const response = await fetch(siteConfig.suggestionEndpoint, {
+            method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal,
+            headers: { 'Content-Type':'application/json', Accept:'application/json' },
+            body: JSON.stringify({
+              requestId, topic, interestCode:interestCode(topic), email, consent:!!email && consent.checked,
+              website:$('#suggest-website').value, language:getLangCode(), attribution,
+              country:store.get('odonto.geo.country', sessionStorage)
+            })
+          });
+          if (response.status === 429) { showFeedback('suggestLimited', true); return; }
+          if (!response.ok || (await response.json()).ok !== true) throw new Error('save');
+          if (submittedId === requestId) {
+            form.reset();
+            requestId = null;
+            syncFields();
+            showFeedback(email ? 'suggestAlertSuccess' : 'suggestSuccess');
+          }
+          if (email) trackEvent('Lead', { content_name:'specialty_alert' });
+        } catch {
+          showFeedback('suggestErrorRemote', true);
+        } finally {
+          clearTimeout(timer);
+          submit.disabled = false;
+          label.textContent = t('suggestSubmit');
+          form.removeAttribute('aria-busy');
+        }
       });
     };
 
