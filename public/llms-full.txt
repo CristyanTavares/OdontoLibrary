@@ -1,0 +1,1769 @@
+# OdontoLibrary • Biblioteca digital de odontologia
+
+[Página da OdontoLibrary](https://odontolibrary.com/) · pt-BR
+
+A OdontoLibrary publica atlas e guias ilustrados de odontologia para graduação, clínica geral, residência e revisão para provas. O acervo permite comparar coleções por especialidade, identificar a proposta de cada volume e consultar amostras das edições.
+
+## Qual assunto você quer entender hoje?
+
+- [Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) — Qual é a diferença entre raiz, canal e entrada do canal? Veja o exemplo do molar superior e aprenda a comparar a vista oclusal com o corte longitudinal.
+- [Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo) — Compare a anatomia pulpar do dente decíduo e do permanente imaturo. Entenda o que observar na coroa, nas raízes e na fase de desenvolvimento.
+- [“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares) — Aprenda a organizar os seis descritores das fraturas mandibulares segundo a AO Surgery Reference, com exemplo comentado e exercício de anatomia.
+- [Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa) — Identifique corpo do implante, pilar, parafuso e coroa em uma vista explodida. Compare o vocabulário em português e inglês com um exercício de revisão.
+
+## Em qual área está a sua dúvida?
+
+- [Bucomaxilofacial](https://odontolibrary.com/especialidades/bucomaxilofacial) — Da cirurgia ambulatorial ao trauma hospitalar e reconstrução avançada.
+- [Odontopediatria](https://odontolibrary.com/especialidades/odontopediatria) — Anatomia decídua, manejo infantil e protocolos pediátricos de bancada.
+- [Endodontia](https://odontolibrary.com/especialidades/endodontia) — Anatomia interna, canais radiculares, instrumentação e prevenção de erros.
+- [Prótese sobre Implantes](https://odontolibrary.com/especialidades/protese) — Mapas visuais, componentes protéticos e prevenção de complicações.
+
+## Como escolher um material para a próxima aula?
+
+Em vez de começar pelo número de páginas, escreva uma pergunta. Se o objetivo for reconhecer uma estrutura, compare duas vistas de uma prancha. Se for apresentar um caso, escolha o volume pelo cenário abordado. Para uma prova, confira antes o programa e a bibliografia da disciplina.
+
+- [Graduação](https://odontolibrary.com/perfis/graduacao.md) — Consegue explicar a imagem sem olhar a legenda?
+- [Clínica Geral](https://odontolibrary.com/perfis/clinica-geral.md) — Como revisar áreas diferentes sem abrir a coleção inteira?
+- [Cirurgia & Residência](https://odontolibrary.com/perfis/cirurgia-residencia.md) — Qual ponto da trilogia corresponde à sua próxima discussão?
+- [Revisão & Provas](https://odontolibrary.com/perfis/revisao-provas.md) — Quanto da prancha você consegue reconstruir de memória?
+
+## Destaques da página inicial
+
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
+- [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md) — Com página de apresentação. Clínica Pediátrica Completa.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
+- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+
+## Próximas áreas da editora
+
+- Dentística — Restaurações estéticas, estratificação e adesão
+- Periodontia — Tecidos periodontais, classificação e cirurgia plástica
+- Radiologia — Interpretação radiográfica, TCFC e achados
+- Ortodontia — Oclusão, cefalometria e biomecânica visual
+
+## Perguntas frequentes
+
+### Como acesso minha compra?
+
+Estamos preparando sua área do usuário. Se já comprou, consulte o e-mail de acesso enviado pela Wiapy ou pela Hotmart, conforme a plataforma da compra.
+
+### Como funciona o portal da OdontoLibrary?
+
+Aqui você navega por todas as especialidades, compara os volumes de cada área e escolhe a obra ideal. Ao clicar em um infoproduto, você vai direto para a página oficial da oferta com amostras interativas, bônus e compra segura.
+
+### Posso estudar no celular, tablet e computador?
+
+Sim. Todos os atlas e guias da OdontoLibrary são digitais em alta resolução, pensados para leitura confortável e zoom nítido no celular, iPad/tablet ou computador.
+
+### Preciso comprar o Volume 1 antes do Volume 2 em Bucomaxilofacial?
+
+Não obrigatoriamente. O Vol. 1 foca em anatomia cirúrgica e cirurgia ambulatorial, enquanto o Vol. 2 foca em trauma facial, acessos cirúrgicos e ambiente hospitalar. Eles se complementam, mas podem ser adquiridos separadamente.
+
+### Em quais idiomas os materiais estão disponíveis?
+
+O portal detecta seu idioma automaticamente (PT, ES ou EN), e cada volume exibe claramente os idiomas disponíveis na sua ficha — como Endodontia (PT, ES e EN) e Bucomaxilofacial Vol. 1 (PT e EN).
+
+### O Combo OdontoLibrary Completo já está disponível?
+
+O Combo Completo está em construção. Por enquanto você pode adquirir qualquer volume ou coleção individualmente pela página de cada especialidade e deixar seu e-mail para ser avisado quando o combo abrir.
+
+## Como usar a biblioteca
+
+- [O que é a OdontoLibrary?](https://odontolibrary.com/funcoes/sobre.md)
+- [Como chegar de um tema ao volume certo?](https://odontolibrary.com/funcoes/navegacao.md)
+- [Como rever a abertura da OdontoLibrary?](https://odontolibrary.com/funcoes/abertura.md)
+- [Como encontrar um livro por tema ou volume?](https://odontolibrary.com/funcoes/busca.md)
+- [Como separar as especialidades disponíveis das próximas?](https://odontolibrary.com/funcoes/filtros.md)
+- [Como navegar pelos últimos lançamentos?](https://odontolibrary.com/funcoes/lancamentos.md)
+- [Como estudar com as pranchas ilustradas?](https://odontolibrary.com/funcoes/beneficios.md)
+- [Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md)
+- [Como comparar os volumes de uma coleção?](https://odontolibrary.com/funcoes/volumes.md)
+- [Onde posso ver páginas de uma obra?](https://odontolibrary.com/funcoes/amostras.md)
+- [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+- [Como mudar o idioma do portal e conferir o da obra?](https://odontolibrary.com/funcoes/idiomas.md)
+- [Quais especialidades estão em produção?](https://odontolibrary.com/funcoes/proximos.md)
+- [Como sugerir um tema sem informar e-mail?](https://odontolibrary.com/funcoes/sugestoes.md)
+- [Como pedir um aviso de lançamento?](https://odontolibrary.com/funcoes/avisos.md)
+- [O Combo OdontoLibrary já está disponível?](https://odontolibrary.com/funcoes/combo.md)
+- [Como conferir exatamente o que está incluído na oferta?](https://odontolibrary.com/funcoes/compra.md)
+- [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+- [A área do usuário já reúne minhas compras?](https://odontolibrary.com/funcoes/area-do-usuario.md)
+- [Perguntas frequentes sobre o acervo digital](https://odontolibrary.com/funcoes/faq.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Especialidades odontológicas e volumes da OdontoLibrary
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades) · pt-BR
+
+O catálogo agrupa as obras por disciplina. A busca também aceita termos como “trauma”, “pilar”, “canal” ou “vol 2”. Use os filtros para alternar entre áreas disponíveis e previstas.
+
+## Qual especialidade abrir?
+
+- [Bucomaxilofacial](https://odontolibrary.com/especialidades/bucomaxilofacial) — Da cirurgia ambulatorial ao trauma hospitalar e reconstrução avançada.
+- [Odontopediatria](https://odontolibrary.com/especialidades/odontopediatria) — Anatomia decídua, manejo infantil e protocolos pediátricos de bancada.
+- [Endodontia](https://odontolibrary.com/especialidades/endodontia) — Anatomia interna, canais radiculares, instrumentação e prevenção de erros.
+- [Prótese sobre Implantes](https://odontolibrary.com/especialidades/protese) — Mapas visuais, componentes protéticos e prevenção de complicações.
+
+## Bucomaxilofacial
+
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3](https://odontolibrary.com/livros/buco-vol-3.md) — Em breve no catálogo. Ortognática, ATM & Reconstrução.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/bucomaxilofacial)
+
+## Odontopediatria
+
+- [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md) — Com página de apresentação. Clínica Pediátrica Completa.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/odontopediatria)
+
+## Endodontia
+
+- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/endodontia)
+
+## Prótese sobre Implantes
+
+- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Cadastrado, com página de oferta em preparação no portal. Prótese sobre Implantes.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/protese)
+
+## Em produção
+
+- Dentística — Restaurações estéticas, estratificação e adesão
+- Periodontia — Tecidos periodontais, classificação e cirurgia plástica
+- Radiologia — Interpretação radiográfica, TCFC e achados
+- Ortodontia — Oclusão, cefalometria e biomecânica visual
+
+## Páginas de apresentação por idioma
+
+- [CTBMF em português • Volume 1](https://odontolibrary.com/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
+- [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
+- [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
+- [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
+- [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)
+
+## Busca e navegação
+
+- [Como encontrar um livro por tema ou volume?](https://odontolibrary.com/funcoes/busca.md)
+- [Como separar as especialidades disponíveis das próximas?](https://odontolibrary.com/funcoes/filtros.md)
+- [Como comparar os volumes de uma coleção?](https://odontolibrary.com/funcoes/volumes.md)
+- [Onde posso ver páginas de uma obra?](https://odontolibrary.com/funcoes/amostras.md)
+- [Como mudar o idioma do portal e conferir o da obra?](https://odontolibrary.com/funcoes/idiomas.md)
+- [Como pedir um aviso de lançamento?](https://odontolibrary.com/funcoes/avisos.md)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Guias abertos de odontologia
+
+[Página da OdontoLibrary](https://odontolibrary.com/guias) · pt-BR
+
+Estes guias gratuitos em português são leituras autônomas com uma pergunta central, um exemplo comentado, um exercício de revisão e fontes para consulta. Cada texto está disponível em HTML e Markdown.
+
+## Escolha uma pergunta de estudo
+
+- [Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) — Qual é a diferença entre raiz, canal e entrada do canal? Veja o exemplo do molar superior e aprenda a comparar a vista oclusal com o corte longitudinal.
+- [Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo) — Compare a anatomia pulpar do dente decíduo e do permanente imaturo. Entenda o que observar na coroa, nas raízes e na fase de desenvolvimento.
+- [“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares) — Aprenda a organizar os seis descritores das fraturas mandibulares segundo a AO Surgery Reference, com exemplo comentado e exercício de anatomia.
+- [Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa) — Identifique corpo do implante, pilar, parafuso e coroa em uma vista explodida. Compare o vocabulário em português e inglês com um exercício de revisão.
+
+## Como usar em uma sessão de revisão
+
+Responda à pergunta do título antes de ler. Compare sua explicação com o exemplo e anote qual detalhe alterou sua resposta. Feche a página, faça o teste de leitura e indique qual fonte consultaria em seguida.
+
+## Materiais para aprofundar
+
+- [Bucomaxilofacial](https://odontolibrary.com/especialidades/bucomaxilofacial) — Da cirurgia ambulatorial ao trauma hospitalar e reconstrução avançada.
+- [Odontopediatria](https://odontolibrary.com/especialidades/odontopediatria) — Anatomia decídua, manejo infantil e protocolos pediátricos de bancada.
+- [Endodontia](https://odontolibrary.com/especialidades/endodontia) — Anatomia interna, canais radiculares, instrumentação e prevenção de erros.
+- [Prótese sobre Implantes](https://odontolibrary.com/especialidades/protese) — Mapas visuais, componentes protéticos e prevenção de complicações.
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Bucomaxilofacial • Acervo OdontoLibrary
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/bucomaxilofacial) · pt-BR
+
+Da cirurgia ambulatorial ao trauma hospitalar e reconstrução avançada.
+
+## Uma pergunta que faz diferença na revisão
+
+[“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares)
+
+Uma descrição de fratura mandibular pode registrar localização, extensão completa ou incompleta, morfologia, comunicação com o meio externo, deslocamento e mobilidade. A localização é apenas uma dessas seis informações.
+
+## Como escolher a obra
+
+### Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1
+
+Se a sua dúvida começa com a posição de um terceiro molar ou com os reparos anatômicos da mandíbula, comece pelo Volume 1. A sequência acompanha a passagem da anatomia para a cirurgia ambulatorial. Fraturas faciais e contexto hospitalar são o eixo do Volume 2.
+
+Público da obra — Estudantes de graduação em Cirurgia, recém-formados e dentistas que operam em consultório.
+
+- Anatomia cirúrgica detalhada de mandíbula, maxila, nervos e vasos
+- Técnicas de retalhos, osteotomia, odontosecção e terceiros molares inclusos
+- Disponível com 3 Guias: Farmacologia, Emergências Cirúrgicas e Instrumental
+
+Com página de apresentação. [Ficha do volume](https://odontolibrary.com/livros/buco-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/bucomaxilofacial#volume-buco-vol-1)
+
+### Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2
+
+O segundo volume de CTBMF concentra a leitura de fraturas faciais, vias de acesso e infecções no ambiente hospitalar. Para quem já reconhece as estruturas, o desafio é localizar o achado, nomear a região e explicar quais relações anatômicas importam na discussão do caso.
+
+Público da obra — Residentes em CTBMF, plantonistas de pronto-socorro e cirurgiões que atuam em trauma e ambiente hospitalar.
+
+- Fraturas de mandíbula, zigoma, órbita, NOE e terço médio facial
+- Acessos cirúrgicos ilustrados camada por camada com zonas de risco neural
+- Infecções odontogênicas profundas, espaços fasciais e conduta hospitalar
+
+Cadastrado, com página de oferta em preparação no portal. [Ficha do volume](https://odontolibrary.com/livros/buco-vol-2.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/bucomaxilofacial#volume-buco-vol-2)
+
+### Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3
+
+O terceiro volume é dedicado ao planejamento de deformidades dentofaciais, à articulação temporomandibular e à reconstrução maxilofacial. O foco muda do reconhecimento do trauma para o estudo das relações entre forma, posição e reconstrução.
+
+Público da obra — Residentes avançados, especialistas em CTBMF e cirurgiões focados em deformidades dentofaciais e reconstrução.
+
+- Osteotomias Le Fort I, BSSO, mentoplastia e planejamento cirúrgico
+- Abordagem cirúrgica da ATM, artrocentese, artroscopia e próteses
+- Reconstrução de defeitos ósseos, enxertos e planejamento reconstrutivo
+
+Em breve no catálogo. [Ficha do volume](https://odontolibrary.com/livros/buco-vol-3.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/bucomaxilofacial#volume-buco-vol-3)
+
+## Roteiro de estudo
+
+Escolha uma prancha de anatomia, identifique o lado e a vista, depois cubra a legenda. Nomeie três estruturas e descreva a relação entre elas. Reabra a legenda, marque o que confundiu e procure a mesma região em outra orientação.
+
+## Edições relacionadas
+
+- [CTBMF em português • Volume 1](https://odontolibrary.com/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
+
+## Continue explorando
+
+- [Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md)
+- [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+- [Como sugerir um tema sem informar e-mail?](https://odontolibrary.com/funcoes/sugestoes.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# “Fratura de mandíbula” diz pouco. O que falta descrever?
+
+[Página da OdontoLibrary](https://odontolibrary.com/guias/fraturas-mandibulares) · pt-BR
+
+OdontoLibrary · Bucomaxilofacial · Edição de 2026-12-15
+
+Uma descrição de fratura mandibular pode registrar localização, extensão completa ou incompleta, morfologia, comunicação com o meio externo, deslocamento e mobilidade. A localização é apenas uma dessas seis informações.
+
+## Onde fica a fratura?
+
+Em uma vista da mandíbula, percorra o contorno da região anterior em direção ao ramo. Identifique sínfise e parassínfise, corpo, ângulo e ramo. No alto do ramo, distinga o processo coronoide do processo condilar. Localize também a região alveolar. Esses nomes permitem apontar uma região com mais precisão do que expressões como “perto do ouvido” ou “na parte de trás”.
+
+Quando uma legenda menciona a região condilar, confira o sistema de classificação empregado. Na divisão apresentada pela AO, cabeça, colo e região subcondilar são subdivisões distintas. Registre o lado do paciente conforme a orientação indicada na imagem.
+
+## Quais perguntas completam a descrição?
+
+Depois de identificar a região, pergunte se a fratura atravessa completamente o osso, qual padrão de fragmentação foi descrito e se há comunicação com o meio externo, inclusive a cavidade oral. Em seguida, separe a posição relativa dos fragmentos da informação sobre mobilidade.
+
+Deslocamento descreve uma relação de posição. Mobilidade informa se há movimento entre os segmentos. Uma ilustração estática pode desenhar fragmentos fora de alinhamento, mas não demonstra movimento por si só. Em um exercício, assinale “não informado” quando o enunciado for insuficiente.
+
+## Como ler um enunciado sem inventar achados?
+
+Considere esta frase fictícia de uma prova de anatomia cirúrgica. “Fratura completa do corpo mandibular esquerdo, com deslocamento dos segmentos.” Você já conhece a região e o lado, a extensão e a presença de deslocamento. Ainda faltam o padrão morfológico, a informação sobre comunicação e a mobilidade.
+
+Compare a frase com “fratura do ângulo mandibular esquerdo”. A segunda troca a localização e omite outros dados. Não há base para ordenar a gravidade desses exemplos nem para escolher um tratamento a partir deles.
+
+## Teste de leitura
+
+Desenhe uma mandíbula de perfil, marque corpo, ângulo, ramo e côndilo e depois cubra a legenda. Peça a um colega que descreva uma região sem apontar para ela. O outro deve localizá-la e dizer quais dos seis descritores ainda seriam necessários.
+
+Para revisar CTBMF, separe duas tarefas. Na primeira, reconheça a anatomia de referência. Na segunda, transforme uma descrição incompleta em perguntas objetivas para discutir em aula.
+
+## Referências para aprofundar
+
+- [Edward Ellis III e Warren Schubert • AO Surgery Reference, Mandible, Terminology](https://surgeryreference.aofoundation.org/cmf/trauma/mandible/further-reading/terminology)
+
+## Obras relacionadas
+
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3](https://odontolibrary.com/livros/buco-vol-3.md) — Em breve no catálogo. Ortognática, ATM & Reconstrução.
+
+[Catálogo de Bucomaxilofacial](https://odontolibrary.com/especialidades/bucomaxilofacial)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Odontopediatria • Acervo OdontoLibrary
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/odontopediatria) · pt-BR
+
+Anatomia decídua, manejo infantil e protocolos pediátricos de bancada.
+
+## Uma pergunta que faz diferença na revisão
+
+[Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo)
+
+O dente decíduo pertence à primeira dentição. Um permanente imaturo já faz parte da dentição permanente, mas sua raiz ainda está em desenvolvimento. Uma raiz curta em uma imagem isolada é informação insuficiente para distinguir as duas situações.
+
+## Como escolher a obra
+
+### Atlas Visual de Odontopediatria Clínica · Vol. 1
+
+Organize a revisão em anatomia da dentição decídua, raciocínio sobre a polpa e comunicação com a criança e os responsáveis. Esta edição aproxima os três assuntos com pranchas e situações de estudo.
+
+Público da obra — Estudantes de graduação em Odontopediatria, clínicos gerais que atendem crianças e pós-graduandos.
+
+- Anatomia comparada decíduo × permanente, câmara pulpar e rizólise
+- Terapia pulpar, trauma em dentes de leite e dentística pediátrica
+- Acompanha opção com Manual de Bancada, Playbook de Comunicação e Kit Consultório
+
+Com página de apresentação. [Ficha do volume](https://odontolibrary.com/livros/odontopediatria-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/odontopediatria#volume-odontopediatria-vol-1)
+
+## Roteiro de estudo
+
+Selecione uma imagem de um dente decíduo e uma de um permanente. Identifique a escala e o plano de corte. Descreva as diferenças que consegue ver e depois tente explicá-las com palavras que uma família entenderia. Confira a explicação com o professor.
+
+## Edições relacionadas
+
+- [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
+
+## Continue explorando
+
+- [Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md)
+- [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+- [Como sugerir um tema sem informar e-mail?](https://odontolibrary.com/funcoes/sugestoes.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem
+
+[Página da OdontoLibrary](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo) · pt-BR
+
+OdontoLibrary · Odontopediatria · Edição de 2026-12-15
+
+O dente decíduo pertence à primeira dentição. Um permanente imaturo já faz parte da dentição permanente, mas sua raiz ainda está em desenvolvimento. Uma raiz curta em uma imagem isolada é informação insuficiente para distinguir as duas situações.
+
+## Por que a comparação precisa de uma escala?
+
+Em uma página dupla, o ilustrador pode ampliar um dente decíduo até que ele ocupe o mesmo espaço de um permanente. Antes de comparar tamanhos, veja se há escala. Sem ela, compare proporções dentro de cada dente. Observe quanto da coroa é ocupado pela câmara pulpar e quanto corresponde aos tecidos que a circundam.
+
+Nos molares decíduos, a câmara costuma ocupar uma parcela proporcionalmente maior da coroa e o esmalte tende a ser mais fino. Em um desenho, tente localizar a região onde um corno pulpar mais se aproxima da superfície. Depois confira a legenda e a orientação do corte.
+
+## Rizólise e formação radicular descrevem o mesmo processo?
+
+Rizólise é a reabsorção da raiz. Na troca dos dentes, pode fazer parte do processo fisiológico de perda do decíduo. Já a formação radicular de um permanente imaturo envolve o desenvolvimento de sua raiz. O primeiro processo pode reduzir tecido radicular e o segundo está ligado à sua formação.
+
+Uma comparação didática útil é colocar as duas sequências em ordem cronológica e marcar em que direção a estrutura se modifica. Uma imagem sem identificação, história e contexto de desenvolvimento não explica sozinha a causa de uma alteração.
+
+## Como organizar o estudo de terapia pulpar infantil?
+
+Comece identificando a dentição e o estágio de desenvolvimento. Depois registre quais dados o enunciado oferece sobre o estado da polpa. A American Academy of Pediatric Dentistry discute separadamente os dentes decíduos e os permanentes imaturos, considerando também a possibilidade de restaurar o dente e as alternativas para cada situação.
+
+Ao resumir uma aula, faça uma coluna para a anatomia, outra para os achados descritos e uma terceira para as perguntas ainda abertas. Deixe qualquer indicação terapêutica vinculada à referência clínica e à discussão com o professor.
+
+## Teste de leitura
+
+Uma prancha traz duas coroas na mesma altura e nenhuma escala. Você pode afirmar que elas medem a mesma coisa? Não. Pode descrever em qual delas a câmara ocupa maior fração da altura da coroa? Sim, desde que os cortes e as referências sejam comparáveis.
+
+Explique a um colega o que precisaria saber antes de interpretar raízes aparentemente curtas. Uma boa resposta menciona a identificação do dente, a fase da dentição e o contexto da imagem.
+
+## Referências para aprofundar
+
+- [AAPD • Morfologia e restauração de dentes decíduos](https://www.aapd.org/assets/news/upload/2004/573.pdf)
+- [Salama e colaboradores • Anatomy of primary incisor and molar root canals](https://www.aapd.org/globalassets/media/publications/archives/salama-14-02.pdf)
+- [AAPD • Pulp Therapy for Primary and Immature Permanent Teeth](https://www.aapd.org/research/oral-health-policies--recommendations/pulp-therapy-for-primary-and-immature-permanent-teeth/)
+
+## Obras relacionadas
+
+- [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md) — Com página de apresentação. Clínica Pediátrica Completa.
+
+[Catálogo de Odontopediatria](https://odontolibrary.com/especialidades/odontopediatria)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Endodontia • Acervo OdontoLibrary
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/endodontia) · pt-BR
+
+Anatomia interna, canais radiculares, instrumentação e prevenção de erros.
+
+## Uma pergunta que faz diferença na revisão
+
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2)
+
+Uma raiz pode abrigar mais de um canal. Em um molar superior, a sigla MB2 identifica um segundo canal na raiz mesiovestibular. É assim que um desenho com três raízes pode mostrar quatro entradas sem que exista uma quarta raiz.
+
+## Como escolher a obra
+
+### +120 Atlas Visuais de Endodontia Clínica
+
+Comece por duas vistas do mesmo dente. O objetivo é conseguir explicar onde a câmara termina e como os canais se distribuem nas raízes. Depois relacione a imagem ao vocabulário de acesso, odontometria, instrumentação, irrigação e obturação.
+
+Público da obra — Estudantes de graduação, clínicos gerais e dentistas que buscam revisão visual rápida antes de atendimentos e provas.
+
+- Cortes longitudinais, vista oclusal, abertura coronária e anatomia apical
+- Inclui Atlas de Erros e Acidentes + Guia Visual de Instrumental
+- Acompanha 50 Mapas de Bolso prontos para revisão rápida no celular
+
+Com página de apresentação. [Ficha do volume](https://odontolibrary.com/livros/endodontia-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/endodontia#volume-endodontia-vol-1)
+
+## Roteiro de estudo
+
+Em cada sessão, cubra as legendas de uma prancha e narre a vista representada. Confira os nomes, anote o termo que errou e escolha uma figura de outro ângulo. Na revisão seguinte, tente reproduzir as relações por escrito antes de olhar a figura.
+
+## Edições relacionadas
+
+- [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
+- [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
+- [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)
+
+## Continue explorando
+
+- [Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md)
+- [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+- [Como sugerir um tema sem informar e-mail?](https://odontolibrary.com/funcoes/sugestoes.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Três raízes, quatro canais? Entenda o MB2
+
+[Página da OdontoLibrary](https://odontolibrary.com/guias/raiz-canal-mb2) · pt-BR
+
+OdontoLibrary · Endodontia · Edição de 2026-12-15
+
+Uma raiz pode abrigar mais de um canal. Em um molar superior, a sigla MB2 identifica um segundo canal na raiz mesiovestibular. É assim que um desenho com três raízes pode mostrar quatro entradas sem que exista uma quarta raiz.
+
+## Por que contar as raízes pode induzir ao erro?
+
+Imagine duas ilustrações do mesmo molar. A primeira mostra a superfície externa, com três projeções radiculares. A segunda revela o assoalho da câmara pulpar com quatro pontos marcados. As duas imagens respondem a perguntas diferentes. A primeira descreve o contorno do dente. A segunda representa o acesso aos espaços internos.
+
+O termo polpa designa o tecido que contém vasos, nervos e tecido conjuntivo. Câmara e canais são os espaços que abrigam esse tecido. Em uma legenda, pergunte se a seta indica o conteúdo, o espaço ou a estrutura que o delimita.
+
+## MB1, MB2 e MV2 significam o quê?
+
+MB vem de mesiobuccal. Em português, a referência é mesiovestibular, abreviada como MV. MB1 e MB2 identificam dois canais associados à mesma raiz nesse exemplo. Em material em português, você também poderá encontrar MV2. As outras referências frequentes são DB, de distobuccal, e P, de palatino.
+
+A numeração identifica os canais na figura. Ela não permite concluir quantas saídas apicais existem. Um desenho do assoalho mostra as entradas. Para estudar o percurso, é preciso consultar os cortes ou a reconstrução que acompanham a prancha.
+
+## Como comparar uma vista oclusal com um corte longitudinal?
+
+Marque primeiro mesial, distal, vestibular e palatino. Depois, localize o assoalho na vista oclusal e procure a mesma altura no corte. Identifique qual raiz o plano atravessa. Se ele passa por apenas uma parte da raiz, outras estruturas podem ter ficado fora daquele plano.
+
+Use três colunas no caderno. Registre o que está visível, a hipótese que a figura sugere e a informação que faltaria para confirmá-la. Essa separação evita transformar uma ilustração esquemática em regra para todos os molares.
+
+## Teste de leitura
+
+Uma figura traz as marcações MB1, MB2, DB e P. Quantas entradas estão representadas? Quatro. Quantas correspondem à raiz mesiovestibular? Duas. É possível afirmar, a partir dessa vista isolada, que o dente apresenta quatro forames apicais? Não. Essa resposta exigiria informação sobre a porção apical.
+
+Para revisar em dupla, cubra as legendas e peça ao colega que explique cada sigla e cite uma pergunta que aquela vista deixa em aberto.
+
+## Referências para aprofundar
+
+- [American Association of Endodontists • What Is a Root Canal?](https://www.aae.org/patients/root-canal-treatment/what-is-a-root-canal/)
+- [AAE • Clinical Applications of the Dental Microscope, figuras 4a e 4b](https://www.aae.org/specialty/wp-content/uploads/sites/2/2023/12/Winter2016-DentalOperatingMicroscopes.pdf)
+
+## Obras relacionadas
+
+- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+
+[Catálogo de Endodontia](https://odontolibrary.com/especialidades/endodontia)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Prótese sobre Implantes • Acervo OdontoLibrary
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/protese) · pt-BR
+
+Mapas visuais, componentes protéticos e prevenção de complicações.
+
+## Uma pergunta que faz diferença na revisão
+
+[Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa)
+
+Em uma prótese unitária sobre implante, o corpo do implante fica no osso, o pilar conecta o suporte à restauração e a coroa reproduz a porção visível do dente. Em muitos sistemas, um parafuso fixa o pilar ao implante.
+
+## Como escolher a obra
+
+### +120 Mapas Visuais de Prótese sobre Implantes
+
+A ficha de Prótese sobre Implantes organiza a reabilitação pelo ponto de vista protético. O objetivo de leitura é reconhecer a função de cada peça, entender como as ilustrações representam a interface entre componentes e revisar o vocabulário da moldagem e da oclusão.
+
+Público da obra — Clínicos gerais, implantodontistas, protesistas e estudantes de reabilitação oral.
+
+- Seleção visual de pilares, conexões (HE, HI, Cone Morse) e parafusos
+- Atlas de Erros e Complicações Protéticas para evitar retrabalho em clínica
+- 50 Mapas de Bolso para revisão ágil antes da moldagem e instalação
+
+Cadastrado, com página de oferta em preparação no portal. [Ficha do volume](https://odontolibrary.com/livros/protese-vol-1.md) · [Abrir no catálogo](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1)
+
+## Roteiro de estudo
+
+Monte uma tabela com nome da peça, posição no desenho, função e informação ausente. Faça uma segunda passagem cobrindo as legendas. Ao comparar dois sistemas, registre a origem de cada figura e procure a documentação correspondente antes de concluir que as peças são equivalentes.
+
+## Continue explorando
+
+- [Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md)
+- [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+- [Como sugerir um tema sem informar e-mail?](https://odontolibrary.com/funcoes/sugestoes.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Implante, pilar e coroa. Qual peça você está vendo?
+
+[Página da OdontoLibrary](https://odontolibrary.com/guias/implante-pilar-coroa) · pt-BR
+
+OdontoLibrary · Prótese sobre Implantes · Edição de 2026-12-15
+
+Em uma prótese unitária sobre implante, o corpo do implante fica no osso, o pilar conecta o suporte à restauração e a coroa reproduz a porção visível do dente. Em muitos sistemas, um parafuso fixa o pilar ao implante.
+
+## Como ler uma vista explodida?
+
+A ilustração separa as peças para mostrar como elas se relacionam. As distâncias em branco ajudam a distinguir os componentes. Não representam espaços que precisam existir depois da montagem. Compare a vista explodida com uma imagem em corte da mesma configuração.
+
+Comece pela referência do osso. Identifique qual peça ocupa essa região. Agora localize a restauração que aparece na boca. Entre as duas, procure o elemento que dá suporte à restauração. Registre separadamente qualquer peça usada para fixação.
+
+## Por que duas peças podem ter roscas?
+
+O corpo do implante pode apresentar roscas externas no segmento que fica no osso. O parafuso do pilar também pode ter roscas e aparece associado à união de componentes. O detalhe visual da rosca, isoladamente, não identifica qual dos dois está desenhado.
+
+Faça uma pergunta funcional para cada seta da figura. Esta peça está representada no osso? Sustenta a restauração através da gengiva? Une dois componentes? Reproduz a forma de uma coroa dentária? As respostas ajudam a interpretar uma imagem mesmo quando as cores variam entre fabricantes.
+
+## Qual é o vocabulário em inglês?
+
+Dental implant body corresponde ao corpo do implante. Abutment é o pilar ou intermediário protético. Abutment fixation screw identifica o parafuso de fixação do pilar. Crown significa coroa. Em textos gerais, dental implant pode ser usado de modo amplo, por isso vale conferir se a legenda se refere ao conjunto ou a um componente.
+
+A representação de uma coroa unitária é um exemplo. Pontes e próteses removíveis podem ter configurações diferentes. Para comparar componentes reais, são necessárias a identificação do sistema e a documentação técnica do fabricante. A semelhança entre desenhos não comprova compatibilidade.
+
+## Teste de leitura
+
+Em um esquema, uma seta aponta para a peça que atravessa a gengiva e sustenta a coroa. Outra aponta para a peça fina que a prende ao corpo do implante. Quais nomes você anotaria? No modelo descrito, pilar e parafuso de fixação do pilar, respectivamente.
+
+Agora faça o exercício inverso. Leia os quatro termos em inglês e descreva a posição e a função de cada peça em português sem olhar para a legenda.
+
+## Referências para aprofundar
+
+- [FDA • Dental Implants, What You Should Know, figura 1](https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know)
+
+## Obras relacionadas
+
+- [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md) — Cadastrado, com página de oferta em preparação no portal. Prótese sobre Implantes.
+
+[Catálogo de Prótese sobre Implantes](https://odontolibrary.com/especialidades/protese)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/bucomaxilofacial#volume-buco-vol-2) · pt-BR
+
+Trauma Facial, Acessos Cirúrgicos e Patologia / Infecções Hospitalares. Cadastrado, com página de oferta em preparação no portal.
+
+## Qual volume da OdontoLibrary trata de trauma facial e cirurgia hospitalar?
+
+O segundo volume de CTBMF concentra a leitura de fraturas faciais, vias de acesso e infecções no ambiente hospitalar. Para quem já reconhece as estruturas, o desafio é localizar o achado, nomear a região e explicar quais relações anatômicas importam na discussão do caso.
+
+## Para quem foi elaborado?
+
+Residentes em CTBMF, plantonistas de pronto-socorro e cirurgiões que atuam em trauma e ambiente hospitalar.
+
+## O que a ficha informa?
+
+- 253 páginas
+- 10 módulos
+- 120 pranchas clínicas
+- PDF alta resolução
+- Idiomas indicados — PT-BR
+
+## Temas em destaque
+
+- Fraturas de mandíbula, zigoma, órbita, NOE e terço médio facial
+- Acessos cirúrgicos ilustrados camada por camada com zonas de risco neural
+- Infecções odontogênicas profundas, espaços fasciais e conduta hospitalar
+
+## Como revisar este tema?
+
+Compare as pranchas de mandíbula e terço médio. Para cada uma, registre a estrutura de referência, os limites da região e a informação que o corte não mostra. Em seguida, reconstrua a descrição com termos anatômicos e confronte-a com o texto.
+
+## Como comparar as opções?
+
+Os volumes 1 e 2 podem ser estudados separadamente. Se precisar revisar a base, volte às ilustrações de anatomia cirúrgica do primeiro volume antes de avançar para os acessos.
+
+## Onde encontrar a edição?
+
+A ficha do portal ainda não tem link direto para esta oferta. [Registrar interesse no tema](https://odontolibrary.com/#proximos).
+
+## Leitura aberta
+
+[“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares)
+
+Uma descrição de fratura mandibular pode registrar localização, extensão completa ou incompleta, morfologia, comunicação com o meio externo, deslocamento e mobilidade. A localização é apenas uma dessas seis informações.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/bucomaxilofacial) · [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Atlas Visual de Odontopediatria Clínica · Vol. 1
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/odontopediatria#volume-odontopediatria-vol-1) · pt-BR
+
+Anatomia Decídua, Terapia Pulpar, Manejo Infantil + 3 Guias Práticos. Com página de apresentação.
+
+## O que estudar antes da primeira clínica infantil?
+
+Organize a revisão em anatomia da dentição decídua, raciocínio sobre a polpa e comunicação com a criança e os responsáveis. Esta edição aproxima os três assuntos com pranchas e situações de estudo.
+
+## Para quem foi elaborado?
+
+Estudantes de graduação em Odontopediatria, clínicos gerais que atendem crianças e pós-graduandos.
+
+## O que a ficha informa?
+
+- 199 páginas (atlas)
+- 9 módulos
+- + 3 Guias Práticos
+- 270 págs. na coleção
+- Idiomas indicados — PT-BR
+
+## Temas em destaque
+
+- Anatomia comparada decíduo × permanente, câmara pulpar e rizólise
+- Terapia pulpar, trauma em dentes de leite e dentística pediátrica
+- Acompanha opção com Manual de Bancada, Playbook de Comunicação e Kit Consultório
+
+## Como revisar este tema?
+
+Selecione uma imagem de um dente decíduo e uma de um permanente. Identifique a escala e o plano de corte. Descreva as diferenças que consegue ver e depois tente explicá-las com palavras que uma família entenderia. Confira a explicação com o professor.
+
+## Como comparar as opções?
+
+O atlas tem 199 páginas. A coleção de 270 páginas reúne a obra principal e três complementos de consultório. Confira na oferta se escolheu o atlas avulso ou a coleção.
+
+## Onde encontrar a edição?
+
+- [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
+
+## Leitura aberta
+
+[Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo)
+
+O dente decíduo pertence à primeira dentição. Um permanente imaturo já faz parte da dentição permanente, mas sua raiz ainda está em desenvolvimento. Uma raiz curta em uma imagem isolada é informação insuficiente para distinguir as duas situações.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/odontopediatria) · [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/bucomaxilofacial#volume-buco-vol-1) · pt-BR
+
+Anatomia Cirúrgica, Exodontias, Terceiros Molares e Condutas + 3 Guias. Com página de apresentação.
+
+## Estou começando em cirurgia oral. Qual volume devo abrir?
+
+Se a sua dúvida começa com a posição de um terceiro molar ou com os reparos anatômicos da mandíbula, comece pelo Volume 1. A sequência acompanha a passagem da anatomia para a cirurgia ambulatorial. Fraturas faciais e contexto hospitalar são o eixo do Volume 2.
+
+## Para quem foi elaborado?
+
+Estudantes de graduação em Cirurgia, recém-formados e dentistas que operam em consultório.
+
+## O que a ficha informa?
+
+- 253 páginas
+- 10 módulos · 120 temas
+- + 3 Guias (442 págs.)
+- PT-BR · EN
+- Idiomas indicados — PT-BR, EN
+
+## Temas em destaque
+
+- Anatomia cirúrgica detalhada de mandíbula, maxila, nervos e vasos
+- Técnicas de retalhos, osteotomia, odontosecção e terceiros molares inclusos
+- Disponível com 3 Guias: Farmacologia, Emergências Cirúrgicas e Instrumental
+
+## Como revisar este tema?
+
+Escolha uma prancha de anatomia, identifique o lado e a vista, depois cubra a legenda. Nomeie três estruturas e descreva a relação entre elas. Reabra a legenda, marque o que confundiu e procure a mesma região em outra orientação.
+
+## Como comparar as opções?
+
+A coleção de 442 páginas reúne o atlas de 253 páginas e os três guias. A opção com o atlas avulso tem outra composição. Verifique a modalidade selecionada antes da compra.
+
+## Onde encontrar a edição?
+
+- [CTBMF em português • Volume 1](https://odontolibrary.com/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
+
+## Leitura aberta
+
+[“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares)
+
+Uma descrição de fratura mandibular pode registrar localização, extensão completa ou incompleta, morfologia, comunicação com o meio externo, deslocamento e mobilidade. A localização é apenas uma dessas seis informações.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/bucomaxilofacial) · [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# +120 Atlas Visuais de Endodontia Clínica
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/endodontia#volume-endodontia-vol-1) · pt-BR
+
+Anatomia Pulpar, Sequência Clínica + 3 Bônus Exclusivos. Com página de apresentação.
+
+## Como estudar canais radiculares sem decorar desenhos isolados?
+
+Comece por duas vistas do mesmo dente. O objetivo é conseguir explicar onde a câmara termina e como os canais se distribuem nas raízes. Depois relacione a imagem ao vocabulário de acesso, odontometria, instrumentação, irrigação e obturação.
+
+## Para quem foi elaborado?
+
+Estudantes de graduação, clínicos gerais e dentistas que buscam revisão visual rápida antes de atendimentos e provas.
+
+## O que a ficha informa?
+
+- +120 pranchas visuais
+- + 3 Bônus inclusos
+- 50 Mapas de Bolso
+- PT · ES · EN
+- Idiomas indicados — PT-BR, ES, EN, IT
+
+## Temas em destaque
+
+- Cortes longitudinais, vista oclusal, abertura coronária e anatomia apical
+- Inclui Atlas de Erros e Acidentes + Guia Visual de Instrumental
+- Acompanha 50 Mapas de Bolso prontos para revisão rápida no celular
+
+## Como revisar este tema?
+
+Em cada sessão, cubra as legendas de uma prancha e narre a vista representada. Confira os nomes, anote o termo que errou e escolha uma figura de outro ângulo. Na revisão seguinte, tente reproduzir as relações por escrito antes de olhar a figura.
+
+## Como comparar as opções?
+
+O guia de instrumental ajuda a associar nomes a formas. O material de erros e acidentes serve para comparar situações ilustradas. Os mapas de bolso são uma opção de retomada rápida depois da leitura principal.
+
+## Onde encontrar a edição?
+
+- [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
+- [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
+- [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)
+
+## Leitura aberta
+
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2)
+
+Uma raiz pode abrigar mais de um canal. Em um molar superior, a sigla MB2 identifica um segundo canal na raiz mesiovestibular. É assim que um desenho com três raízes pode mostrar quatro entradas sem que exista uma quarta raiz.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/endodontia) · [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# +120 Mapas Visuais de Prótese sobre Implantes
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/protese#volume-protese-vol-1) · pt-BR
+
+Componentes Protéticos, Fluxo Reabilitador e Erros Clínicos + 3 Bônus. Cadastrado, com página de oferta em preparação no portal.
+
+## Qual material ajuda a distinguir pilares, conexões e parafusos?
+
+A ficha de Prótese sobre Implantes organiza a reabilitação pelo ponto de vista protético. O objetivo de leitura é reconhecer a função de cada peça, entender como as ilustrações representam a interface entre componentes e revisar o vocabulário da moldagem e da oclusão.
+
+## Para quem foi elaborado?
+
+Clínicos gerais, implantodontistas, protesistas e estudantes de reabilitação oral.
+
+## O que a ficha informa?
+
+- +120 mapas visuais
+- Guia de Componentes
+- Erros & Complicações
+- 50 Mapas de Bolso
+- Idiomas indicados — PT-BR, ES
+
+## Temas em destaque
+
+- Seleção visual de pilares, conexões (HE, HI, Cone Morse) e parafusos
+- Atlas de Erros e Complicações Protéticas para evitar retrabalho em clínica
+- 50 Mapas de Bolso para revisão ágil antes da moldagem e instalação
+
+## Como revisar este tema?
+
+Monte uma tabela com nome da peça, posição no desenho, função e informação ausente. Faça uma segunda passagem cobrindo as legendas. Ao comparar dois sistemas, registre a origem de cada figura e procure a documentação correspondente antes de concluir que as peças são equivalentes.
+
+## Como comparar as opções?
+
+O conteúdo apresentado varia com a edição. Em português, a ficha destaca mapas visuais. A descrição em espanhol enfatiza listas de revisão. Confirme a composição no idioma de interesse.
+
+## Onde encontrar a edição?
+
+A ficha do portal ainda não tem link direto para esta oferta. [Registrar interesse no tema](https://odontolibrary.com/#proximos).
+
+## Leitura aberta
+
+[Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa)
+
+Em uma prótese unitária sobre implante, o corpo do implante fica no osso, o pilar conecta o suporte à restauração e a coroa reproduz a porção visível do dente. Em muitos sistemas, um parafuso fixa o pilar ao implante.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/protese) · [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/bucomaxilofacial#volume-buco-vol-3) · pt-BR
+
+Cirurgia Ortognática, ATM e Reconstrução Maxilofacial Avançada. Em breve no catálogo.
+
+## Onde entram ortognática, ATM e reconstrução na trilogia?
+
+O terceiro volume é dedicado ao planejamento de deformidades dentofaciais, à articulação temporomandibular e à reconstrução maxilofacial. O foco muda do reconhecimento do trauma para o estudo das relações entre forma, posição e reconstrução.
+
+## Para quem foi elaborado?
+
+Residentes avançados, especialistas em CTBMF e cirurgiões focados em deformidades dentofaciais e reconstrução.
+
+## O que a ficha informa?
+
+- 10 módulos avançados
+- 100 pranchas clínicas
+- 200 figuras ilustrativas
+- Em breve
+- Idiomas indicados — PT-BR
+
+## Temas em destaque
+
+- Osteotomias Le Fort I, BSSO, mentoplastia e planejamento cirúrgico
+- Abordagem cirúrgica da ATM, artrocentese, artroscopia e próteses
+- Reconstrução de defeitos ósseos, enxertos e planejamento reconstrutivo
+
+## Como revisar este tema?
+
+Organize três páginas de revisão. Na primeira, identifique referências ósseas do planejamento. Na segunda, faça um glossário da ATM. Na terceira, diferencie a descrição do defeito e o objetivo reconstrutivo. Reserve um espaço para dúvidas a discutir com o orientador.
+
+## Como comparar as opções?
+
+A ficha descreve a proposta editorial. Para consultar trauma facial e infecções hospitalares, procure o Volume 2. Para revisar anatomia e cirurgia ambulatorial, procure o Volume 1.
+
+## Onde encontrar a edição?
+
+A ficha do portal ainda não tem link direto para esta oferta. [Registrar interesse no tema](https://odontolibrary.com/#proximos).
+
+## Leitura aberta
+
+[“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares)
+
+Uma descrição de fratura mandibular pode registrar localização, extensão completa ou incompleta, morfologia, comunicação com o meio externo, deslocamento e mobilidade. A localização é apenas uma dessas seis informações.
+
+[Ver a especialidade](https://odontolibrary.com/especialidades/bucomaxilofacial) · [Comprei um livro. Onde encontro o acesso?](https://odontolibrary.com/funcoes/acesso.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Graduação • Plano de revisão em odontologia
+
+[Página da OdontoLibrary](https://odontolibrary.com/#seu-momento) · pt-BR
+
+## Consegue explicar a imagem sem olhar a legenda?
+
+Separe meia hora. Use os primeiros dez minutos para reconhecer uma estrutura em duas vistas. Nos dez seguintes, desenhe a relação de memória. Termine conferindo os nomes e escrevendo uma pergunta para o professor.
+
+## Seleção da editora para este perfil
+
+### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
+Domine anatomia interna, abertura e sequência endodôntica sem decorar texto solto.
+
+### [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md)
+
+Enxergue na hora o que muda nos dentes decíduos e ganhe segurança na clínica infantil.
+
+### [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md)
+
+Base anatômica completa e passo a passo visual de exodontias e terceiros molares.
+
+## Exercício de revisão
+
+Comece com uma dúvida pequena, por exemplo, como distinguir a raiz de um canal. Ao final, explique a resposta em voz alta e aponte na figura o que sustenta sua explicação.
+
+## Perguntas para praticar
+
+- [Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2)
+- [Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo)
+- [“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares)
+
+[Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md) · [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Clínica Geral • Plano de revisão em odontologia
+
+[Página da OdontoLibrary](https://odontolibrary.com/#seu-momento) · pt-BR
+
+## Como revisar áreas diferentes sem abrir a coleção inteira?
+
+Parta do tema da próxima discussão clínica. Escolha uma prancha anatômica, uma de componentes ou instrumentos e uma pergunta de comunicação. Anote qual informação corresponde à figura e qual depende do caso individual.
+
+## Seleção da editora para este perfil
+
+### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
+Pranchas objetivas + guia de erros e acidentes para consultar antes de cada sessão.
+
+### [+120 Mapas Visuais de Prótese sobre Implantes](https://odontolibrary.com/livros/protese-vol-1.md)
+
+Identifique componentes protéticos e evite complicações na reabilitação sobre implantes.
+
+### [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md)
+
+Protocolos rápidos e comunicação pediátrica para atender crianças sem improviso.
+
+## Exercício de revisão
+
+Um exemplo é recuperar a diferença entre coroa e pilar e depois explicá-la em linguagem simples. Para condutas, combine o estudo com as diretrizes aplicáveis e a avaliação clínica.
+
+## Perguntas para praticar
+
+- [Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2)
+- [Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa)
+- [Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo)
+
+[Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md) · [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Cirurgia & Residência • Plano de revisão em odontologia
+
+[Página da OdontoLibrary](https://odontolibrary.com/#seu-momento) · pt-BR
+
+## Qual ponto da trilogia corresponde à sua próxima discussão?
+
+Use o primeiro volume para retomar anatomia e cirurgia ambulatorial. Recorra ao segundo para trauma, acessos e ambiente hospitalar. O terceiro reúne os temas avançados previstos para a série. Confira o estado de cada título no catálogo.
+
+## Seleção da editora para este perfil
+
+### [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md)
+
+Vol. 1: anatomia cirúrgica, retalhos, terceiros molares e 3 guias de bancada.
+
+### [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md)
+
+Vol. 2: fraturas faciais, acessos cirúrgicos camada a camada e infecções hospitalares.
+
+### [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3](https://odontolibrary.com/livros/buco-vol-3.md)
+
+Vol. 3 (Em breve): cirurgia ortognática, ATM e reconstrução avançada.
+
+## Exercício de revisão
+
+Para uma apresentação de seminário, escreva uma descrição anatômica em três linhas, separe os dados ausentes e liste uma fonte para aprofundamento. Tente apresentar o caso fictício sem ler a legenda.
+
+## Perguntas para praticar
+
+- [“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares)
+
+[Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md) · [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Revisão & Provas • Plano de revisão em odontologia
+
+[Página da OdontoLibrary](https://odontolibrary.com/#seu-momento) · pt-BR
+
+## Quanto da prancha você consegue reconstruir de memória?
+
+Escolha três questões do programa da prova. Para cada uma, identifique uma imagem e escreva a resposta antes de consultar o texto. Classifique cada erro como troca de nome, orientação espacial ou falta de conceito.
+
+## Seleção da editora para este perfil
+
+### [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
++120 pranchas + 50 Mapas de Bolso para revisão ativa rápida no celular.
+
+### [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md)
+
+120 temas em página dupla para fixar anatomia, anestesia e técnica cirúrgica.
+
+### [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md)
+
+120 pranchas de trauma facial, acessos e espaços fasciais muito cobrados em residências.
+
+## Exercício de revisão
+
+Volte às questões erradas no dia seguinte. Inverta a tarefa, partindo do nome para localizar a estrutura. Use o edital e a bibliografia do curso para definir prioridades.
+
+## Perguntas para praticar
+
+- [Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2)
+- [“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares)
+
+[Como funciona o seletor por perfil?](https://odontolibrary.com/funcoes/perfis.md) · [Onde ficam os livros que marquei?](https://odontolibrary.com/funcoes/favoritos.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# O que é a OdontoLibrary?
+
+[Página da OdontoLibrary](https://odontolibrary.com/) · pt-BR
+
+A OdontoLibrary é uma editora digital de odontologia. Seu portal reúne obras ilustradas organizadas por especialidade, volume, idioma e objetivo de estudo.
+
+## Como usar
+
+Use Sobre para ler a apresentação. Em Explorar acervo, compare os títulos e suas respectivas fichas. Para uma dúvida de anatomia, use também os guias abertos, com perguntas comentadas e fontes para aprofundamento.
+
+## O que vale conferir
+
+Uma ficha apresenta a obra e o público a que se destina. Um guia aberto desenvolve um conceito. A página da edição informa a oferta vigente. Essa distinção é importante ao citar a editora em um trabalho.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como chegar de um tema ao volume certo?
+
+[Página da OdontoLibrary](https://odontolibrary.com/) · pt-BR
+
+A página inicial oferece dois caminhos rápidos. Quem conhece a disciplina pode abrir o acervo. Quem tem um objetivo de estudo pode começar no seletor por perfil.
+
+## Como usar
+
+No computador, use os links do cabeçalho. No celular, abra o menu para localizar as seções. Dentro da especialidade, use o caminho Início e Especialidades para voltar à lista. O rodapé reúne navegação, idioma e área do usuário.
+
+## O que vale conferir
+
+Para compartilhar uma obra, copie o endereço da especialidade com a âncora do volume na ficha. Favoritos e preferências salvos no seu navegador não acompanham o link.
+
+## Áreas do acervo
+
+- [Bucomaxilofacial](https://odontolibrary.com/especialidades/bucomaxilofacial) — Da cirurgia ambulatorial ao trauma hospitalar e reconstrução avançada.
+- [Odontopediatria](https://odontolibrary.com/especialidades/odontopediatria) — Anatomia decídua, manejo infantil e protocolos pediátricos de bancada.
+- [Endodontia](https://odontolibrary.com/especialidades/endodontia) — Anatomia interna, canais radiculares, instrumentação e prevenção de erros.
+- [Prótese sobre Implantes](https://odontolibrary.com/especialidades/protese) — Mapas visuais, componentes protéticos e prevenção de complicações.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como rever a abertura da OdontoLibrary?
+
+[Página da OdontoLibrary](https://odontolibrary.com/) · pt-BR
+
+A apresentação animada aparece na entrada do portal e pode ser reproduzida novamente pela página inicial.
+
+## Como usar
+
+Na página inicial, procure Rever abertura no rodapé. A navegação por um link direto de seção permite chegar ao conteúdo sem esperar pela animação de entrada.
+
+## O que vale conferir
+
+Se a animação for reduzida, confira a preferência de movimento do dispositivo. O catálogo, a busca e as fichas funcionam independentemente de assistir à apresentação.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como encontrar um livro por tema ou volume?
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades) · pt-BR
+
+A lupa abre a busca geral de volumes. O campo em Todas as especialidades também permite ver as áreas correspondentes e os títulos encontrados.
+
+## Como usar
+
+Digite um termo por vez. Experimente “trauma” para localizar cirurgia hospitalar, “pilar” para prótese, “pulpotomia” para odontopediatria ou “irrigação” para endodontia. Use “vol 2” para procurar a segunda etapa da coleção cirúrgica.
+
+## O que vale conferir
+
+A busca consulta títulos, subtítulos, identificação do volume, especialidades e termos editoriais. Ela não pesquisa o interior dos PDFs. Se uma frase longa falhar, tente o substantivo central ou a sigla CTBMF.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como separar as especialidades disponíveis das próximas?
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades) · pt-BR
+
+Os filtros Todas, Disponíveis e Em breve mudam as seções de especialidades que aparecem no catálogo.
+
+## Como usar
+
+Apague o texto do campo de busca para partir da lista completa. Selecione Disponíveis para explorar o acervo atual ou Em breve para acompanhar áreas em produção. Volte a Todas para restaurar a visão conjunta.
+
+## O que vale conferir
+
+Ao pesquisar por texto, o bloco de volumes encontrados é independente dos filtros de área. Uma especialidade ativa pode reunir volumes em estágios diferentes. Leia o selo do título individual antes de procurar a oferta.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como navegar pelos últimos lançamentos?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#lancamentos) · pt-BR
+
+O carrossel da página inicial apresenta uma seleção de obras em destaque. Cada slide mostra a capa, o tema e os próximos caminhos disponíveis.
+
+## Como usar
+
+Use os controles anterior e próximo ou os indicadores para ir a um destaque específico. Com o foco na seção, use as setas do teclado para comparar dois itens. O marcador permite guardar um título enquanto você examina os demais.
+
+## O que vale conferir
+
+Um livro pode fazer parte do catálogo sem estar em destaque no carrossel. Para comparar todas as opções de uma disciplina, abra a página da especialidade.
+
+## Obras em destaque
+
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
+- [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md) — Com página de apresentação. Clínica Pediátrica Completa.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
+- [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md) — Com página de apresentação. Endodontia Clínica Completa.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como estudar com as pranchas ilustradas?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#beneficios) · pt-BR
+
+As páginas aproximam imagem e texto. Para estudar com elas, escolha uma pergunta concreta, localize a estrutura e só então consulte a explicação.
+
+## Como usar
+
+No celular, dê zoom em uma região e identifique os pontos de referência. No tablet ou computador, retorne à vista geral e compare duas perspectivas. Anote a legenda que teve dificuldade para lembrar e teste novamente em outra sessão.
+
+## O que vale conferir
+
+Um exemplo em Endodontia é procurar a mesma raiz na vista oclusal e no corte longitudinal. Se o corte não mostrar a estrutura, explique por que a orientação do plano importa.
+
+## Exercícios abertos
+
+- [Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) — Qual é a diferença entre raiz, canal e entrada do canal? Veja o exemplo do molar superior e aprenda a comparar a vista oclusal com o corte longitudinal.
+- [Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo) — Compare a anatomia pulpar do dente decíduo e do permanente imaturo. Entenda o que observar na coroa, nas raízes e na fase de desenvolvimento.
+- [“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares) — Aprenda a organizar os seis descritores das fraturas mandibulares segundo a AO Surgery Reference, com exemplo comentado e exercício de anatomia.
+- [Implante, pilar e coroa. Qual peça você está vendo?](https://odontolibrary.com/guias/implante-pilar-coroa) — Identifique corpo do implante, pilar, parafuso e coroa em uma vista explodida. Compare o vocabulário em português e inglês com um exercício de revisão.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como funciona o seletor por perfil?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#seu-momento) · pt-BR
+
+O seletor reúne indicações editoriais para Graduação, Clínica Geral, Cirurgia & Residência e Revisão & Provas. Cada conjunto associa volumes a uma finalidade de leitura.
+
+## Como usar
+
+Escolha a opção mais próxima da tarefa de hoje. Compare a justificativa dos cartões, marque os livros de interesse e alterne entre dois perfis para observar quais obras aparecem em ambos.
+
+## O que vale conferir
+
+As recomendações são seleções da editora. É possível alternar de perfil livremente, sem cadastro, questionário de saúde ou avaliação de conhecimentos.
+
+## Seletor por perfil de estudo
+
+- [Graduação](https://odontolibrary.com/perfis/graduacao.md) — Consegue explicar a imagem sem olhar a legenda?
+- [Clínica Geral](https://odontolibrary.com/perfis/clinica-geral.md) — Como revisar áreas diferentes sem abrir a coleção inteira?
+- [Cirurgia & Residência](https://odontolibrary.com/perfis/cirurgia-residencia.md) — Qual ponto da trilogia corresponde à sua próxima discussão?
+- [Revisão & Provas](https://odontolibrary.com/perfis/revisao-provas.md) — Quanto da prancha você consegue reconstruir de memória?
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como comparar os volumes de uma coleção?
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades/bucomaxilofacial) · pt-BR
+
+Quando há vários títulos, a página de especialidade apresenta uma sequência que permite saltar até a ficha de cada volume.
+
+## Como usar
+
+Em Bucomaxilofacial, selecione Volume 01 para anatomia e cirurgia ambulatorial, Volume 02 para trauma e ambiente hospitalar ou Volume 03 para a proposta de ortognática, ATM e reconstrução. Confira o público, os temas e a situação de cada obra.
+
+## O que vale conferir
+
+A sequência organiza o estudo. Para a escolha entre os dois primeiros volumes, a editora admite aquisição independente. Compare o seu objetivo com o sumário antes de escolher.
+
+## Trilogia de CTBMF
+
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md) — Com página de apresentação. Fundamentos & Cirurgia Ambulatorial.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 2](https://odontolibrary.com/livros/buco-vol-2.md) — Cadastrado, com página de oferta em preparação no portal. Trauma, Acessos & Hospitalar.
+- [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 3](https://odontolibrary.com/livros/buco-vol-3.md) — Em breve no catálogo. Ortognática, ATM & Reconstrução.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Onde posso ver páginas de uma obra?
+
+[Página da OdontoLibrary](https://odontolibrary.com/especialidades) · pt-BR
+
+As vitrines mostram a capa e, quando disponíveis, pranchas de exemplo. A página de apresentação da edição reúne as amostras e os detalhes comerciais disponíveis.
+
+## Como usar
+
+Escolha a disciplina, localize o volume e abra Conhecer oferta completa quando houver um link ativo. Examine a legenda, o nível de ampliação, o sumário e a relação entre figura e texto. Confira se o exemplo pertence à obra principal ou a um complemento.
+
+## O que vale conferir
+
+A quantidade de exemplos varia por título. Uma amostra permite avaliar o formato antes da escolha. O acesso à íntegra de uma edição adquirida é enviado pela plataforma de compra.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Onde ficam os livros que marquei?
+
+[Página da OdontoLibrary](https://odontolibrary.com/) · pt-BR
+
+O marcador na ficha adiciona o volume à seleção Meus livros. A seleção pertence ao navegador utilizado e pode ser consultada sem entrar em uma conta.
+
+## Como usar
+
+Toque no marcador de um volume, abra Meus livros e procure a seção de favoritos. Para retirar o título, toque de novo no marcador. Esse procedimento altera somente a sua seleção.
+
+## O que vale conferir
+
+Ao trocar de dispositivo, usar navegação privada ou apagar os dados do site, a lista pode aparecer vazia. Se o navegador impedir a gravação, a seleção pode durar apenas durante a sessão. Uma compra continua vinculada à plataforma de pagamento.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como mudar o idioma do portal e conferir o da obra?
+
+[Página da OdontoLibrary](https://odontolibrary.com/) · pt-BR
+
+A interface oferece português, espanhol e inglês. A edição apresentada em uma página de venda pode ter idioma próprio, inclusive italiano no caso de Endodontia.
+
+## Como usar
+
+Use o seletor de idioma do cabeçalho ou os botões PT, ES e EN do rodapé. Um endereço com a opção de idioma explícita tem prioridade. Sem ela, o portal considera a preferência salva, a região estimada e o navegador.
+
+## O que vale conferir
+
+Trocar a interface não traduz um livro adquirido. Confira o idioma na página da edição e no resumo do pedido. Em um link compartilhado, a preferência salva de outra pessoa não é transferida para o seu navegador.
+
+## Páginas por idioma
+
+- [CTBMF em português • Volume 1](https://odontolibrary.com/bucomaxilo/) · [Markdown](https://odontolibrary.com/edicoes/bucomaxilo.md)
+- [Oral and maxillofacial surgery • Volume 1](https://odontolibrary.com/omfs/) · [Markdown](https://odontolibrary.com/edicoes/omfs.md)
+- [Odontopediatria Clínica • Volume 1](https://odontolibrary.com/odontopediatria/) · [Markdown](https://odontolibrary.com/edicoes/odontopediatria.md)
+- [Endodontia Clínica em português](https://odontolibrary.com/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/endodontia.md)
+- [Endodoncia clínica en español](https://odontolibrary.com/es/endodontia/) · [Markdown](https://odontolibrary.com/edicoes/es-endodontia.md)
+- [Clinical endodontics in English](https://odontolibrary.com/en/endodontics/) · [Markdown](https://odontolibrary.com/edicoes/en-endodontics.md)
+- [Endodonzia clinica in italiano](https://odontolibrary.com/it/endodonzia/) · [Markdown](https://odontolibrary.com/edicoes/it-endodonzia.md)
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Quais especialidades estão em produção?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#proximos) · pt-BR
+
+A seção Próximas especialidades reúne as áreas que a editora está preparando e uma breve descrição de cada tema.
+
+## Como usar
+
+Leia o foco de cada cartão. Para demonstrar interesse, selecione o tema ou escreva sua sugestão no formulário da própria seção. Se quiser acompanhar uma obra específica, inclua a especialidade e o número do volume.
+
+## O que vale conferir
+
+O anúncio de uma área em produção não fixa uma data de lançamento. Para confirmar o que pode ser adquirido hoje, consulte a ficha individual e a página da edição.
+
+## Temas anunciados
+
+- Dentística — Restaurações estéticas, estratificação e adesão
+- Periodontia — Tecidos periodontais, classificação e cirurgia plástica
+- Radiologia — Interpretação radiográfica, TCFC e achados
+- Ortodontia — Oclusão, cefalometria e biomecânica visual
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como sugerir um tema sem informar e-mail?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#proximos) · pt-BR
+
+É possível enviar uma sugestão editorial sem criar conta e sem preencher o e-mail. O campo obrigatório é o tema desejado.
+
+## Como usar
+
+Escolha uma das sugestões rápidas ou descreva o assunto em até 160 caracteres. Exemplo de pedido útil para a editora é “Radiologia odontológica, comparação de cortes de TCFC com perguntas de revisão”. Deixe o contato em branco e selecione Enviar sugestão.
+
+## O que vale conferir
+
+Aguarde a mensagem de recebimento. Se houver limite de tentativas, respeite o intervalo informado. Use apenas temas de estudo e exclua nomes, exames, fotografias e detalhes que identifiquem pacientes.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como pedir um aviso de lançamento?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#proximos) · pt-BR
+
+O pedido de aviso associa um endereço de e-mail ao tema escolhido. O formulário solicita consentimento para a confirmação e o aviso daquele assunto.
+
+## Como usar
+
+Abra Avise-me no lançamento ou vá à seção Próximas especialidades. Confira o tema preenchido, digite o e-mail, marque a opção de consentimento e envie. Verifique se a tela confirma o registro na lista.
+
+## O que vale conferir
+
+Registrar interesse não reserva exemplar, não cria cobrança e não define prazo de lançamento. A confirmação na tela indica o registro do pedido. O recebimento de uma mensagem depende do envio pela editora.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# O Combo OdontoLibrary já está disponível?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#acesso-completo) · pt-BR
+
+O combo de várias especialidades aparece em construção. A página apresenta a proposta de acesso conjunto e permite registrar interesse.
+
+## Como usar
+
+Se quiser acompanhar o lançamento, escolha a opção de aviso e confira o tema antes de enviar o formulário. Para estudar agora, consulte as obras com oferta ativa em cada área.
+
+## O que vale conferir
+
+Uma coleção de um volume com guias complementares é uma modalidade daquele título. Isso é diferente do combo geral. A compra de uma obra individual não implica acesso automático ao restante da biblioteca.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Como conferir exatamente o que está incluído na oferta?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#acesso-completo) · pt-BR
+
+O catálogo organiza os títulos. A oferta da edição e o resumo da compra informam quais itens serão entregues e as condições comerciais vigentes.
+
+## Como usar
+
+Confirme o nome, o volume, o idioma e a plataforma. Compare a obra avulsa com a coleção e confira a lista dos complementos. Revise o valor final e o e-mail de entrega antes de concluir o pedido.
+
+## O que vale conferir
+
+Se a ficha exibir apenas um convite para aviso ou uma mensagem de página em preparação, consulte a situação da edição. O marcador de favorito e a inscrição para avisos não concluem uma compra.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Comprei um livro. Onde encontro o acesso?
+
+[Página da OdontoLibrary](https://odontolibrary.com/#faq) · pt-BR
+
+Procure no e-mail usado na compra a mensagem da Wiapy ou da Hotmart, conforme a plataforma do seu pedido. O endereço de entrega pode ser diferente do e-mail usado para pedir avisos editoriais.
+
+## Como usar
+
+Procure pelo nome da plataforma, confira a pasta de spam e o comprovante. Se houver mais de uma compra, compare o título e o volume no recibo. Se precisar de ajuda, use o suporte oficial indicado pela plataforma na confirmação.
+
+## O que vale conferir
+
+A área do usuário da OdontoLibrary está em construção. Os favoritos do navegador funcionam à parte. Nunca envie senhas, códigos de acesso, comprovantes ou dados do cartão pelo formulário de sugestões.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# A área do usuário já reúne minhas compras?
+
+[Página da OdontoLibrary](https://odontolibrary.com/) · pt-BR
+
+A área do usuário está em construção. Por enquanto, Meus livros mostra os favoritos guardados pelo navegador e a orientação para consultar o e-mail de acesso.
+
+## Como usar
+
+Abra Meus livros no cabeçalho ou Área do usuário no rodapé. Confira se está no mesmo navegador em que marcou os livros. Para uma obra comprada, localize a mensagem de acesso da plataforma que registrou seu pedido.
+
+## O que vale conferir
+
+Um livro salvo pode não ter sido comprado. Um livro comprado pode estar ausente dos favoritos. A lista local não serve como comprovante e não permite recuperar pedidos de outro dispositivo.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Perguntas frequentes sobre o acervo digital
+
+[Página da OdontoLibrary](https://odontolibrary.com/#faq) · pt-BR
+
+As perguntas frequentes reúnem orientações sobre formatos de leitura, acesso a compras, idiomas, relação entre volumes e situação do combo.
+
+## Como usar
+
+Na página inicial, abra a pergunta de interesse para ver a resposta. Consulte a ficha da obra para detalhes de conteúdo e a página de apresentação para condições comerciais atualizadas.
+
+## O que vale conferir
+
+Se sua dúvida é sobre um pedido específico, consulte o recibo da plataforma. Se você procura um assunto ainda ausente, use a seção de sugestões para indicar o tema à editora.
+
+## Respostas da editora
+
+### Como acesso minha compra?
+
+Estamos preparando sua área do usuário. Se já comprou, consulte o e-mail de acesso enviado pela Wiapy ou pela Hotmart, conforme a plataforma da compra.
+
+### Como funciona o portal da OdontoLibrary?
+
+Aqui você navega por todas as especialidades, compara os volumes de cada área e escolhe a obra ideal. Ao clicar em um infoproduto, você vai direto para a página oficial da oferta com amostras interativas, bônus e compra segura.
+
+### Posso estudar no celular, tablet e computador?
+
+Sim. Todos os atlas e guias da OdontoLibrary são digitais em alta resolução, pensados para leitura confortável e zoom nítido no celular, iPad/tablet ou computador.
+
+### Preciso comprar o Volume 1 antes do Volume 2 em Bucomaxilofacial?
+
+Não obrigatoriamente. O Vol. 1 foca em anatomia cirúrgica e cirurgia ambulatorial, enquanto o Vol. 2 foca em trauma facial, acessos cirúrgicos e ambiente hospitalar. Eles se complementam, mas podem ser adquiridos separadamente.
+
+### Em quais idiomas os materiais estão disponíveis?
+
+O portal detecta seu idioma automaticamente (PT, ES ou EN), e cada volume exibe claramente os idiomas disponíveis na sua ficha — como Endodontia (PT, ES e EN) e Bucomaxilofacial Vol. 1 (PT e EN).
+
+### O Combo OdontoLibrary Completo já está disponível?
+
+O Combo Completo está em construção. Por enquanto você pode adquirir qualquer volume ou coleção individualmente pela página de cada especialidade e deixar seu e-mail para ser avisado quando o combo abrir.
+
+## Consulte também
+
+[Acervo](https://odontolibrary.com/especialidades) · [Guias abertos](https://odontolibrary.com/guias) · [Perguntas frequentes](https://odontolibrary.com/#faq)
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# CTBMF em português • Volume 1
+
+[Página da OdontoLibrary](https://odontolibrary.com/bucomaxilo/) · pt-BR
+
+A pergunta que organiza esta edição é “consigo localizar a estrutura que acabei de ler?”. O primeiro volume aproxima anatomia cirúrgica e cirurgia ambulatorial. Foi pensado para graduação, revisão pré-clínica e profissionais que querem retomar referências de anatomia oral.
+
+## Como explorar as páginas de exemplo
+
+Leia o título de uma página dupla e tente prever quais estruturas aparecerão. Compare a ilustração da mandíbula ou da maxila com a explicação. Feche a legenda e conte a outra pessoa onde está a referência anatômica. Depois passe aos temas de exodontia e terceiros molares.
+
+## O que muda entre o atlas e a coleção?
+
+O volume principal tem 253 páginas, com 120 temas em dez módulos. A opção de 442 páginas reúne também guias de farmacologia, emergências cirúrgicas e instrumental. Confira a opção selecionada. Trauma hospitalar pertence ao Volume 2 e não deve ser confundido com os complementos do primeiro.
+
+## Leitura aberta e ficha da obra
+
+[“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares) · [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Oral and maxillofacial surgery • Volume 1
+
+[OdontoLibrary page](https://odontolibrary.com/omfs/) · en
+
+Can you point to the anatomical landmark you just read about? The English OMFS atlas pairs surgical anatomy with outpatient oral surgery. Dental students and recent graduates can use the two-page spreads to connect anatomical terms with a specific view of the maxilla or mandible.
+
+## How to read a sample spread
+
+Check the orientation first. Cover the labels and describe one relationship between the structures. Compare your explanation with the caption, then find another view of the same region. The first volume covers topics such as extractions, impacted third molars and surgical instruments.
+
+## Which edition is shown?
+
+The core volume presents 120 topics in ten modules across 253 pages. The 442-page collection adds guides on pharmacology, surgical emergencies and instruments. Check the selected package on the offer page. The hospital trauma volume is a separate title. The linked study guide below is in Portuguese.
+
+## Related resources in Portuguese
+
+[“Fratura de mandíbula” diz pouco. O que falta descrever?](https://odontolibrary.com/guias/fraturas-mandibulares) · [Atlas Visual de Cirurgia e Traumatologia Bucomaxilofacial · Vol. 1](https://odontolibrary.com/livros/buco-vol-1.md)
+
+For dental education. Individual care requires a professional assessment.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Odontopediatria Clínica • Volume 1
+
+[Página da OdontoLibrary](https://odontolibrary.com/odontopediatria/) · pt-BR
+
+Como explicar a anatomia de um dente de leite e depois conversar sobre ela com uma família? Esta edição reúne anatomia decídua, terapia pulpar, trauma dentário e manejo comportamental para graduação, clínica geral e pós-graduação.
+
+## O que observar na prévia?
+
+Compare a proporção da câmara pulpar em duas figuras e confira a orientação dos cortes. Depois, experimente descrever o que viu a um colega e a um responsável por uma criança. Registre quais termos técnicos precisaram de tradução para uma linguagem familiar.
+
+## O que integra cada modalidade?
+
+O atlas principal apresenta 199 páginas distribuídas em nove módulos. Na coleção de 270 páginas, os três complementos abordam consulta de bancada, comunicação pediátrica e documentos de consultório. Confira os itens no resumo da modalidade apresentada.
+
+## Leitura aberta e ficha da obra
+
+[Dente de leite ou permanente imaturo? A diferença que muda a leitura da imagem](https://odontolibrary.com/guias/dente-deciduo-e-permanente-imaturo) · [Atlas Visual de Odontopediatria Clínica · Vol. 1](https://odontolibrary.com/livros/odontopediatria-vol-1.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Endodontia Clínica em português
+
+[Página da OdontoLibrary](https://odontolibrary.com/endodontia/) · pt-BR
+
+De onde vem a impressão de que o canal “sumiu” quando a vista do dente muda? Esta edição reúne mais de 120 pranchas para comparar anatomia interna, acesso, preparo e obturação. O material atende estudantes e profissionais em revisão de Endodontia.
+
+## Roteiro para comparar duas pranchas
+
+Identifique a câmara na vista oclusal e procure a mesma região no corte longitudinal. Anote o que cada vista permite observar sobre as entradas e o trajeto dos canais. Passe ao instrumental e associe o nome de cada grupo ao desenho correspondente.
+
+## Quais complementos aparecem na apresentação?
+
+A página descreve um atlas de erros e acidentes, um guia de limas, brocas e grampos de isolamento e 50 mapas de bolso. Use os mapas para testar a memória depois de estudar as pranchas maiores. Confira os itens da oferta atual antes de concluir o pedido.
+
+## Leitura aberta e ficha da obra
+
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
+Material de estudo para estudantes e profissionais de odontologia. A análise de um caso exige avaliação individual por cirurgião-dentista. As referências dão suporte aos conceitos e não representam endosso às obras da editora.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Endodoncia clínica en español
+
+[Página de OdontoLibrary](https://odontolibrary.com/es/endodontia/) · es
+
+¿Cuántas entradas se ven en la cámara pulpar y qué parte del trayecto queda fuera del dibujo? La edición en español reúne más de 120 láminas para estudiar la anatomía interna del diente y relacionarla con el acceso, la preparación y la obturación.
+
+## Cómo aprovechar la muestra
+
+Elige una vista oclusal y un corte longitudinal. Marca mentalmente las referencias comunes y explica qué información añade cada perspectiva. Después, compara tu descripción con el texto y vuelve a la imagen sin mirar las etiquetas. Es un ejercicio para estudiantes y profesionales que repasan endodoncia.
+
+## Material de consulta
+
+La presentación incluye información sobre errores y accidentes, una guía visual de limas, fresas y grapas de aislamiento y 50 recursos de bolsillo. Comprueba el idioma y los materiales asociados a tu elección en la página de la oferta. La lectura abierta enlazada está en portugués.
+
+## Recursos relacionados en portugués
+
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
+Material educativo. La atención individual requiere una evaluación profesional.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Clinical endodontics in English
+
+[OdontoLibrary page](https://odontolibrary.com/en/endodontics/) · en
+
+How can one root contain two canals? This English-language collection brings together more than 120 visual plates on internal tooth anatomy, access, canal preparation and obturation. It is designed for dental students, new graduates and clinicians reviewing endodontics.
+
+## A two-view study exercise
+
+Start with the occlusal view of the chamber floor. Name the visible orifices and match a root to the corresponding longitudinal section. Write down what the image shows and what would require an additional view. Then check the labels and explain why an orifice count alone cannot describe the entire canal system.
+
+## What else is on the edition page?
+
+The presentation covers errors and complications, a visual guide to files, burs and rubber dam clamps, and 50 pocket study maps. Check the selected package and language on the offer page. The related open study guide is in Portuguese.
+
+## Related resources in Portuguese
+
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
+For dental education. Individual care requires a professional assessment.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)
+
+---
+
+# Endodonzia clinica in italiano
+
+[Pagina OdontoLibrary](https://odontolibrary.com/it/endodonzia/) · it
+
+Come cambia la lettura dello stesso dente passando dalla vista occlusale alla sezione longitudinale? L’edizione italiana propone oltre 120 tavole per ripassare anatomia interna, accesso alla camera pulpare, preparazione e otturazione dei canali radicolari.
+
+## Come usare le tavole di esempio
+
+Individua una radice e cerca il suo riferimento nella seconda immagine. Copri la legenda e spiega a un collega quali strutture sono visibili e quali restano fuori dal piano di sezione. Verifica i termini sulla tavola e ripeti la prova con una prospettiva diversa.
+
+## Strumenti per il ripasso
+
+La presentazione descrive un atlante di errori e complicanze, una guida a lime, frese e uncini per diga e 50 mappe tascabili. Controlla lingua e contenuto della versione scelta prima dell’acquisto. La guida di studio aperta indicata sotto è in portoghese.
+
+## Risorse correlate in portoghese
+
+[Três raízes, quatro canais? Entenda o MB2](https://odontolibrary.com/guias/raiz-canal-mb2) · [+120 Atlas Visuais de Endodontia Clínica](https://odontolibrary.com/livros/endodontia-vol-1.md)
+
+Materiale didattico. Le decisioni sul singolo caso richiedono una valutazione professionale.
+
+[OdontoLibrary • llms.txt](https://odontolibrary.com/llms.txt)

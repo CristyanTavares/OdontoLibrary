@@ -752,6 +752,8 @@
   // =========================================================================
   const initSpecialtyDetailPage = () => {
     const resolveCurrentSlug = () => {
+      const pageSlug = document.body.dataset.specialty;
+      if (pageSlug) return pageSlug;
       const fromQuery = new URLSearchParams(location.search).get('area');
       if (fromQuery) return fromQuery.trim().toLowerCase();
       const match = location.pathname.match(/\/especialidades\/([^/?#]+)/i);

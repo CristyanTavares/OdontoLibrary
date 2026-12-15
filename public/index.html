@@ -4,17 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Explore a OdontoLibrary: atlas e guias ilustrados de odontologia organizados por especialidade e volume.">
+  <title>Atlas e guias ilustrados de odontologia | OdontoLibrary</title>
+  <meta name="description" content="Explore a OdontoLibrary por especialidade. Compare livros de Endodontia, Odontopediatria, Cirurgia Bucomaxilofacial e Prótese sobre Implantes e leia guias abertos.">
+  <link rel="canonical" href="https://odontolibrary.com/">
+  <link rel="alternate" type="text/markdown" href="https://odontolibrary.com/index.md">
+  <link rel="describedby" type="text/plain" href="https://odontolibrary.com/llms.txt">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="OdontoLibrary — Editora visual de odontologia">
-  <meta property="og:description" content="Explore a OdontoLibrary: atlas e guias ilustrados de odontologia organizados por especialidade e volume.">
-  <meta property="og:image" content="/assets/art/livro-desktop.webp">
+  <meta property="og:title" content="Atlas e guias ilustrados de odontologia | OdontoLibrary">
+  <meta property="og:description" content="Explore a OdontoLibrary por especialidade. Compare livros de Endodontia, Odontopediatria, Cirurgia Bucomaxilofacial e Prótese sobre Implantes e leia guias abertos.">
+  <meta property="og:url" content="https://odontolibrary.com/">
+  <meta property="og:image" content="https://odontolibrary.com/assets/art/livro-desktop.webp">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OdontoLibrary — Editora visual de odontologia">
-  <meta name="twitter:description" content="Explore a OdontoLibrary: atlas e guias ilustrados de odontologia organizados por especialidade e volume.">
-  <meta name="twitter:image" content="/assets/art/livro-desktop.webp">
-  <title>OdontoLibrary — Editora visual de odontologia</title>
+  <meta name="twitter:title" content="Atlas e guias ilustrados de odontologia | OdontoLibrary">
+  <meta name="twitter:description" content="Explore a OdontoLibrary por especialidade. Compare livros de Endodontia, Odontopediatria, Cirurgia Bucomaxilofacial e Prótese sobre Implantes e leia guias abertos.">
+  <meta name="twitter:image" content="https://odontolibrary.com/assets/art/livro-desktop.webp">
+  <link rel="stylesheet" href="/guias.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://odontolibrary.com/#editora","name":"OdontoLibrary","url":"https://odontolibrary.com/","logo":"https://odontolibrary.com/assets/marca.svg"},{"@type":"WebSite","@id":"https://odontolibrary.com/#site","name":"OdontoLibrary","url":"https://odontolibrary.com/","publisher":{"@id":"https://odontolibrary.com/#editora"}},{"@type":"WebPage","@id":"https://odontolibrary.com/#conteudo","name":"Atlas e guias ilustrados de odontologia","description":"Explore a OdontoLibrary por especialidade. Compare livros de Endodontia, Odontopediatria, Cirurgia Bucomaxilofacial e Prótese sobre Implantes e leia guias abertos.","url":"https://odontolibrary.com/","image":"https://odontolibrary.com/assets/art/livro-desktop.webp","inLanguage":"pt-BR","isPartOf":{"@id":"https://odontolibrary.com/#site"},"publisher":{"@id":"https://odontolibrary.com/#editora"}}]}</script>
   <link rel="icon" type="image/svg+xml" href="/assets/marca.svg">
   <link rel="preload" href="/assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
@@ -85,7 +91,12 @@
           <h2 id="areas-title" data-t="areas">Especialidades</h2>
           <a class="link with-icon" href="/especialidades" data-nav="specialties"><span data-t="all">Ver todas</span><svg><use href="#external"/></svg></a>
         </div>
-        <div id="home-specialties-tiles" class="home-tiles-contents"></div>
+        <div id="home-specialties-tiles" class="home-tiles-contents">
+          <a class="tile cirurgia" href="/especialidades/bucomaxilofacial"><img src="/assets/art/especialidades/cirurgia.webp" alt="" loading="lazy"><span>Bucomaxilo</span></a>
+          <a class="tile odontopediatria" href="/especialidades/odontopediatria"><img src="/assets/art/especialidades/odontopediatria.webp" alt="" loading="lazy"><span>Odontopediatria</span></a>
+          <a class="tile endodontia" href="/especialidades/endodontia"><img src="/assets/art/especialidades/endodontia.webp" alt="" loading="lazy"><span>Endodontia</span></a>
+          <a class="tile protese" href="/especialidades/protese"><img src="/assets/art/especialidades/protese.webp" alt="" loading="lazy"><span>Prótese</span></a>
+        </div>
         <a class="guide" href="#seu-momento">
           <img src="/assets/art/especialidades/avatar.webp" width="896" height="671" alt="">
           <span class="guide-text">
@@ -250,10 +261,18 @@
               <h3 id="faq-title" data-t="faqTitle">Perguntas frequentes</h3>
               <p class="band-lead" data-t="faqLead">Como funciona a navegação pelo acervo, acesso aos volumes, idiomas e dispositivos compatíveis.</p>
             </div>
-            <div id="faq-list" class="faq-list"></div>
+            <div id="faq-list" class="faq-list">
+          <details class="faq-item"><summary>Como acesso minha compra?</summary><p>Estamos preparando sua área do usuário. Se já comprou, consulte o e-mail de acesso enviado pela Wiapy ou pela Hotmart, conforme a plataforma da compra.</p></details>
+          <details class="faq-item"><summary>Como funciona o portal da OdontoLibrary?</summary><p>Aqui você navega por todas as especialidades, compara os volumes de cada área e escolhe a obra ideal. Ao clicar em um infoproduto, você vai direto para a página oficial da oferta com amostras interativas, bônus e compra segura.</p></details>
+          <details class="faq-item"><summary>Posso estudar no celular, tablet e computador?</summary><p>Sim. Todos os atlas e guias da OdontoLibrary são digitais em alta resolução, pensados para leitura confortável e zoom nítido no celular, iPad/tablet ou computador.</p></details>
+          <details class="faq-item"><summary>Preciso comprar o Volume 1 antes do Volume 2 em Bucomaxilofacial?</summary><p>Não obrigatoriamente. O Vol. 1 foca em anatomia cirúrgica e cirurgia ambulatorial, enquanto o Vol. 2 foca em trauma facial, acessos cirúrgicos e ambiente hospitalar. Eles se complementam, mas podem ser adquiridos separadamente.</p></details>
+          <details class="faq-item"><summary>Em quais idiomas os materiais estão disponíveis?</summary><p>O portal detecta seu idioma automaticamente (PT, ES ou EN), e cada volume exibe claramente os idiomas disponíveis na sua ficha — como Endodontia (PT, ES e EN) e Bucomaxilofacial Vol. 1 (PT e EN).</p></details>
+          <details class="faq-item"><summary>O Combo OdontoLibrary Completo já está disponível?</summary><p>O Combo Completo está em construção. Por enquanto você pode adquirir qualquer volume ou coleção individualmente pela página de cada especialidade e deixar seu e-mail para ser avisado quando o combo abrir.</p></details>
+        </div>
           </div>
         </div>
       </section>
+      <aside class="study-strip" lang="pt-BR"><a href="/guias">Guias abertos de odontologia · Perguntas, exercícios e referências →</a></aside>
     </main>
 
     <div id="site-footer"></div>

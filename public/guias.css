@@ -1,0 +1,29 @@
+/* Leitura aberta, usando as fontes e as cores do portal. */
+.study-strip{max-width:1120px;margin:0 auto;padding:24px 5% 40px;text-align:center}
+.study-strip a,.study-tools a,.study-sources a,.study>article a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b7c8ff}
+.study-strip a:hover,.study a:hover{text-decoration-color:currentColor}
+.study{width:min(90%,1080px);margin:0 auto;padding:32px 0 72px;overflow-wrap:anywhere;line-height:1.72;color:var(--muted)}
+.study .breadcrumb{margin-bottom:clamp(32px,5vw,64px)}
+.study .study-label{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.075em;text-transform:uppercase}
+.study h1,.study h2{font-family:var(--headline);color:var(--ink);letter-spacing:-.035em;text-wrap:balance;line-height:1.16}
+.study h1{font-size:clamp(32px,4.6vw,56px);max-width:850px;margin:12px 0 18px}
+.study h2{font-size:clamp(22px,2.6vw,29px);margin:42px 0 16px}
+.study-intro{max-width:710px;font-size:clamp(17px,2vw,20px)}
+.study-cards{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.study-card{display:flex;flex-direction:column;align-items:flex-start;border-radius:24px;background:linear-gradient(150deg,#f1f6ff,white 80%);border:1px solid var(--line);padding:clamp(22px,3vw,36px);transition:border-color .2s}
+.study-card:hover{border-color:var(--blue)}
+.study-card img{object-fit:contain;max-width:100%;margin-bottom:16px}
+.study-card h2{margin:13px 0}
+.study-card p{margin-bottom:24px}
+.study-card strong{color:var(--blue);margin-top:auto}
+.study-article{max-width:760px;font-size:clamp(17px,1.4vw,19px)}
+.study-article h1{font-size:clamp(31px,4vw,46px)}
+.study-article p+p{margin-top:18px}
+.study-byline{font-size:14px}
+.study-article .study-answer{border-left:4px solid var(--blue);background:#f2f6ff;color:var(--ink);margin:32px 0 42px;padding:24px;border-radius:0 16px 16px 0;font-size:1.08em}
+.study-sources,.study-tools{border-top:1px solid var(--line);margin-top:44px;font-size:15px;padding-top:26px}
+.study-sources h2{margin-top:0;font-size:22px}
+.study-sources ul{margin-bottom:18px}
+.study-sources li+li{margin-top:10px}
+.study-tools{line-height:2.1}
+@media(max-width:720px){.study-cards{grid-template-columns:1fr}.study-card img{width:96px;height:96px}.study-article .study-answer{padding:18px}.study .breadcrumb{flex-wrap:wrap}}
