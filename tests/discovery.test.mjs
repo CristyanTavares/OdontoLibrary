@@ -20,6 +20,28 @@ const offers = new Set(edicoes.map(e=>e[0]));
 test('catálogo regenera os mesmos arquivos',()=>{
   execFileSync(process.execPath,['scripts/gerar.mjs','--check'],{cwd:new URL('../',root)});
 });
+test('somente o domínio www redireciona permanentemente para o mesmo caminho no domínio principal',()=>{
+  const rule=config.redirects[0];
+  assert.equal(rule.source,'/:path*');
+  assert.deepEqual(rule.has,[{type:'host',value:'www.odontolibrary.com'}]);
+  assert.equal(rule.destination,origin+'/:path*');
+  assert.equal(rule.permanent,true);
+});
+test('a home apresenta a editora e mantém o mesmo título nos cartões e nos dados estruturados',()=>{
+  const body=read('/index.html');
+  const title='OdontoLibrary | Atlas e Livros Ilustrados de Odontologia';
+  assert.ok(body.includes('<title>'+title+'</title>'));
+  assert.ok(body.includes('property="og:title" content="'+title+'"'));
+  assert.ok(body.includes('name="twitter:title" content="'+title+'"'));
+  const graph=JSON.parse(body.match(/application\/ld\+json">(.+)<\/script>/)[1])['@graph'];
+  assert.equal(graph.find(item=>item['@type']==='WebPage').name,title);
+  for(const type of ['Organization','WebSite']){
+    const item=graph.find(obj=>obj['@type']===type);
+    assert.equal(item.name,'OdontoLibrary');
+    assert.equal(item.url,origin+'/');
+  }
+  assert.match(body,/<h2 id="benefits-title"[^>]*>[^<]*OdontoLibrary/);
+});
 test('robots permite todas as páginas do mapa e preserva os recursos de renderização',()=>{
   const txt=read('/robots.txt');
   assert.match(txt,/^User-agent: \*$/m);
@@ -40,6 +62,8 @@ test('mapa usa URLs absolutas e consistentes com HTML, dados estruturados e Mark
     if(offers.has(u.pathname)) continue;
     const body=read(html(u.pathname));
     assert.doesNotMatch(body,/noindex|nofollow/);
+    assert.match(body,/<meta property="og:site_name" content="OdontoLibrary">/);
+    assert.match(body,/<a class="brand" href="\/"[^>]*><img [^>]+>OdontoLibrary<\/a>/,u.href);
     assert.equal(body.match(/<h1\b/g)?.length,1,u.href);
     assert.equal(body.match(/rel="canonical"/g)?.length,1);
     assert.ok(body.includes('rel="canonical" href="'+u.href+'"'));

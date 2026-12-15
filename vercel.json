@@ -100,6 +100,12 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.odontolibrary.com" }],
+      "destination": "https://odontolibrary.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/bucomaxilo",
       "destination": "/bucomaxilo/",
       "permanent": true

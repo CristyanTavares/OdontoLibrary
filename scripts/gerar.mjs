@@ -156,24 +156,31 @@ put('/llms-full.txt',[...docs.keys()].map(path=>files.get(path).trim()).join('\n
 
 const org={'@type':'Organization','@id':base+'/#editora',name:'OdontoLibrary',url:base+'/',logo:base+'/assets/marca.svg'};
 const site={'@type':'WebSite','@id':base+'/#site',name:'OdontoLibrary',url:base+'/',publisher:{'@id':org['@id']}};
+// O cabeçalho interativo substitui este link quando shared.js carrega.
+const brandHeader=`      <header class="top">
+        <nav class="head-inner" aria-label="Navegação principal">
+          <a class="brand" href="/" aria-label="${site.name} · Início"><img src="/assets/marca.svg" width="80" height="60" alt="">${site.name}</a>
+        </nav>
+      </header>`;
 function page(path,source,name,description,opts={}) {
   const url=base+path, md=path==='/'?'/index.md':path+'.md', image=base+(opts.image||'/assets/art/livro-desktop.webp');
   if(!docs.has(md)) throw Error('Sem Markdown '+path);
   const type=opts.guide?'Article':path==='/'?'WebPage':'CollectionPage';
-  const schema={'@type':type,'@id':url+'#conteudo',name,description,url,image,inLanguage:'pt-BR',
+  const title=path==='/' ? site.name+' | '+name : name+' | '+site.name;
+  const schema={'@type':type,'@id':url+'#conteudo',name:path==='/'?title:name,description,url,image,inLanguage:'pt-BR',
     isPartOf:{'@id':site['@id']},publisher:{'@id':org['@id']}};
   if(opts.guide) Object.assign(schema,{headline:name,author:{'@id':org['@id']},datePublished:edicao,
     citation:opts.guide.fontes.map(f=>f[1]),mainEntityOfPage:url});
   if(opts.items) schema.mainEntity={'@type':'ItemList',itemListElement:opts.items.map(([label,route],i)=>({
     '@type':'ListItem',position:i+1,name:label,url:base+route
   }))};
-  const title=name+' | OdontoLibrary';
   const head=`<title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">
   <link rel="alternate" type="text/markdown" href="${base+md}">
   <link rel="describedby" type="text/plain" href="${base}/llms.txt">
   <meta property="og:type" content="${opts.guide?'article':'website'}">
+  <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
@@ -189,12 +196,12 @@ function page(path,source,name,description,opts={}) {
     .replace(/  (?:<meta name="description"|<title>)[\s\S]*?(?=  <link rel="icon")/,()=> '  '+head+'\n');
   if(!html.includes(head)) throw Error('Cabeçalho inesperado '+path);
   pages.add(path);
-  put(path==='/'?'/index.html':path+'.html',html);
+  put(path==='/'?'/index.html':path+'.html',mount(html,'site-header',brandHeader,'    '));
 }
-function mount(source,id,markup) {
+function mount(source,id,markup,indent='        ') {
   const re=new RegExp('(<div id="'+id+'"[^>]*>)[\\s\\S]*?</div>');
   if(!re.test(source) || markup.includes('</div>')) throw Error('Contêiner inválido '+id);
-  return source.replace(re,(_,open)=>open+'\n'+markup+'\n        </div>');
+  return source.replace(re,(_,open)=>open+'\n'+markup+'\n'+indent+'</div>');
 }
 const areaList = specialties.map(s=>[pt(s.name),specUrl(s)]);
 const a = (label,path) => `<a href="${esc(path)}">${esc(label)}</a>`;
@@ -206,8 +213,8 @@ function studyLink(source) {
 let home=mount(read('index.html'),'home-specialties-tiles',specialties.map(s=>
   `          <a class="tile ${s.theme}" href="${specUrl(s)}"><img src="${s.artImage}" alt="" loading="lazy"><span>${esc(pt(s.shortName))}</span></a>`).join('\n'));
 home=mount(home,'faq-list',faqItems.map(f=>`          <details class="faq-item"><summary>${esc(pt(f.q))}</summary><p>${esc(pt(f.a))}</p></details>`).join('\n'));
-page('/',studyLink(home),'Atlas e guias ilustrados de odontologia',
-  'Explore a OdontoLibrary por especialidade. Compare livros de Endodontia, Odontopediatria, Cirurgia Bucomaxilofacial e Prótese sobre Implantes e leia guias abertos.');
+page('/',studyLink(home),'Atlas e Livros Ilustrados de Odontologia',
+  'A OdontoLibrary é uma editora de odontologia. Explore atlas e livros ilustrados por especialidade, veja amostras e acesse guias de estudo gratuitos.');
 let catalog=mount(read('especialidades.html'),'specialties-catalog-grid',specialties.map(s=>
   `          <article><h3>${a(pt(s.name),specUrl(s))}</h3><p>${esc(pt(s.tagline))}</p></article>`).join('\n'));
 page('/especialidades',studyLink(catalog),'Especialidades odontológicas e livros por volume',

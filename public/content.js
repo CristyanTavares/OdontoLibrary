@@ -40,9 +40,9 @@ const copy = {
   title1: ['O que vamos', '¿Qué vamos', 'What shall we'],
   title2: ['estudar hoje?', 'a estudiar hoy?', 'study today?'],
   subtitle: [
-    'Atlas e guias ilustrados por especialidade para estudar anatomia, técnica e conduta clínica com clareza.',
-    'Atlas y guías ilustradas por especialidad para estudiar anatomía, técnica y conducta clínica con claridad.',
-    'Illustrated atlases and guides by specialty to master anatomy, technique, and clinical decisions with clarity.'
+    'Estude anatomia e técnicas clínicas com os atlas e livros ilustrados da OdontoLibrary.',
+    'Estudia anatomía y técnicas clínicas con los atlas y libros ilustrados de OdontoLibrary.',
+    'Study anatomy and clinical techniques with illustrated dental atlases and books from OdontoLibrary.'
   ],
   art: ['Molar sobre um atlas ilustrado aberto', 'Molar sobre un atlas ilustrado abierto', 'Molar above an open illustrated atlas'],
   explore: ['Explorar acervo', 'Explorar biblioteca', 'Browse library'],
@@ -110,8 +110,8 @@ const copy = {
   prevSlide: ['Lançamento anterior', 'Lanzamiento anterior', 'Previous release'],
   nextSlide: ['Próximo lançamento', 'Siguiente lanzamiento', 'Next release'],
   goToSlide: ['Ir para o lançamento', 'Ir al lanzamiento', 'Go to release'],
-  benefitsTag: ['Padrão editorial OdontoLibrary', 'Estándar editorial OdontoLibrary', 'OdontoLibrary editorial standard'],
-  benefitsTitle: ['Por que estudar com nossos atlas visuais', 'Por qué estudiar con nuestros atlas visuales', 'Why study with our visual atlases'],
+  benefitsTag: ['Padrão editorial', 'Criterios editoriales', 'Editorial standards'],
+  benefitsTitle: ['Por dentro dos atlas da OdontoLibrary', 'Así son los atlas de OdontoLibrary', 'Inside OdontoLibrary’s atlases'],
   benefitsLead: [
     'Cada obra é diagramada para transformar temas densos em referência visual limpa, memorável e pronta para a rotina clínica.',
     'Cada obra está diagramada para transformar temas densos en una referencia visual limpia, memorable y lista para la rutina clínica.',
