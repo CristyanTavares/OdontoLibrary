@@ -162,6 +162,16 @@
       "permanent": false
     },
     {
+      "source": "/es/bucomaxilo/volume-3",
+      "destination": "/es/bucomaxilo/volume-3/",
+      "permanent": false
+    },
+    {
+      "source": "/es/bucomaxilo/volume-3/continuar",
+      "destination": "/es/bucomaxilo/volume-3/continuar/",
+      "permanent": false
+    },
+    {
       "source": "/es/bucomaxilo/gracias",
       "destination": "/es/bucomaxilo/gracias/",
       "permanent": false
@@ -174,6 +184,16 @@
     {
       "source": "/omfs/volume-2/continue",
       "destination": "/omfs/volume-2/continue/",
+      "permanent": false
+    },
+    {
+      "source": "/omfs/volume-3",
+      "destination": "/omfs/volume-3/",
+      "permanent": false
+    },
+    {
+      "source": "/omfs/volume-3/continue",
+      "destination": "/omfs/volume-3/continue/",
       "permanent": false
     },
     {
@@ -246,6 +266,14 @@
     {
       "source": "/omfs/volume-2/continue/",
       "destination": "https://omst.vercel.app/volume-2/continue/"
+    },
+    {
+      "source": "/omfs/volume-3/",
+      "destination": "https://omst.vercel.app/volume-3/"
+    },
+    {
+      "source": "/omfs/volume-3/continue/",
+      "destination": "https://omst.vercel.app/volume-3/continue/"
     },
     {
       "source": "/omfs/thank-you/",

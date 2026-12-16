@@ -7,27 +7,80 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#1c0d10">
   <title>¡Gracias por tu compra! · Atlas Visual de CTBMF | OdontoLibrary</title>
-  <meta name="description" content="Compra confirmada. Revisa tu correo electrónico para acceder inmediatamente a tu Atlas Visual de CTBMF de OdontoLibrary.">
+  <meta name="description" content="Compra confirmada. Revisa tu correo electrónico para acceder a tu Atlas Visual de CTBMF y conoce el acervo completo de libros de OdontoLibrary.">
   <meta property="og:site_name" content="OdontoLibrary">
   <link rel="stylesheet" href="../atlas.css">
   <link rel="stylesheet" href="../volume-2/volume-2.css">
   <link rel="icon" type="image/svg+xml" href="../marca/simbolo.svg">
   <style>
-    .message { display: block; }
-    .message .icon { margin-inline: auto; display: block; }
-    .message p + p { margin-top: 14px; }
+    .message {
+      display: block;
+      width: min(620px, calc(100% - 40px));
+      padding-block: clamp(44px, 7vh, 76px);
+    }
+    .brand-center {
+      display: inline-flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      transition: opacity .2s, transform .2s;
+    }
+    .brand-center:hover { opacity: .88; transform: translateY(-1px); }
+    .brand-center img {
+      display: block;
+      width: clamp(200px, 34vw, 270px);
+      height: auto;
+    }
+    .message .icon.mail-icon { margin: 0 auto 14px; display: block; width: 38px; height: 38px; }
+    .message h1 { margin-top: 0; }
+    .message p + p { margin-top: 12px; }
+    .library-invite {
+      margin-top: 34px;
+      padding: 28px 26px;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background: rgba(233, 191, 133, .055);
+    }
+    .library-invite h2 {
+      font-size: 20px;
+      font-weight: 750;
+      color: var(--paper);
+      margin: 0 0 8px;
+    }
+    .library-invite p {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--text);
+      margin: 0 0 20px;
+    }
+    .library-invite .ctbmf_cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 26px;
+      font-size: 16px;
+      font-weight: 750;
+      text-decoration: none;
+      margin: 0;
+    }
+    .library-invite .ctbmf_cta .icon {
+      width: 19px;
+      height: 19px;
+      color: currentColor;
+      transition: transform .2s;
+    }
+    .library-invite .ctbmf_cta:hover .icon { transform: translateX(4px); }
+    @media (max-width: 560px) {
+      .library-invite { padding: 22px 18px; }
+      .library-invite .ctbmf_cta { width: 100%; font-size: 15px; padding-inline: 16px; }
+    }
   </style>
   <script defer src="../volume-2/tracking.js"></script>
   <script src="https://cdn.utmify.com.br/scripts/utms/latest.js"
           data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 </head>
 <body id="gracias">
-  <header>
-    <div class="ctbmf_container masthead">
-      <img class="ctbmf_brand" src="../marca/odontolibrary-branca.svg" alt="OdontoLibrary — Biblioteca Digital" width="942" height="180">
-    </div>
-  </header>
-
   <main>
     <div class="thanks">
       <p class="ctbmf_container">
@@ -42,12 +95,25 @@
     </div>
 
     <section id="acesso" class="message" aria-labelledby="access-title">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+      <a class="brand-center" href="https://odontolibrary.com/?lang=es" aria-label="Visitar el acervo de OdontoLibrary">
+        <img src="../marca/odontolibrary-branca.svg" alt="OdontoLibrary — Biblioteca Digital" width="942" height="180">
+      </a>
+
+      <svg class="icon mail-icon" aria-hidden="true" viewBox="0 0 24 24">
         <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
       </svg>
       <h1 id="access-title">¡Buenos estudios <em>con tu Atlas Visual!</em></h1>
       <p>Busca el mensaje de Hotmart en el correo que usaste en la compra. Abre el enlace del mensaje para acceder a tu material.</p>
       <p>Si no encuentras el correo en tu bandeja de entrada, revisa también las carpetas de spam y promociones.</p>
+
+      <aside class="library-invite" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Conoce todo el acervo de OdontoLibrary</h2>
+        <p>Además de Cirugía Bucomaxilofacial, publicamos atlas visuales de consulta rápida en Endodoncia, Prótesis sobre Implantes, Odontopediatría y nuevas especialidades.</p>
+        <a class="ctbmf_cta" href="https://odontolibrary.com/?lang=es">
+          <span>Explorar el acervo de libros</span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </aside>
     </section>
   </main>
 
