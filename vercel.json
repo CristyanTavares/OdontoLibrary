@@ -127,9 +127,59 @@
       "permanent": true
     },
     {
+      "source": "/bucomaxilo/volume-2",
+      "destination": "/bucomaxilo/volume-2/",
+      "permanent": false
+    },
+    {
+      "source": "/bucomaxilo/volume-2/continuar",
+      "destination": "/bucomaxilo/volume-2/continuar/",
+      "permanent": false
+    },
+    {
+      "source": "/volume-2/continuar/",
+      "destination": "/bucomaxilo/volume-2/continuar/",
+      "permanent": false
+    },
+    {
+      "source": "/volume-2/continuar",
+      "destination": "/bucomaxilo/volume-2/continuar/",
+      "permanent": false
+    },
+    {
       "source": "/bucomaxilo",
       "destination": "/bucomaxilo/",
       "permanent": true
+    },
+    {
+      "source": "/es/bucomaxilo/volume-2",
+      "destination": "/es/bucomaxilo/volume-2/",
+      "permanent": false
+    },
+    {
+      "source": "/es/bucomaxilo/volume-2/continuar",
+      "destination": "/es/bucomaxilo/volume-2/continuar/",
+      "permanent": false
+    },
+    {
+      "source": "/es/bucomaxilo/gracias",
+      "destination": "/es/bucomaxilo/gracias/",
+      "permanent": false
+    },
+    {
+      "source": "/omfs/volume-2",
+      "destination": "/omfs/volume-2/",
+      "permanent": false
+    },
+    {
+      "source": "/omfs/volume-2/continue",
+      "destination": "/omfs/volume-2/continue/",
+      "permanent": false
+    },
+    {
+      "source": "/omfs/thank-you",
+      "destination": "/omfs/thank-you/",
+      "permanent": false
     },
     {
       "source": "/es/bucomaxilo",
@@ -174,12 +224,32 @@
   ],
   "rewrites": [
     {
+      "source": "/bucomaxilo/volume-2/",
+      "destination": "https://ctbmf.vercel.app/volume-2/"
+    },
+    {
+      "source": "/bucomaxilo/volume-2/continuar/",
+      "destination": "https://ctbmf.vercel.app/volume-2/continuar/"
+    },
+    {
       "source": "/bucomaxilo/",
       "destination": "https://ctbmf.vercel.app/"
     },
     {
       "source": "/bucomaxilo/:path*",
       "destination": "https://ctbmf.vercel.app/:path*"
+    },
+    {
+      "source": "/omfs/volume-2/",
+      "destination": "https://omst.vercel.app/volume-2/"
+    },
+    {
+      "source": "/omfs/volume-2/continue/",
+      "destination": "https://omst.vercel.app/volume-2/continue/"
+    },
+    {
+      "source": "/omfs/thank-you/",
+      "destination": "https://omst.vercel.app/thank-you/"
     },
     {
       "source": "/omfs/",
