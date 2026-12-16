@@ -344,12 +344,11 @@
       link.dataset.plan = plans[index];
       link.dataset.checkout = (config[plans[index]].cents / 100).toFixed(2);
     }
+    // El enlace directo del plan básico también conserva los parámetros de campaña.
+    checkout('cta-basic', 0);
     checkout('cta-complete', 1);
     checkout('upgrade-accept', 2);
     checkout('upgrade-decline', 0);
-    // Se abre la oferta primero. Solo la aceptación o el rechazo enlazan al pago.
-    basicCta.href = urls[0].href;
-    if (!upgradeDialog.showModal) checkout('cta-basic', 0);
     document.body.dataset.sales = 'live';
   }
   configureOffers();

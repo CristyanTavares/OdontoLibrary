@@ -23,9 +23,9 @@ A página do Volume I fica em `public/es/bucomaxilo/`. Edite `ofertas.js` nesse 
 
 Enquanto faltar um link válido, os botões oferecem o formulário de aviso em espanhol. Com três links distintos a página habilita os checkouts e a UTMify.
 
-Em `odontolibrary.com/es/bucomaxilo/`, o atributo `data-meta-checkout="load"` ativa o envio de `PageView` e `InitiateCheckout` na abertura da página, inclusive no pré-lançamento. Os cliques nos planos não repetem o evento. Nessa configuração, a contagem de `InitiateCheckout` representa visitas à página. Para medir somente cliques para a Hotmart, remova o atributo. O Pixel só carrega no domínio de produção e com um ID válido.
+Em `odontolibrary.com/es/bucomaxilo/`, o atributo `data-meta-pageview-only` limita o Pixel da página a um `PageView` por carregamento. Os botões de compra e de upgrade preservam as UTMs e o `fbclid` sem enviar `InitiateCheckout`. A configuração de eventos da própria Hotmart é independente. O Pixel só carrega no domínio de produção e com um ID válido.
 
-Antes de liberar anúncios, confira na Hotmart o idioma, o preço e os arquivos de cada oferta. Inclua o produto ES no webhook internacional e as três ofertas no painel de vendas. Teste a página no celular, inclusive a recusa e o aceite do upgrade. Use `node --test tests/commerce/bucomaxilo-es.test.mjs` para verificar o fluxo com URLs simuladas.
+Antes de liberar anúncios, confira na Hotmart o idioma, o preço e os arquivos de cada oferta. Inclua o produto ES no webhook internacional e as três ofertas no painel de vendas. Teste a página no celular, inclusive a recusa e o aceite do upgrade. Use `node --test tests/commerce/bucomaxilo-es.test.mjs` para verificar os links configurados e os eventos sem abrir os checkouts.
 
 ## Conferência da página inicial após a publicação
 

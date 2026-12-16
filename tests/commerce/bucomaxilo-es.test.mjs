@@ -97,8 +97,7 @@ function checkMetaES(w) {
   assert.equal(w.document.querySelectorAll('script[src="https://connect.facebook.net/en_US/fbevents.js"]').length, 1);
   assert.deepEqual(Array.from(w.fbq.queue, args => Array.from(args)), [
     ['init', '2275904350009873'],
-    ['track', 'PageView'],
-    ['track', 'InitiateCheckout']
+    ['track', 'PageView']
   ]);
 }
 
@@ -141,31 +140,43 @@ test('La edición ES sin Pixel asignado no usa el Pixel de otro producto', () =>
   w.close();
 });
 
-test('Hotmart ES conserva la atribución y no duplica InitiateCheckout al elegir un plan', () => {
-  const w = open(offers), d = w.document;
-  assert.equal(d.body.dataset.sales,'live');
-  checkMetaES(w);
-  assert.equal(d.querySelectorAll('script[src*="cdn.utmify.com.br"]').length,1);
-  d.querySelector('#cta-basic').click();
-  assert.ok(d.querySelector('#upgrade-dialog').open);
-  checkMetaES(w);
-  const expected = [['upgrade-decline','basico',14.90],['cta-complete','completo',24.90],['upgrade-accept','upgrade',19.90]];
-  for (const [id,offer,total] of expected) {
-    const link = d.getElementById(id);
-    const params = new URL(link.href).searchParams;
-    assert.deepEqual(params.getAll('off'),[offer]);
-    assert.equal(params.get('checkoutMode'),'10');
-    assert.equal(params.get('fbclid'),'prueba');
-    assert.equal(params.get('utm_source'),'facebook');
-    assert.equal(params.get('utm_campaign'),'atlas');
-    assert.equal(params.has('email'),false);
-    link.addEventListener('click', e=>e.preventDefault());
-    link.click();
-    assert.equal(Number(link.dataset.checkout),total);
+test('Las tres ofertas de Hotmart ES conservan la atribución y solo envían PageView', () => {
+  const expected = [
+    ['cta-basic', 'voyd1nmu', 14.90],
+    ['upgrade-decline', 'voyd1nmu', 14.90],
+    ['upgrade-accept', 'crhwhuol', 19.90],
+    ['cta-complete', 'dgz9cdaz', 24.90]
+  ];
+  for (const url of [page.split('?')[0], page]) {
+    // Cargar la configuración de producción sin reemplazar los enlaces de ofertas.js.
+    const w = open(undefined, undefined, url), d = w.document;
+    assert.equal(d.body.dataset.sales,'live');
     assert.equal(d.body.dataset.currency,'USD');
+    assert.equal(d.querySelectorAll('script[src*="cdn.utmify.com.br"]').length,1);
     checkMetaES(w);
+    const dialog = d.getElementById('upgrade-dialog');
+    for (const [id,offer,total] of expected) {
+      const link = d.getElementById(id);
+      const target = new URL('https://pay.hotmart.com/R108996730H?off=' + offer + '&checkoutMode=10');
+      const incoming = new URL(url).searchParams;
+      for (const key of ['utm_source','utm_campaign','utm_term','fbclid']) {
+        if (incoming.has(key)) target.searchParams.set(key, incoming.get(key));
+      }
+      assert.equal(link.href, target.href);
+      assert.equal(Number(link.dataset.checkout), total);
+      if (id === 'cta-basic') continue;
+      if (id.startsWith('upgrade-')) {
+        d.getElementById('cta-basic').click();
+        assert.ok(dialog.open);
+        checkMetaES(w);
+      }
+      link.addEventListener('click', e => e.preventDefault());
+      link.click();
+      assert.equal(dialog.open, false);
+      checkMetaES(w);
+    }
+    w.close();
   }
-  w.close();
 });
 
 test('Las demás páginas mantienen su Pixel y registran el checkout solo al hacer clic', () => {
