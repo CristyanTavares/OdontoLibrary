@@ -7,7 +7,7 @@ const base = new URL('../../public/es/bucomaxilo/', import.meta.url);
 const file = path => readFileSync(new URL(path, base), 'utf8');
 const offers = ['basico', 'completo', 'upgrade'].map(id => 'https://pay.hotmart.com/ESDEMO?off=' + id);
 const page = 'https://odontolibrary.com/es/bucomaxilo/?utm_source=facebook&utm_campaign=atlas&utm_term=cirugia&fbclid=prueba&off=incorrecto&email=no';
-function open(links, pixel, url = page) {
+function open(links, pixel, url = page, redirects) {
   const dom = new JSDOM(file('index.html'), {url, runScripts: 'outside-only'});
   const {window: w} = dom;
   w.eval(file('ofertas.js'));
@@ -30,7 +30,16 @@ function open(links, pixel, url = page) {
       set src(value) { queueMicrotask(() => this.onload()); }
     };
   };
-  w.eval(file('atlas.js'));
+  if (redirects) {
+    // JSDOM no navega a otros dominios. Capturar el destino real del manejador.
+    const location = {
+      get search() { return w.location.search; },
+      set href(value) { redirects.push(value); }
+    };
+    w.Function('window', file('atlas.js'))({location, ODONTO_CTBMF_ES: w.ODONTO_CTBMF_ES});
+  } else {
+    w.eval(file('atlas.js'));
+  }
   w.eval(file('../../assets/ofertas/campanhas.js'));
   return w;
 }
@@ -147,9 +156,10 @@ test('Las tres ofertas de Hotmart ES conservan la atribución y solo envían Pag
     ['upgrade-accept', 'crhwhuol', 19.90],
     ['cta-complete', 'dgz9cdaz', 24.90]
   ];
-  for (const url of [page.split('?')[0], page]) {
+  for (const url of [page.split('?')[0], page, page + '&checkoutMode=1&ad_id=12&tag=a%2Bb&tag=c%26d&empty=&x=%C3%B1']) {
     // Cargar la configuración de producción sin reemplazar los enlaces de ofertas.js.
-    const w = open(undefined, undefined, url), d = w.document;
+    const redirects = [];
+    const w = open(undefined, undefined, url, redirects), d = w.document;
     assert.equal(d.body.dataset.sales,'live');
     assert.equal(d.body.dataset.currency,'USD');
     assert.equal(d.querySelectorAll('script[src*="cdn.utmify.com.br"]').length,1);
@@ -159,8 +169,8 @@ test('Las tres ofertas de Hotmart ES conservan la atribución y solo envían Pag
       const link = d.getElementById(id);
       const target = new URL('https://pay.hotmart.com/R108996730H?off=' + offer + '&checkoutMode=10');
       const incoming = new URL(url).searchParams;
-      for (const key of ['utm_source','utm_campaign','utm_term','fbclid']) {
-        if (incoming.has(key)) target.searchParams.set(key, incoming.get(key));
+      for (const [key, value] of incoming) {
+        if (!['off','checkoutMode'].includes(key)) target.searchParams.append(key, value);
       }
       assert.equal(link.href, target.href);
       assert.equal(Number(link.dataset.checkout), total);
@@ -168,15 +178,33 @@ test('Las tres ofertas de Hotmart ES conservan la atribución y solo envían Pag
       if (id.startsWith('upgrade-')) {
         d.getElementById('cta-basic').click();
         assert.ok(dialog.open);
+        assert.equal(redirects.length, 0);
         checkMetaES(w);
       }
-      link.addEventListener('click', e => e.preventDefault());
       link.click();
+      assert.deepEqual(redirects.splice(0), [target.href]);
       assert.equal(dialog.open, false);
       checkMetaES(w);
     }
     w.close();
   }
+});
+
+test('La navegación conserva anclas y parámetros actuales, incluidos los agregados después de cargar', () => {
+  const redirects = [];
+  const w = open(undefined, undefined, page, redirects);
+  w.history.replaceState(null, '', '?ref=ad&ref=otro&source_id=42');
+  w.document.querySelector('a[href="#offer"]').click();
+  assert.equal(redirects.pop(), w.location.href + '#offer');
+  const link = w.document.getElementById('cta-complete');
+  link.search += '&sck=utmify';
+  link.click();
+  const target = new URL(redirects.pop());
+  assert.deepEqual(target.searchParams.getAll('ref'), ['ad','otro']);
+  assert.equal(target.searchParams.get('source_id'), '42');
+  assert.equal(target.searchParams.get('sck'), 'utmify');
+  assert.equal(target.searchParams.get('off'), 'dgz9cdaz');
+  w.close();
 });
 
 test('Las demás páginas mantienen su Pixel y registran el checkout solo al hacer clic', () => {

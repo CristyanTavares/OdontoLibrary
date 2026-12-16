@@ -363,6 +363,38 @@
   for (const id of ['upgrade-accept','upgrade-decline']) {
     $(id).addEventListener('click', () => upgradeDialog.close());
   }
+
+  // Conservar los parámetros propios de cada destino (off, checkoutMode, lang, topic).
+  for (const link of document.querySelectorAll('a[href]')) {
+    const internal = link.getAttribute('href').startsWith('#');
+    const fixed = new Set(new URL(link.href).searchParams.keys());
+
+    function destination() {
+      const url = new URL(link.href);
+      if (internal) {
+        url.search = window.location.search;
+      } else {
+        const incoming = new URLSearchParams(window.location.search);
+        // Actualizar sin duplicar parámetros, incluso si la campaña tiene valores repetidos.
+        for (const key of new Set(incoming.keys())) {
+          if (!fixed.has(key)) url.searchParams.delete(key);
+        }
+        for (const [key, value] of incoming) {
+          if (!fixed.has(key)) url.searchParams.append(key, value);
+        }
+      }
+      return url.href;
+    }
+
+    if (!internal) link.href = destination();
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.location.href = destination();
+    });
+  }
+
   [modal, upgradeDialog].forEach(d => {
     if (!d) return;
     d.addEventListener('click', e => {
