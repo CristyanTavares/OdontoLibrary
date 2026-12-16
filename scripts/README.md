@@ -21,7 +21,9 @@ A página do Volume I fica em `public/es/bucomaxilo/`. Edite `ofertas.js` nesse 
 | `complete.checkout` | Link Hotmart ES do Atlas com três guias a US$ 24,90 |
 | `upgrade.checkout` | Link Hotmart ES do pacote com desconto a US$ 19,90, total após escolher o básico |
 
-Enquanto faltar um link válido, os botões oferecem o formulário de aviso em espanhol. Com três links distintos a página habilita os checkouts. O Pixel só carrega com o ID preenchido no domínio de produção. A UTMify usa o mesmo script das outras páginas locais.
+Enquanto faltar um link válido, os botões oferecem o formulário de aviso em espanhol. Com três links distintos a página habilita os checkouts e a UTMify.
+
+Em `odontolibrary.com/es/bucomaxilo/`, o atributo `data-meta-checkout="load"` ativa o envio de `PageView` e `InitiateCheckout` na abertura da página, inclusive no pré-lançamento. Os cliques nos planos não repetem o evento. Nessa configuração, a contagem de `InitiateCheckout` representa visitas à página. Para medir somente cliques para a Hotmart, remova o atributo. O Pixel só carrega no domínio de produção e com um ID válido.
 
 Antes de liberar anúncios, confira na Hotmart o idioma, o preço e os arquivos de cada oferta. Inclua o produto ES no webhook internacional e as três ofertas no painel de vendas. Teste a página no celular, inclusive a recusa e o aceite do upgrade. Use `node --test tests/commerce/bucomaxilo-es.test.mjs` para verificar o fluxo com URLs simuladas.
 

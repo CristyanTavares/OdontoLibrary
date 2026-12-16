@@ -318,6 +318,8 @@
 
   function configureOffers() {
     if (!config) return;
+    const pixelId = config.pixelId?.trim();
+    if (/^\d+$/.test(pixelId)) document.body.dataset.pixelId = pixelId;
     const {basic, complete, upgrade} = config;
     for (const key of ['basic', 'complete']) {
       const price = $('price-' + key);
@@ -349,7 +351,6 @@
     basicCta.href = urls[0].href;
     if (!upgradeDialog.showModal) checkout('cta-basic', 0);
     document.body.dataset.sales = 'live';
-    if (/^\d+$/.test(config.pixelId.trim())) document.body.dataset.pixelId = config.pixelId.trim();
   }
   configureOffers();
 

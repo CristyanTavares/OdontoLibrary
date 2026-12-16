@@ -7,12 +7,13 @@ const base = new URL('../../public/es/bucomaxilo/', import.meta.url);
 const file = path => readFileSync(new URL(path, base), 'utf8');
 const offers = ['basico', 'completo', 'upgrade'].map(id => 'https://pay.hotmart.com/ESDEMO?off=' + id);
 const page = 'https://odontolibrary.com/es/bucomaxilo/?utm_source=facebook&utm_campaign=atlas&utm_term=cirugia&fbclid=prueba&off=incorrecto&email=no';
-function open(links, pixel = '123456789') {
-  const dom = new JSDOM(file('index.html'), {url: page, runScripts: 'outside-only'});
+function open(links, pixel, url = page) {
+  const dom = new JSDOM(file('index.html'), {url, runScripts: 'outside-only'});
   const {window: w} = dom;
   w.eval(file('ofertas.js'));
   if (links) {
-    const config = {...w.ODONTO_CTBMF_ES, pixelId: pixel};
+    const config = {...w.ODONTO_CTBMF_ES};
+    if (pixel !== undefined) config.pixelId = pixel;
     ['basic','complete','upgrade'].forEach((key, index) => {
       config[key] = {...config[key],checkout:links[index] || ''};
     });
@@ -35,7 +36,7 @@ function open(links, pixel = '123456789') {
 }
 
 test('La página ES conserva las once secciones, el lector, las muestras y las dos galerías del original', async () => {
-  const w = open([]);
+  const w = open([], undefined, 'http://localhost/es/bucomaxilo/');
   const d = w.document;
   assert.match(file('../../content.js'),/es: '\/es\/bucomaxilo\/'/);
   assert.equal(d.documentElement.lang,'es-419');
@@ -92,15 +93,24 @@ test('La edición ES conserva la identidad de OdontoLibrary en color burdeos', (
   d.defaultView.close();
 });
 
-test('Sin los tres destinos ES, solo hay avisos de lanzamiento, sin Pixel ni eventos de venta', () => {
+function checkMetaES(w) {
+  assert.equal(w.document.querySelectorAll('script[src="https://connect.facebook.net/en_US/fbevents.js"]').length, 1);
+  assert.deepEqual(Array.from(w.fbq.queue, args => Array.from(args)), [
+    ['init', '2275904350009873'],
+    ['track', 'PageView'],
+    ['track', 'InitiateCheckout']
+  ]);
+}
+
+test('En producción el Pixel ES se inicia al cargar aunque los botones aún lleven al aviso de lanzamiento', () => {
   for(const links of [[],offers.slice(0,2),[offers[0],offers[0],offers[2]],
     [offers[0],offers[1],'https://pay.hotmart.com/Y108903735A?off=wa7e55c8'],
     [offers[0],offers[1],'https://pay.wiapy.com/test']]){
     const w = open(links);
     const d = w.document;
     assert.equal(d.body.dataset.sales,'preview');
-    assert.equal(w.fbq,undefined);
-    assert.equal(d.querySelectorAll('[data-checkout],a[href*="pay.hotmart.com"],script[src^="https:"]').length,0);
+    checkMetaES(w);
+    assert.equal(d.querySelectorAll('[data-checkout],a[href*="pay.hotmart.com"],script[src*="cdn.utmify.com.br"]').length,0);
     for (const button of d.querySelectorAll('#cta-basic,#cta-complete,#upgrade-accept,#upgrade-decline')) {
       const target = new URL(button.href);
       assert.equal(target.searchParams.get('lang'), 'es');
@@ -112,6 +122,17 @@ test('Sin los tres destinos ES, solo hay avisos de lanzamiento, sin Pixel ni eve
   }
 });
 
+test('Las pruebas locales y las vistas previas de Vercel no envían eventos reales', () => {
+  for (const host of ['http://127.0.0.1:43761', 'https://odonto-preview.vercel.app']) {
+    for (const links of [[], offers]) {
+      const w = open(links, undefined, page.replace('https://odontolibrary.com', host));
+      assert.equal(w.fbq, undefined);
+      assert.equal(w.document.querySelectorAll('script[src^="https:"]').length, 0);
+      w.close();
+    }
+  }
+});
+
 test('La edición ES sin Pixel asignado no usa el Pixel de otro producto', () => {
   const w = open(offers, '');
   assert.equal(w.fbq, undefined);
@@ -120,15 +141,14 @@ test('La edición ES sin Pixel asignado no usa el Pixel de otro producto', () =>
   w.close();
 });
 
-test('Hotmart ES con tres enlaces simulados conserva la atribución y envía USD al salir', () => {
+test('Hotmart ES conserva la atribución y no duplica InitiateCheckout al elegir un plan', () => {
   const w = open(offers), d = w.document;
   assert.equal(d.body.dataset.sales,'live');
-  const queue = w.fbq.queue;
-  assert.deepEqual(Array.from(queue, a => a[1]),['123456789','PageView','ViewContent']);
+  checkMetaES(w);
   assert.equal(d.querySelectorAll('script[src*="cdn.utmify.com.br"]').length,1);
   d.querySelector('#cta-basic').click();
   assert.ok(d.querySelector('#upgrade-dialog').open);
-  assert.equal(queue.length,3);
+  checkMetaES(w);
   const expected = [['upgrade-decline','basico',14.90],['cta-complete','completo',24.90],['upgrade-accept','upgrade',19.90]];
   for (const [id,offer,total] of expected) {
     const link = d.getElementById(id);
@@ -141,11 +161,26 @@ test('Hotmart ES con tres enlaces simulados conserva la atribución y envía USD
     assert.equal(params.has('email'),false);
     link.addEventListener('click', e=>e.preventDefault());
     link.click();
-    const [,event,payload] = queue.at(-1);
-    assert.equal(event,'InitiateCheckout');
-    assert.equal(payload.value,total);
-    assert.equal(payload.currency,'USD');
+    assert.equal(Number(link.dataset.checkout),total);
+    assert.equal(d.body.dataset.currency,'USD');
+    checkMetaES(w);
   }
-  assert.equal(queue.length,6);
+  w.close();
+});
+
+test('Las demás páginas mantienen su Pixel y registran el checkout solo al hacer clic', () => {
+  const {window: w} = new JSDOM(file('../../endodontia/index.html'), {
+    url: 'https://odontolibrary.com/endodontia/', runScripts: 'outside-only'
+  });
+  w.eval(file('../../assets/ofertas/campanhas.js'));
+  assert.deepEqual(Array.from(w.fbq.queue, args => args[1]), ['1390555636571453', 'PageView', 'ViewContent']);
+  const link = w.document.querySelector('[data-checkout]');
+  link.addEventListener('click', e => e.preventDefault());
+  link.click();
+  assert.equal(w.fbq.queue.length, 4);
+  const [, event, payload] = w.fbq.queue.at(-1);
+  assert.equal(event, 'InitiateCheckout');
+  assert.equal(payload.currency, 'BRL');
+  assert.equal(payload.value, Number(link.dataset.checkout));
   w.close();
 });

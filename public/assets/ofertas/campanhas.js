@@ -24,7 +24,9 @@
     if (valor) campanha[chave] = valor;
   }
   try { sessionStorage.setItem('odonto.attribution',JSON.stringify(campanha)); } catch {}
-  if (document.body.dataset.sales === 'preview') return;
+  const preLancamento = document.body.dataset.sales === 'preview';
+  const checkoutAoCarregar = document.body.dataset.metaCheckout === 'load';
+  if (preLancamento && !checkoutAoCarregar) return;
 
   const produtoMeta = {content_ids:[produto], content_type:'product', content_name:document.title};
   for (const link of document.querySelectorAll('[data-checkout]')) {
@@ -33,6 +35,7 @@
       if (campanha[chave] && !url.searchParams.has(chave)) url.searchParams.set(chave,campanha[chave]);
     }
     link.href = url.href;
+    if (checkoutAoCarregar) continue;
     link.addEventListener('click', () => {
       window.fbq?.('track','InitiateCheckout',{...produtoMeta, currency:moeda,value:Number(link.dataset.checkout)});
     });
@@ -53,12 +56,15 @@
       else fila.queue.push(arguments);
     };
     Object.assign(fila,{push:fila,loaded:true,version:'2.0',queue:[]});
-    window.fbq = window._fbq = fila;
+    window.fbq = fila;
+    if (!window._fbq) window._fbq = fila;
     carregar('https://connect.facebook.net/en_US/fbevents.js');
     fila('init',pixelId);
     fila('track','PageView');
+    if (checkoutAoCarregar) fila('track','InitiateCheckout');
   }
-  if (pixelId) window.fbq?.('track','ViewContent',produtoMeta);
+  if (preLancamento) return;
+  if (pixelId && !checkoutAoCarregar) window.fbq?.('track','ViewContent',produtoMeta);
   carregar('https://cdn.utmify.com.br/scripts/utms/latest.js',
     ['data-utmify-prevent-xcod-sck','data-utmify-prevent-subids']);
 })();

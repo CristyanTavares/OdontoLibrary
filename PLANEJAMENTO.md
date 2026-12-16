@@ -77,6 +77,7 @@ A pasta `tmp/ofertas-ol/` reúne páginas de vendas e checkouts salvos, prévias
 - Em português, Endodontia e Prótese passam a ser geradas no próprio repositório. Odontopediatria e Bucomaxilo continuam em projetos independentes, servidos sob o domínio principal. Os subcaminhos antigos de Endodontia mantêm o encaminhamento previsto na configuração.
 - Preservar as edições de Endodontia em espanhol, inglês e italiano nas rotas `/es/endodontia/`, `/en/endodontics/` e `/it/endodonzia/`. A versão espanhola de Prótese tem [página externa](https://buenaoferta.online/odonto/). A versão em inglês de Prótese ainda não tem destino próprio no catálogo.
 - O código das novas LPs carrega Meta Pixel e UTMify no domínio de produção. Conferir `PageView`, `ViewContent` e um único `InitiateCheckout` ao clicar no checkout, com produto, preço e moeda corretos. O aviso de lançamento não deve contar como início de compra.
+- A exceção é [Bucomaxilo em espanhol](scripts/README.md#bucomaxilo-em-espanhol). A página envia `PageView` e `InitiateCheckout` ao abrir, mesmo no pré-lançamento. Os cliques não repetem o evento.
 - Conferir a continuidade de UTMs, `fbclid` e demais identificadores até o checkout. Validar a compra na plataforma de pagamento antes de atribuir receita à campanha.
 
 ## 4. Portal, dados e painel administrativo

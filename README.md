@@ -71,7 +71,7 @@ As ofertas de Odontopediatria e Bucomaxilofacial continuam em projetos independe
 ### Regras de blindagem já ativas em `public/shared.js`
 - **Nunca sobrescreve anúncios:** se o visitante chegou com `utm_source`, `fbclid`, `gclid`, `ttclid`, `sck` ou `xcod`, o Hub preserva 100% os parâmetros originais intactos até a LP (inclusive atravessando várias páginas internas via `sessionStorage`).
 - **Fallback orgânico limpo:** só adiciona `utm_source=odontolibrary&utm_medium=site&utm_campaign=<produto>&utm_content=<origem>&src=site_<origem>_<produto>` quando não há parâmetros de anúncio.
-- **Zero conflito de Meta Pixel:** o Hub nunca dispara `InitiateCheckout` (evento reservado 100% ao checkout real dentro das LPs).
+- O Hub nunca dispara `InitiateCheckout`. A página de [Bucomaxilo em espanhol](scripts/README.md#bucomaxilo-em-espanhol) usa um Pixel exclusivo e registra esse evento na abertura.
 
 ## Ofertas locais de Endodontia e Prótese
 
