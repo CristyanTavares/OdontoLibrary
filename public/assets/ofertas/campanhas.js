@@ -19,6 +19,7 @@
     const salvo = JSON.parse(sessionStorage.getItem('odonto.attribution'));
     if (salvo && typeof salvo === 'object') campanha = salvo;
   } catch {}
+  if (chaves.some(key => parametros.get(key)?.trim())) campanha = {};
   for (const chave of chaves) {
     const valor = parametros.get(chave);
     if (valor) campanha[chave] = valor;

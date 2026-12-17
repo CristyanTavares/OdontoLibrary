@@ -37,7 +37,9 @@ function normalize(body) {
   if(!validCurrency(currency))throw Error('currency');
   let status=events.get(body.event);
   if(p.status==='PARTIALLY_REFUNDED')status='partial';
-  if(status==='paid'&&!['APPROVED','COMPLETE'].includes(p.status))throw Error('status');
+  if(p.status==='COMPLETED'&&body.event!=='PURCHASE_COMPLETE')throw Error('status');
+  const completed=body.event==='PURCHASE_COMPLETE'&&p.status==='COMPLETED';
+  if(status==='paid'&&!completed&&!['APPROVED','COMPLETE'].includes(p.status))throw Error('status');
   const when=stamp(status==='paid'?(p.approved_date??body.creation_date):body.creation_date);
   // A Hotmart também marca a transação principal do grupo, com pai vazio.
   const parent=p.order_bump?.is_order_bump===true?(p.order_bump.parent_purchase_transaction||null):null;
@@ -45,7 +47,9 @@ function normalize(body) {
   const method=new Map([['CREDIT_CARD','credit_card'],['BILLET','boleto'],['BOLETO','boleto'],['PIX','pix']]).get(p.payment?.type)||null;
   const origin=p.origin||{};
   const utm=attribution({src:origin.src,sck:origin.sck,xcod:origin.xcod,utm_source:origin.src,utm_campaign:origin.sck||origin.xcod});
-  return {platform:'hotmart',checkout_id:product.ucode.toLowerCase(),variant:identifier(p.offer?.code)?p.offer.code:'missing',
+  // O ID do produto complementa o ucode. Nunca usar o código público como ucode.
+  const identity=product.id===9284685||product.id==='9284685'?{product_id:9284685}:{};
+  return {platform:'hotmart',...identity,checkout_id:product.ucode.toLowerCase(),variant:identifier(p.offer?.code)?p.offer.code:'missing',
     payment_id:p.transaction,country,currency,status,minor_amount:minor(p.full_price.value,currency),
     occurred_at:when,created_at:stamp(p.order_date??p.approved_date??body.creation_date),
     parent_payment:parent,method,email:contact(buyer?.email,status),utm,bumps:[]};

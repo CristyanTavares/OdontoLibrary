@@ -45,6 +45,8 @@ function fields(data) {
   if (email && (data.consent !== true || email.length > 254 ||
       !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email) || /[\u0000-\u001f]/.test(email))) return null;
   const attribution = {};
+  if (email && data.consent === true && data.interestCode === 'protese-vol-1' &&
+      ['basico','completo'].includes(data.attribution?.plan)) attribution.plan = data.attribution.plan;
   for (const k of keys) {
     const v = data.attribution?.[k];
     if (typeof v === 'string' && v.trim() && !v.includes('@')) attribution[k] = v.trim().slice(0,240);

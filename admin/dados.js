@@ -42,6 +42,8 @@ function prepare(records, identify) {
       area:code!=='combo' && Object.hasOwn(names,area) ? names[area] : '',
       lang:language, country:/^[A-Z]{2}$/.test(country)?country:'--',
       source:sourceName(redact(attrs.utm_source)||redact(attrs.src)), campaign:redact(attrs.utm_campaign)||'Sem campanha',
+      plan:code==='protese-vol-1'&&subscribed&&consent_version==='topic-alert-v1'?
+        (attrs.plan==='basico'?'Básico':attrs.plan==='completo'?'Completo':'Sem preferência registrada'):null,
       status:receipt_status, contact:subscribed?identify('contact',email):null,
       canExport:subscribed && consent_version==='topic-alert-v1'
     };

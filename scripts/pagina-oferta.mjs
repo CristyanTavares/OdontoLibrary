@@ -11,7 +11,8 @@ export function paginaOferta({slug, oferta: o, produto, image, guia, esc}) {
   const leitura = o.leitura;
   const alvo = o.amostras.find(([pagina]) => pagina === leitura.pagina);
   const linkOferta = planos ? 'Ver planos' : 'Quero a coleção';
-  const aviso = '/?topic=' + encodeURIComponent(produto.name[0]) + '#proximos';
+  const aviso = completo => '/?topic=' + encodeURIComponent(produto.name[0]) +
+    (slug==='protese'?'&amp;plan='+(completo?'completo':'basico'):'') + '#proximos';
   const logo = `<a class="brand" href="/" aria-label="OdontoLibrary, início"><img src="${pasta}/marca.svg" alt="OdontoLibrary" width="942" height="180"></a>`;
 
   function amostra([pagina, titulo], livro = 'atlas') {
@@ -54,7 +55,7 @@ export function paginaOferta({slug, oferta: o, produto, image, guia, esc}) {
         <p>Pagamento único · Edição digital em português</p>
         ${checkout ? `<a class="cta" data-checkout="${valor.toFixed(2)}" href="${esc(checkout)}">${completo?'Quero a coleção completa':'Quero o plano básico'} <span>→</span></a>
         <small>Compra pela Wiapy · 7 dias de garantia</small>` :
-        `<a class="${completo?'cta':'ctaOutline'}" href="${aviso}">Avise-me no lançamento <span>→</span></a>
+        `<a class="${completo?'cta':'ctaOutline'}" href="${aviso(completo)}">Avise-me no lançamento <span>→</span></a>
         <small>Venda em breve · Cadastro gratuito</small>`}
       </article>`;
   }

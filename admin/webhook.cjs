@@ -44,7 +44,9 @@ function receiver({secret,token,request=fetch},platform,header,normalize) {
     try {
       // A pré-consulta contém apenas identificadores comerciais, sem dados pessoais.
       const {platform,checkout_id,variant,payment_id}=entry;
-      const code=await rpc({request,secret},'odonto_match_offer',{route:{platform,checkout_id,variant,payment_id}});
+      const route={platform,checkout_id,variant,payment_id};
+      if(platform==='hotmart'&&entry.product_id===9284685)route.product_id=entry.product_id;
+      const code=await rpc({request,secret},'odonto_match_offer',{route});
       if(code==='ignored')return reply(200,code);
       if(code==='unmapped')return reply(422,code);
       if(code==='conflict')return reply(409,code);

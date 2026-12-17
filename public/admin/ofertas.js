@@ -28,11 +28,11 @@ window.createCatalogView=function({esc,ico,button,section,dialog,empty,amount,pr
     }).join('');
     const notices=alerts.length?section('Ofertas para conferir',alerts.map(a=>
       `<p class="offer-alert">${provider[a.platform]} · ${esc(a.checkout_id)} · ${a.variant==='missing'?'Identificador ausente':a.platform!=='wiapy'?esc(a.variant):a.variant.length===24?'Adicional '+esc(a.variant):amount(+a.variant,'BRL')}</p>`).join('')+
-      '<p>Confira os dados no checkout e cadastre as ofertas identificadas. Reenvie os eventos das ofertas principais. Os adicionais da Wiapy serão identificados após o cadastro.</p>'):'';
+      '<p>Confira o histórico e os vínculos no catálogo interno. Não reenvie eventos. Os adicionais da Wiapy serão identificados após o cadastro.</p>'):'';
     return `<div class="market-strip">${lines}</div>`+notices+
       section('Catálogo · '+offers.length,`<div id="offer-list">${listing(offers)}</div>`,
         `<label class="search">${ico('search',16)}<input id="offer-search" type="search" aria-label="Pesquisar oferta" placeholder="Produto, plano ou código" value="${esc(query)}"></label>`,'offer-list')+
-      '<p class="footnote">O cadastro controla a leitura de vendas futuras. Os links e preços continuam na plataforma de pagamento. Confirme a entrega com um evento de teste em cada plataforma.</p>';
+      '<p class="footnote">O cadastro controla a leitura de vendas futuras. Os links e preços continuam na plataforma de pagamento. Confira a entrega pelo histórico de eventos reais.</p>';
   }
   function edit(code,offers) {
     if(code) {

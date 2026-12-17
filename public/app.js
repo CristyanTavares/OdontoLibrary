@@ -311,11 +311,35 @@
       const interestCode = value => knownTopics.find(([,names]) =>
         names.some(name => normalizeText(name) === normalizeText(value)))?.[0] || null;
 
+      // Preferência do aviso de Prótese BR. O tema e o consentimento permanecem únicos.
+      const pref=document.createElement('label');
+      pref.className='field alert-plan';
+      const prefLabel=document.createElement('span');
+      const choice=document.createElement('select');
+      for(const value of ['','basico','completo'])choice.add(new Option('',value));
+      const initialPlan=new URLSearchParams(location.search).get('plan');
+      if(interestCode(topicInput.value.trim())==='protese-vol-1'&&['basico','completo'].includes(initialPlan))choice.value=initialPlan;
+      pref.append(prefLabel,choice);
+      permission.before(pref);
+      const translatePlan=()=>{
+        const words=({
+          pt:['Plano de Prótese em português (opcional)','Sem preferência','Plano básico','Coleção completa'],
+          es:['Plan de Prótesis en portugués (opcional)','Sin preferencia','Plan básico','Colección completa'],
+          en:['Prosthodontics plan in Portuguese (optional)','No preference','Basic plan','Complete collection']
+        })[getLangCode()];
+        prefLabel.textContent=words[0];
+        Array.from(choice.options).forEach((o,i)=>o.textContent=words[i+1]);
+      };
+      translatePlan();
+      onLanguageChange(translatePlan);
       const syncFields = () => {
         const val = normalizeText(topicInput.value.trim());
         $$('#suggest-chips .chip').forEach(chip => {
           chip.setAttribute('aria-pressed', String(Boolean(val) && normalizeText(chip.dataset.chip) === val));
         });
+        const prosthesis=interestCode(topicInput.value.trim())==='protese-vol-1';
+        if(!prosthesis)choice.value='';
+        pref.hidden=!prosthesis||!emailInput.value.trim();
         permission.hidden = !emailInput.value.trim();
         if (permission.hidden) consent.checked = false;
       };
@@ -327,6 +351,7 @@
       };
       topicInput.addEventListener('input', edited);
       emailInput.addEventListener('input', edited);
+      choice.addEventListener('change', edited);
       consent.addEventListener('change', edited);
       onLanguageChange(() => {
         if (lastFeedback) showFeedback(lastFeedback.key, lastFeedback.error);
@@ -367,6 +392,7 @@
           const submittedId = requestId;
           const campaign = O.getAttribution();
           const attribution = {};
+          if(email&&consent.checked&&interestCode(topic)==='protese-vol-1'&&choice.value)attribution.plan=choice.value;
           for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','xcod']) {
             const value = campaign[key];
             if (typeof value === 'string' && !value.includes('@')) attribution[key] = value.slice(0,240);

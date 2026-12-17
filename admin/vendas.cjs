@@ -67,6 +67,14 @@ function catalog(data) {
   return {offers,alerts};
 }
 
+// Nunca devolver um identificador de comprador. Ausência do campo não equivale à falta de e-mail.
+function missingEmail(r) {
+  if(!r.paid_at)return null;
+  for(const k of ['missing_email','missing_buyer','without_email'])if(typeof r[k]==='boolean')return r[k];
+  for(const k of ['has_buyer','has_email','buyer_linked','buyer_identified'])if(typeof r[k]==='boolean')return !r[k];
+  return null;
+}
+
 // Projetar o contrato público do painel, mesmo se a consulta passar a retornar outras colunas.
 function project(report) {
   if(!count(report?.count)||!Array.isArray(report.rows)||report.rows.length>12||report.rows.length>report.count)
@@ -89,7 +97,7 @@ function project(report) {
       if(!id(code)||!label(name)||!count(cents))throw Error('extra');
       return {code,name:label(name),cents};
     });
-    return {reference:r.reference,status:r.status,activity:date(r.activity),paid_at:date(r.paid_at),
+    return {reference:r.reference,missing_email:missingEmail(r),status:r.status,activity:date(r.activity),paid_at:date(r.paid_at),
       reversed_at:date(r.reversed_at),amount:r.amount,extras,review:r.review,platform:r.platform,
       parent_payment:id(r.parent_payment)?r.parent_payment:null,offer:r.offer,country:r.country,currency:r.currency,
       product:label(r.product),plan:label(r.plan),kind:r.kind,language:r.language,

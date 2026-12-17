@@ -291,3 +291,31 @@ dialog input:read-only{background:var(--paper);color:var(--muted)}
   .sales-filters .select-btn{flex:1 1 205px}
   .sales-filters select{width:100%;max-width:100%}
 }
+
+/* Resultados de campanha */
+.camp-top,.camp-audit>div,.camp-ratios{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.camp-audit,.camp-fields,.camp-metrics{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.camp-audit>div,.camp-ratios{padding:13px 15px;border-radius:10px;background:#f3f7ff;color:#42516d;font-size:13px}
+.camp-ok{color:#007458}.camp-check,#camp-error,.camp-ratios [role=alert]{color:#984812}
+.camp-metrics{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding:16px 0;margin-top:18px}
+.camp-row h2,.camp-row small,.camp-row strong,.camp-label{overflow-wrap:anywhere;display:block}
+.camp-row h2{margin:5px 0 0;font-size:19px}
+.camp-row small,.camp-note{font-size:12px;color:var(--muted);line-height:1.6}
+.panel .camp-note{margin-top:12px}
+.camp-label,.camp-fields label{font-size:12px;color:#42516d;font-weight:700}
+.camp-label{color:#184bd4}
+.camp-row strong{font-size:18px;letter-spacing:-.5px;margin-top:4px}
+.camp-net{text-align:right}.camp-net strong{color:#006d58;font-size:22px}
+.camp-fields{margin-block:18px 12px}
+.camp-fields input,.camp-fields select{display:block;width:100%;min-width:0;font-size:15px;font-weight:400;color:var(--ink);border:1px solid #d4ddec;border-radius:8px;padding:9px 11px;margin-top:6px;background:white}
+.camp-ratios b{margin-left:6px;color:var(--ink)}
+@media(max-width:840px){
+  .camp-audit{grid-template-columns:1fr;gap:6px}
+  .camp-metrics,.camp-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .camp-fields label:first-child{grid-column:1/-1}
+  .camp-fields input,.camp-fields select{font-size:16px}
+  .camp-net{text-align:left}
+  .camp-ratios{align-items:stretch;flex-direction:column}
+  .camp-ratios span{display:flex;justify-content:space-between}
+  .camp-row h2{font-size:17px}
+}

@@ -9,7 +9,7 @@
     'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
     'fbclid', 'gclid', 'ttclid', 'src', 'sck', 'xcod'
   ];
-  const AD_SIGNAL_KEYS = ['utm_source', 'fbclid', 'gclid', 'ttclid', 'sck', 'xcod'];
+  const AD_SIGNAL_KEYS = ATTRIBUTION_KEYS;
 
   // Storage resiliente (funciona mesmo em navegação privada restrita)
   const store = {
@@ -67,6 +67,8 @@
     }
 
     const params = new URLSearchParams(location.search);
+    // Uma entrada nova de campanha não herda campos de outra origem na mesma aba.
+    if (AD_SIGNAL_KEYS.some(key => params.get(key)?.trim())) saved = {};
     let updated = false;
     ATTRIBUTION_KEYS.forEach(key => {
       const value = params.get(key);

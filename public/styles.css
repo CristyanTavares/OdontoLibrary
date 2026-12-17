@@ -398,6 +398,8 @@ h1 span+span{color:var(--blue)}
   transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;
 }
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.alert-plan select{width:100%;padding:12px 14px;border:1px solid #ced7e6;background:white;border-radius:12px;font:inherit;color:var(--ink)}
+.alert-plan[hidden]{display:none}
 .suggest-form{display:grid;gap:14px;min-width:0;position:relative}
 .suggest-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .suggest-permission{display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:14px;line-height:1.45;color:var(--ink)}

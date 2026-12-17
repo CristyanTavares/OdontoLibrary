@@ -64,7 +64,10 @@ function options(field,selected='',source=data.rows,all='Todos') {
     `<option value="${esc(key)}" ${selected===key?'selected':''}>${esc(label)}</option>`).join('');
 }
 function go(next) {
-  if(page==='sales'&&next!=='sales')sales.cancel();
+  if(page==='sales'&&next!=='sales'){
+    if(!sales.canLeave())return;
+    sales.cancel();
+  }
   page=next;pageIndex=0;query='';tab='theme';
   if(page==='sales'){toolHeader();sales.load();}
   else render();
@@ -230,7 +233,13 @@ function groupedTable(rows,field,title) {
 function interests() {
   const items=tab==='area'?filtered.filter(r=>r.area):tab==='product'?filtered.filter(r=>r.product):filtered;
   const field=tab==='area'?'area':'theme';
-  return section('Demanda editorial',groupedTable(items,field,tab==='product'?'Produto':labels[field]),
+  const prefs=filtered.filter(r=>r.plan&&r.canExport);
+  const plans=prefs.length?section('Prótese em português · Preferência de plano',
+    '<div class="camp-audit">'+['Básico','Completo','Sem preferência registrada'].map(name=>{
+      const people=new Set(prefs.filter(r=>r.plan===name).map(r=>r.contact));
+      return '<div><span>'+name+'</span><strong>'+n(people.size)+'</strong></div>';
+    }).join('')+'</div><p class="camp-note">Contatos únicos com aviso autorizado no recorte. A preferência corresponde à inscrição original e não cria uma segunda inscrição.</p>'):'';
+  return plans+section('Demanda editorial',groupedTable(items,field,tab==='product'?'Produto':labels[field]),
     tabs('tab',{theme:'Temas',area:'Especialidades',product:'Produtos'},tab),'table-panel')+
     '<p class="footnote">Cada sugestão conta uma vez. A visão por especialidade inclui os volumes da área. Textos livres sem código ficam em Temas. A coluna “Com aviso” mostra a parcela de sugestões com inscrição.</p>';
 }
@@ -392,6 +401,9 @@ $('#show-password').addEventListener('click',()=>{
   $('#show-password').textContent=field.type==='password'?'Mostrar':'Ocultar';
 });
 window.addEventListener('pageshow',event=>{if(event.persisted){clearSession();connect();}});
+window.addEventListener('beforeunload',event=>{
+  if(sales.hasMedia()){event.preventDefault();event.returnValue=true;}
+});
 window.addEventListener('pagehide',()=>clearSession());
 document.addEventListener('visibilitychange',()=>{if(online && Date.now()>=expiry)clearSession(AUTH_ERRORS.session);});
 
@@ -470,6 +482,9 @@ document.addEventListener('click',event=>{
     case 'source':sourceDialog();break;
     case 'logout':logout();break;
     case 'reload':closeDialog();if(page==='sales')sales.load();else reload();break;
+    case 'campaign-open': sales.loadCampaigns();break;
+    case 'campaign-back': sales.backFromReport();break;
+    case 'campaign-export':sales.campaignExport();break;
     case 'sales-catalog': sales.showCatalog(true);break;
     case 'sales-back': sales.showCatalog(false);break;
     case 'offer-add': sales.edit();break;
@@ -494,9 +509,11 @@ document.addEventListener('change',async event=>{
     if(el.value==='custom'){el.value=period;editDates();}
     else {setPeriod(el.value);render();}
   }
+  if(el.dataset.media==='unit')sales.mediaInput(el);
   if(el.id==='export-theme')exportCount();
 });
 document.addEventListener('input',event=>{
+  if(event.target.dataset.media&&event.target.dataset.media!=='unit')sales.mediaInput(event.target);
   if(event.target.id==='offer-search')sales.search(event.target.value);
   if(event.target.id==='search') {query=event.target.value;pageIndex=0;$('#records').innerHTML=historyRows();}
 });
