@@ -137,6 +137,26 @@
       "permanent": false
     },
     {
+      "source": "/bucomaxilo/volume-3",
+      "destination": "/bucomaxilo/volume-3/",
+      "permanent": false
+    },
+    {
+      "source": "/bucomaxilo/volume-3/desconto",
+      "destination": "/bucomaxilo/volume-3/desconto/",
+      "permanent": false
+    },
+    {
+      "source": "/bucomaxilo/volume-3/continuar",
+      "destination": "/bucomaxilo/volume-3/continuar/",
+      "permanent": false
+    },
+    {
+      "source": "/bucomaxilo/obrigado",
+      "destination": "/bucomaxilo/obrigado/",
+      "permanent": false
+    },
+    {
       "source": "/volume-2/continuar/",
       "destination": "/bucomaxilo/volume-2/continuar/",
       "permanent": false
@@ -172,6 +192,11 @@
       "permanent": false
     },
     {
+      "source": "/es/bucomaxilo/volume-3/descuento",
+      "destination": "/es/bucomaxilo/volume-3/descuento/",
+      "permanent": false
+    },
+    {
       "source": "/es/bucomaxilo/gracias",
       "destination": "/es/bucomaxilo/gracias/",
       "permanent": false
@@ -194,6 +219,11 @@
     {
       "source": "/omfs/volume-3/continue",
       "destination": "/omfs/volume-3/continue/",
+      "permanent": false
+    },
+    {
+      "source": "/omfs/volume-3/discount",
+      "destination": "/omfs/volume-3/discount/",
       "permanent": false
     },
     {
@@ -252,6 +282,22 @@
       "destination": "https://ctbmf.vercel.app/volume-2/continuar/"
     },
     {
+      "source": "/bucomaxilo/volume-3/",
+      "destination": "https://ctbmf.vercel.app/volume-3/"
+    },
+    {
+      "source": "/bucomaxilo/volume-3/desconto/",
+      "destination": "https://ctbmf.vercel.app/volume-3/desconto/"
+    },
+    {
+      "source": "/bucomaxilo/volume-3/continuar/",
+      "destination": "https://ctbmf.vercel.app/volume-3/continuar/"
+    },
+    {
+      "source": "/bucomaxilo/obrigado/",
+      "destination": "https://ctbmf.vercel.app/obrigado/"
+    },
+    {
       "source": "/bucomaxilo/",
       "destination": "https://ctbmf.vercel.app/"
     },
@@ -274,6 +320,10 @@
     {
       "source": "/omfs/volume-3/continue/",
       "destination": "https://omst.vercel.app/volume-3/continue/"
+    },
+    {
+      "source": "/omfs/volume-3/discount/",
+      "destination": "https://omst.vercel.app/volume-3/discount/"
     },
     {
       "source": "/omfs/thank-you/",
