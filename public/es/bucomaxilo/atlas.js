@@ -325,7 +325,7 @@
       const price = $('price-' + key);
       price.lastChild.textContent = money(config[key].cents).slice(4);
     }
-    $('section-complete-price').textContent = money(complete.cents);
+    $('section-complete-price').textContent = money(basic.cents);
     $('upgrade-plan-diff').textContent = money(complete.cents - basic.cents);
     $('upgrade-diff').textContent = money(upgrade.cents - basic.cents);
     $('upgrade-total').textContent = money(upgrade.cents);
