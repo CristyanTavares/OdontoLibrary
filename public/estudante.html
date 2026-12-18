@@ -27,12 +27,12 @@ const form=document.querySelector('#gate'),field=form.querySelector('input'),sub
 const bytes=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 async function unlock(password,subtle){
  const raw=await subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
- const key=await subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes('IOBqE0bQ3yMKUldPTRJMEw==')},raw,{name:'AES-GCM',length:256},false,['decrypt']);
- await subtle.decrypt({name:'AES-GCM',iv:bytes('sq3WVuq7fwP+Hc0+')},key,bytes('pK60zLTlB4SdwMA1RYxoB2FWKg=='));
+ const key=await subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes('4dCzRuPKSdyps3ES08DGzw==')},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+ await subtle.decrypt({name:'AES-GCM',iv:bytes('EliKlmiXAwylC1/3')},key,bytes('jbY2ulyWE3BBoVYb2GhCpcLzlg=='));
  return key
 }
 async function decode(data,key){
- const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('EbaG8zmvnDB6zlbu')},key,data);
+ const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('vlAijcoeKYkPLAQQ')},key,data);
  return new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
 }
 form.onsubmit=async e=>{
@@ -43,7 +43,7 @@ form.onsubmit=async e=>{
   if(!window.crypto?.subtle||!window.DecompressionStream){status.textContent='Abra a prévia em um navegador atualizado usando HTTPS.';return}
   const key=await unlock(field.value.trim(),crypto.subtle);
   phase=1;field.value='';status.textContent='Carregando a prévia…';
-  const response=await fetch('/atlas-802035608718bc8.bin',{credentials:'omit',redirect:'error'});
+  const response=await fetch('/atlas-0f90937a159c170.bin',{credentials:'omit',redirect:'error'});
   if(!response.ok)throw Error();
   const html=await decode(await response.arrayBuffer(),key);
   document.open();document.write(html);document.close()
