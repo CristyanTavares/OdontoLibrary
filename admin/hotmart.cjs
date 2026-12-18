@@ -23,6 +23,14 @@ function minor(value,currency) {
   if(!Number.isSafeInteger(amount))throw Error('amount');
   return amount;
 }
+// Dados opcionais. Uma comissão ausente ou malformada não invalida a compra.
+function producerUSD(list) {
+  const entries=Array.isArray(list)?list.filter(c=>c?.source==='PRODUCER'):[];
+  if(entries.length!==1)return {};
+  const c=entries[0],fx=c.currency_conversion;
+  const value=c.currency_value==='USD'?c.value:fx?.converted_to_currency==='USD'?fx.converted_value:null;
+  try{return {producer_usd:minor(value,'USD')};}catch{return {};}
+}
 function normalize(body) {
   if(!isMap(body)||body.version!=='2.0.0'||!identifier(body.id)||typeof body.event!=='string')throw Error('event');
   if(!events.has(body.event))return null;
@@ -53,7 +61,7 @@ function normalize(body) {
   const pid=typeof product.id==='string'&&/^[1-9][0-9]*$/.test(product.id)?Number(product.id):product.id;
   if(pid!=null&&(!Number.isSafeInteger(pid)||pid<=0))throw Error('product');
   const identity=pid==null?{}:{product_id:pid};
-  return {platform:'hotmart',...identity,checkout_id:product.ucode.toLowerCase(),variant:identifier(p.offer?.code)?p.offer.code:'missing',
+  return {platform:'hotmart',...identity,...(status==='paid'?producerUSD(body.data.commissions):{}),checkout_id:product.ucode.toLowerCase(),variant:identifier(p.offer?.code)?p.offer.code:'missing',
     payment_id:p.transaction,country,currency,status,minor_amount:minor(p.full_price.value,currency),
     occurred_at:when,created_at:stamp(p.order_date??p.approved_date??body.creation_date),
     parent_payment:parent,method,email:contact(buyer?.email,status),utm,bumps:[]};

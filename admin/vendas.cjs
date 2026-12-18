@@ -84,6 +84,8 @@ function project(report) {
     if(!count(report.totals?.[k]))throw Error('total');
     totals[k]=report.totals[k];
   }
+  for(const key of ['commissions','reversed_commissions','missing_commissions','missing_reversals'])
+    if(report.currency!=='BRL'&&count(report.totals[key]))totals[key]=report.totals[key];
   if(count(report.totals.missing_buyers))totals.missing_buyers=report.totals.missing_buyers;
   if(!validCurrency(report.currency)||!report.countries.every(validCountry))throw Error('market');
   const currencies=report.currencies.map(({currency,orders,gross,deductions})=>{
@@ -100,7 +102,7 @@ function project(report) {
     });
     const missing=missingEmail(r);
     return {reference:r.reference,missing_email:missing,missing_buyer:missing,status:r.status,activity:date(r.activity),paid_at:date(r.paid_at),
-      reversed_at:date(r.reversed_at),amount:r.amount,extras,review:r.review,platform:r.platform,
+      reversed_at:date(r.reversed_at),amount:r.amount,...(r.platform==='hotmart'&&count(r.producer_usd)?{producer_usd:r.producer_usd}:{}),extras,review:r.review,platform:r.platform,
       parent_payment:id(r.parent_payment)?r.parent_payment:null,offer:r.offer,country:r.country,currency:r.currency,
       product:label(r.product),plan:label(r.plan),kind:r.kind,language:r.language,
       method:['pix','boleto','credit_card'].includes(r.method)?r.method:null,

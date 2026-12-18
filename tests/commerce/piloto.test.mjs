@@ -69,6 +69,7 @@ before(async()=>{
   await db.exec(read('supabase/migrations/20261215000100_odonto_suggestions.sql'));
   await db.exec(read('supabase/migrations/20261215000200_odonto_sales.sql'));
   await db.exec(read('supabase/migrations/20261216000100_odonto_bucomaxilo_es.sql'));
+  await db.exec(read('supabase/migrations/20261217000200_comissoes_usd.sql'));
   await db.exec('set role service_role');
   cookie=(await invoke(admin,{action:'login',password})).headers['Set-Cookie'].split(';')[0];
 });
@@ -283,6 +284,16 @@ test('a aba Vendas lê dados privados, protege a tela e separa o filtro de inscr
   selectMarket.value='hotmart';selectMarket.dispatchEvent(new w.Event('change',{bubbles:true}));
   await wait(()=>find('.sales-scope')?.textContent.includes('USD'));
   assert.ok(find('.sales-table .empty'));
+  for(const [currency_value,value,fee] of [['MXN',365.4,13.36],['PEN',19,4.55],['COP',91164,21.43]]){
+    const ev=international('UI'+currency_value,{full_price:{value,currency_value}});
+    ev.data.commissions=[{source:'PRODUCER',currency_value:'USD',value:fee}];
+    await submitHot(ev);
+  }
+  find('[data-action=reload]').click();
+  await wait(()=>find('.sales-cards')?.textContent.includes('39,34'));
+  assert.equal(w.document.querySelectorAll('.sales-cards').length,1);
+  assert.doesNotMatch(find('.sales-cards').textContent,/MXN|PEN|COP|365,40/);
+  assert.match(find('.sales-table').textContent,/365,40/);
   find('[data-key=history]').click();
   assert.ok(find('[data-action=export]'));
   behavior='disabled';find('[data-key=sales]').click();
@@ -584,7 +595,7 @@ test('Migração incremental preserva vendas, vínculos, pausas e permissões ao
   )).rows;
   const acl=await access();
   await db.exec('reset role');
-  try { await db.exec(read('supabase/migrations/20261216000100_odonto_bucomaxilo_es.sql')); }
+  try { await db.exec(read('supabase/migrations/20261216000100_odonto_bucomaxilo_es.sql')); await db.exec(read('supabase/migrations/20261217000200_comissoes_usd.sql')); }
   finally { await db.exec('set role service_role'); }
   assert.deepEqual(await access(),acl);
   assert.deepEqual(await catalog(),offers);
@@ -633,4 +644,27 @@ test('Hotmart: valor local de MX e CO, com os planos do mesmo produto em espanho
     assert.equal(r.rows[0].country,iso);assert.equal(r.totals.paid,1);
     assert.equal(r.totals.gross/10**new Intl.NumberFormat('pt-BR',{style:'currency',currency}).resolvedOptions().maximumFractionDigits,value);
   }
+});
+
+test('Comissão USD independente do checkout, sem duplicar nem substituir valores',async()=>{
+  const e=international('HPFX',{full_price:{value:365.4,currency_value:'MXN'}});
+  e.data.commissions=[{source:'MARKETPLACE',currency_value:'USD',value:2}];
+  assert.equal((await submitHot(e)).json.status,'accepted');
+  const view=()=>report({currency:'MXN'});
+  assert.equal((await view()).totals.missing_commissions,1);
+  e.data.commissions.push({source:'PRODUCER',currency_value:'MXN',value:300,currency_conversion:{converted_to_currency:'USD',converted_value:13.36}});
+  assert.equal((await submitHot(e)).json.status,'duplicate');
+  e.data.commissions=[{source:'PRODUCER',currency_value:'USD',value:99}];
+  await submitHot(e);
+  const r=await view();
+  assert.equal(r.rows[0].amount,36540);
+  assert.equal(r.rows[0].producer_usd,1336);
+  assert.equal(r.totals.commissions,1336);
+  assert.equal(r.totals.missing_commissions,0);
+  await submitHot(international('HPFX',{full_price:e.data.purchase.full_price},'PURCHASE_REFUNDED'));
+  assert.equal((await view()).totals.reversed_commissions,1336);
+  const us=international('HPUSD');
+  us.data.commissions=[{source:'PRODUCER',currency_value:'USD',value:21.43}];
+  await submitHot(us);
+  assert.equal((await report({currency:'USD'})).totals.commissions,2143);
 });

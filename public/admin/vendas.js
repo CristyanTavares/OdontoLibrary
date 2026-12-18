@@ -54,16 +54,13 @@ window.createSalesView=function({D,call,esc,n,ico,button,section,empty,dateFmt,a
     const offers=result.offers.filter(f=>filters.platform==='all'||filters.platform===f.platform);
     const byOffer=Object.fromEntries(offers.map(f=>[f.code,offerName(f)+(f.active?'':' · pausada')]));
     const byCountry=Object.fromEntries(result.countries.filter(c=>filters.platform==='all'||(filters.platform==='wiapy')===(c==='BR')).map(c=>[c,country(c)]));
-    const currencies=Object.fromEntries(result.currencies.map(c=>[c.currency,c.currency]));
-    if(filters.currency!=='auto')currencies[filters.currency]=filters.currency;
     const warning=result.alerts.length?`<div class="sales-warning">${ico('alert')}
       <span>Há ofertas sem identificação em checkouts cadastrados.</span>${button('sales-catalog','Conferir')}</div>`:'';
     return `<div class="actions sales-filters">
       ${select('sales-platform','Plataforma',{all:'Todas as plataformas',wiapy:'Wiapy · BR',hotmart:'Hotmart · Internacional'},filters.platform)}
       ${select('sales-country','País do checkout',{all:'Todos os países',...byCountry},filters.country)}
       ${select('sales-offer','Produto e plano',{all:'Todas as ofertas',...byOffer},filters.offer)}
-      ${select('sales-currency','Moeda cobrada',{auto:'Todas as moedas',...currencies},filters.currency)}
-    </div>${warning}<p class="sales-scope">${result.markets?countLabel(result.totals.orders,'pedido')+' em '+n(result.markets.length)+' moedas':'Valores em '+esc(result.currency)} · sem conversão cambial</p>`;
+    </div>${warning}<p class="sales-scope">${countLabel(result.totals.orders,'pedido')} · ${filters.currency==='USD'?'Valores em USD':filters.platform==='hotmart'?'Hotmart em USD':filters.platform==='wiapy'?'Wiapy em BRL':'Wiapy em BRL · Hotmart em USD'}</p>`;
   }
   function card(icon,label,value,note,cls='') {
     return `<article class="metric ${cls}"><div class="metric-label"><span>${ico(icon,17)}</span>${label}</div>
@@ -81,7 +78,7 @@ window.createSalesView=function({D,call,esc,n,ico,button,section,empty,dateFmt,a
         ${row.review?'<small class="sale-flag">Conferir na '+provider[row.platform]+'</small>':''}</td>
       <td>${provider[row.platform]} · ${esc(row.country)}<small>${methods[row.method]||'—'}</small></td>
       <td class="sale-source">${esc(row.source||'Sem origem')}<small>${esc(row.campaign||'')}</small></td>
-      <td class="sale-total"><strong>${amount(row.amount,row.currency)}</strong>${row.extras.map(x=>`<small>${esc(x.name)} · ${amount(x.cents,row.currency)}</small>`).join('')}${info.map(s=>`<small>${esc(s)}</small>`).join('')}</td>
+      <td class="sale-total"><strong>${row.platform==='wiapy'?amount(row.amount,row.currency):row.producer_usd!=null?amount(row.producer_usd,'USD'):row.paid_at?'A conferir':'—'}</strong>${row.platform==='hotmart'?`<small>Checkout · ${amount(row.amount,row.currency)}</small>`:''}${row.extras.map(x=>`<small>${esc(x.name)} · ${amount(x.cents,row.currency)}</small>`).join('')}${info.map(s=>`<small>${esc(s)}</small>`).join('')}</td>
     </tr>`;
   }
   let report=null,inputs=[];
@@ -206,9 +203,12 @@ window.createSalesView=function({D,call,esc,n,ico,button,section,empty,dateFmt,a
     if(inCatalog){area.innerHTML=catalog.render(result);return;}
     if(!result?.enabled){area.innerHTML=section('Integração pendente','<p>O recebimento de pedidos da Wiapy e da Hotmart está desativado neste ambiente. Confira a configuração do servidor.</p>');return;}
     const {totals:t,count,rows}=result, offset=index*12;
-    const summary=(result.markets||[result]).map(({currency,totals:t})=>{
+    const all=result.markets||[result];
+    const domestic=all.filter(m=>m.currency==='BRL');
+    const international=all.filter(m=>m.currency!=='BRL');
+    const summary=domestic.map(({currency,totals:t})=>{
       const money=value=>amount(value,currency);
-      const heading=result.markets?`<h2 class="sales-scope">${esc(currency)} · ${countLabel(t.orders,"pedido")}</h2>`:"";
+      const heading=result.markets?`<h2 class="sales-scope">Wiapy · BRL · ${countLabel(t.orders,"pedido")}</h2>`:"";
       return heading+`<div class="cards sales-cards">
         ${card('check','Aprovações',n(t.paid),countLabel(t.buyers,'comprador identificado','compradores identificados'))}
         ${card('trend','Valor aprovado',money(t.gross),'Ticket médio '+(t.paid?money(t.gross/t.paid):'—'))}
@@ -216,17 +216,33 @@ window.createSalesView=function({D,call,esc,n,ico,button,section,empty,dateFmt,a
         ${card('wallet','Após devoluções',money(t.gross-t.deductions),'Antes das taxas da plataforma','sales-balance')}
       </div>`;
     }).join('');
+    const usdSummary=(()=>{
+      if(!international.length)return '';
+      const sum=f=>international.reduce((n,m)=>n+f(m.totals),0);
+      const orders=sum(x=>x.orders),paid=sum(x=>x.paid);
+      const missing=sum(x=>x.missing_commissions??x.paid);
+      const unknown=sum(x=>x.missing_reversals??(x.refunds+x.disputes));
+      const gross=sum(x=>x.commissions??0),reversed=sum(x=>x.reversed_commissions??0);
+      const usd=n=>amount(n,'USD');
+      return `<h2 class="sales-scope">Hotmart · USD · ${countLabel(orders,'pedido')}</h2>
+        <div class="cards sales-cards">
+        ${card('check','Aprovações',n(paid),countLabel(paid-missing,'comissão identificada','comissões identificadas'))}
+        ${card('trend','Comissões informadas',paid&&missing===paid?'—':usd(gross),missing?countLabel(missing,'aprovação','aprovações')+' a conferir':'Comissão do produtor')}
+        ${card('down','Comissões revertidas',unknown?'—':usd(reversed),unknown?countLabel(unknown,'estorno')+' a conferir':'Devoluções e chargebacks')}
+        ${card('wallet','Após devoluções',unknown||missing?'—':usd(gross-reversed),unknown||missing?'Total incompleto · conferir extrato':'Antes de eventuais ajustes da carteira','sales-balance')}
+        </div>`;
+    })();
     const warning=t.reviews?`<div class="sales-warning" role="status">${ico('alert')}
       <span>${countLabel(t.reviews,'pedido')} para conferir na plataforma de pagamento. Verifique estornos parciais, valores e datas. Devoluções pendentes de conferência ficam fora do cálculo.</span>
       ${button('sales-review','Conferir','btn')}</div>`:'';
     const table=rows.length?`<div class="table-wrap"><table aria-label="Pedidos por oferta">
-      <thead><tr><th>Produto e pedido</th><th>Situação</th><th>Plataforma</th><th>Origem e campanha</th><th class="sale-total">Valor do pedido</th></tr></thead>
+      <thead><tr><th>Produto e pedido</th><th>Situação</th><th>Plataforma</th><th>Origem e campanha</th><th class="sale-total">Venda ou comissão</th></tr></thead>
       <tbody>${rows.map(saleRow).join('')}</tbody></table></div>`:empty(t.orders?'Nenhum pedido com essa situação.':'Nenhum pedido registrado no período.');
     const footer=`<div class="pagination">${count?n(offset+1)+'–'+n(offset+rows.length)+' de '+n(count):''}
       ${button('sales-prev',ico('left',15),'btn','aria-label="Pedidos anteriores" '+(!index?'disabled':''))}
       ${button('sales-next',ico('right',15),'btn','aria-label="Próximos pedidos" '+(offset+rows.length>=count?'disabled':''))}</div>`;
     const unlinked=t.missing_buyers>0?`<p class="sales-caption">${countLabel(t.missing_buyers,'aprovação','aprovações')} sem e-mail do comprador. Use o filtro de situação para conferir.</p>`:'';
-    area.innerHTML=controls()+summary+warning+unlinked+section('Pedidos',`<p class="sales-caption">${countLabel(t.orders,'pedido')} no período · ${countLabel(t.pending,'pendente')} · ${countLabel(t.declined,'recusado')}. O filtro de situação afeta apenas a tabela.</p>`+
+    area.innerHTML=controls()+summary+usdSummary+warning+unlinked+section('Pedidos',`<p class="sales-caption">${countLabel(t.orders,'pedido')} no período · ${countLabel(t.pending,'pendente')} · ${countLabel(t.declined,'recusado')}. O filtro de situação afeta apenas a tabela.</p>`+
       table+footer,select('sales-status','Situação do pedido',labels,status),'table-panel sales-table')+
       `<p class="footnote">Horário de Brasília · Consulta em ${dateFmt.format(updated)}. O total da Wiapy já inclui os adicionais. Na Hotmart, adicionais com transação própria aparecem separadamente. O filtro de adicional da Wiapy considera o valor integral dos pedidos que o incluem. A tabela mostra o último estado de cada pedido até o fim do período.</p>`;
   }
