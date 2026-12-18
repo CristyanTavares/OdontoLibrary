@@ -41,14 +41,18 @@ function normalize(body) {
   const completed=body.event==='PURCHASE_COMPLETE'&&p.status==='COMPLETED';
   if(status==='paid'&&!completed&&!['APPROVED','COMPLETE'].includes(p.status))throw Error('status');
   const when=stamp(status==='paid'?(p.approved_date??body.creation_date):body.creation_date);
-  // A Hotmart também marca a transação principal do grupo, com pai vazio.
-  const parent=p.order_bump?.is_order_bump===true?(p.order_bump.parent_purchase_transaction||null):null;
-  if(parent!==null&&(!identifier(parent)||parent===p.transaction))throw Error('parent');
+  // Na compra principal, a Hotmart pode omitir o pai ou repetir a própria transação.
+  const group=p.order_bump?.is_order_bump===true?p.order_bump.parent_purchase_transaction:null;
+  const parent=group==null||group===''||group===p.transaction?null:group;
+  if(parent!==null&&!identifier(parent))throw Error('parent');
   const method=new Map([['CREDIT_CARD','credit_card'],['BILLET','boleto'],['BOLETO','boleto'],['PIX','pix']]).get(p.payment?.type)||null;
   const origin=p.origin||{};
   const utm=attribution({src:origin.src,sck:origin.sck,xcod:origin.xcod,utm_source:origin.src,utm_campaign:origin.sck||origin.xcod});
   // O ID do produto complementa o ucode. Nunca usar o código público como ucode.
-  const identity=product.id===9284685||product.id==='9284685'?{product_id:9284685}:{};
+  // Não transforme um ID divergente em um evento legado sem identificador.
+  const pid=typeof product.id==='string'&&/^[1-9][0-9]*$/.test(product.id)?Number(product.id):product.id;
+  if(pid!=null&&(!Number.isSafeInteger(pid)||pid<=0))throw Error('product');
+  const identity=pid==null?{}:{product_id:pid};
   return {platform:'hotmart',...identity,checkout_id:product.ucode.toLowerCase(),variant:identifier(p.offer?.code)?p.offer.code:'missing',
     payment_id:p.transaction,country,currency,status,minor_amount:minor(p.full_price.value,currency),
     occurred_at:when,created_at:stamp(p.order_date??p.approved_date??body.creation_date),

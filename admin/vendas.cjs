@@ -30,7 +30,7 @@ async function rpc({secret,request},fn,params) {
 function parameters(body,time) {
   const {from=null,to=day(time),page=0,status='all',platform='all',country='all',offer='all',currency='auto'}=body;
   if(!validDay(to)||to>day(time)||(from!==null&&(!validDay(from)||from>to))||
-    !count(page)||page>1000000||!['all','review',...states].includes(status)||
+    !count(page)||page>1000000||!['all','review','missing_buyer',...states].includes(status)||
     !['all',...platforms].includes(platform)||!id(offer)||(country!=='all'&&!validCountry(country))||
     (currency!=='auto'&&!validCurrency(currency)))return null;
   return {from_day:from,to_day:to,page_index:page,filter_status:status,filter_platform:platform,
@@ -84,6 +84,7 @@ function project(report) {
     if(!count(report.totals?.[k]))throw Error('total');
     totals[k]=report.totals[k];
   }
+  if(count(report.totals.missing_buyers))totals.missing_buyers=report.totals.missing_buyers;
   if(!validCurrency(report.currency)||!report.countries.every(validCountry))throw Error('market');
   const currencies=report.currencies.map(({currency,orders,gross,deductions})=>{
     if(!validCurrency(currency)||![orders,gross,deductions].every(count))throw Error('totals');
@@ -97,7 +98,8 @@ function project(report) {
       if(!id(code)||!label(name)||!count(cents))throw Error('extra');
       return {code,name:label(name),cents};
     });
-    return {reference:r.reference,missing_email:missingEmail(r),status:r.status,activity:date(r.activity),paid_at:date(r.paid_at),
+    const missing=missingEmail(r);
+    return {reference:r.reference,missing_email:missing,missing_buyer:missing,status:r.status,activity:date(r.activity),paid_at:date(r.paid_at),
       reversed_at:date(r.reversed_at),amount:r.amount,extras,review:r.review,platform:r.platform,
       parent_payment:id(r.parent_payment)?r.parent_payment:null,offer:r.offer,country:r.country,currency:r.currency,
       product:label(r.product),plan:label(r.plan),kind:r.kind,language:r.language,

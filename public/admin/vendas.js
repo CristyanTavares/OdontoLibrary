@@ -14,7 +14,8 @@ window.createSalesView=function({D,call,esc,n,ico,button,section,empty,dateFmt,a
   let filters=defaults(),inCatalog=false,inCampaigns=false;
   const countLabel=(count,one,many=one+'s')=>n(count)+' '+(count===1?one:many);
   const labels={all:'Todos os pedidos',paid:'Aprovado',unpaid:'Pendente',credit_card_declined:'Recusado',
-    refunded:'Reembolsado',chargedback:'Chargeback',canceled:'Cancelado',partial:'Estorno parcial',review:'Conferir'};
+    refunded:'Reembolsado',chargedback:'Chargeback',canceled:'Cancelado',partial:'Estorno parcial',review:'Conferir',
+    missing_buyer:'Aprovações sem e-mail'};
   const methods={pix:'Pix',boleto:'Boleto',credit_card:'Cartão'};
   const presets={'7':'Últimos 7 dias','30':'Últimos 30 dias','90':'Últimos 90 dias',all:'Todo o período',custom:'Personalizado'};
   const el=id=>document.getElementById(id);
@@ -76,7 +77,7 @@ window.createSalesView=function({D,call,esc,n,ico,button,section,empty,dateFmt,a
     return `<tr>
       <td class="sale-product"><strong>${esc(row.product)}</strong><small>${esc(row.plan)} · ${esc(row.language.toUpperCase())}</small><small>${dateFmt.format(new Date(row.activity))}</small><small class="sale-ref">${esc(row.reference)}</small></td>
       <td><span class="status ${tone}"><i></i>${labels[row.status]}</span>
-        ${row.missing_email===true?'<small class="sale-flag">Aprovação sem e-mail</small>':''}
+        ${row.missing_email===true?'<small class="sale-flag">Sem e-mail do comprador</small>':''}
         ${row.review?'<small class="sale-flag">Conferir na '+provider[row.platform]+'</small>':''}</td>
       <td>${provider[row.platform]} · ${esc(row.country)}<small>${methods[row.method]||'—'}</small></td>
       <td class="sale-source">${esc(row.source||'Sem origem')}<small>${esc(row.campaign||'')}</small></td>
@@ -224,7 +225,8 @@ window.createSalesView=function({D,call,esc,n,ico,button,section,empty,dateFmt,a
     const footer=`<div class="pagination">${count?n(offset+1)+'–'+n(offset+rows.length)+' de '+n(count):''}
       ${button('sales-prev',ico('left',15),'btn','aria-label="Pedidos anteriores" '+(!index?'disabled':''))}
       ${button('sales-next',ico('right',15),'btn','aria-label="Próximos pedidos" '+(offset+rows.length>=count?'disabled':''))}</div>`;
-    area.innerHTML=controls()+summary+warning+section('Pedidos',`<p class="sales-caption">${countLabel(t.orders,'pedido')} no período · ${countLabel(t.pending,'pendente')} · ${countLabel(t.declined,'recusado')}. O filtro de situação afeta apenas a tabela.</p>`+
+    const unlinked=t.missing_buyers>0?`<p class="sales-caption">${countLabel(t.missing_buyers,'aprovação','aprovações')} sem e-mail do comprador. Use o filtro de situação para conferir.</p>`:'';
+    area.innerHTML=controls()+summary+warning+unlinked+section('Pedidos',`<p class="sales-caption">${countLabel(t.orders,'pedido')} no período · ${countLabel(t.pending,'pendente')} · ${countLabel(t.declined,'recusado')}. O filtro de situação afeta apenas a tabela.</p>`+
       table+footer,select('sales-status','Situação do pedido',labels,status),'table-panel sales-table')+
       `<p class="footnote">Horário de Brasília · Consulta em ${dateFmt.format(updated)}. O total da Wiapy já inclui os adicionais. Na Hotmart, adicionais com transação própria aparecem separadamente. O filtro de adicional da Wiapy considera o valor integral dos pedidos que o incluem. A tabela mostra o último estado de cada pedido até o fim do período.</p>`;
   }

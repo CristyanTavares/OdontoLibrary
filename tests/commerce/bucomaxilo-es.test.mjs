@@ -223,3 +223,36 @@ test('Las demás páginas mantienen su Pixel y registran el checkout solo al hac
   assert.equal(payload.value, Number(link.dataset.checkout));
   w.close();
 });
+
+test('Catálogo em espanhol preserva a origem nas três ofertas, inclusive src e UTM isolados', () => {
+  for (const query of ['src=campanha_es','utm_campaign=cirugia','utm_source=meta&utm_campaign=vol1&fbclid=clique&sck=anuncio&xcod=canal&src=teste']) {
+    const {window: portal} = new JSDOM(file('../../index.html'), {
+      url: 'https://odontolibrary.com/?lang=es&'+query+'&off=erro&email=privado&token=nao',
+      runScripts:'outside-only'
+    });
+    portal.fetch = async () => ({ok:false});
+    portal.matchMedia = () => ({matches:false, addEventListener(){}});
+    portal.eval(file('../../content.js')+'\n'+file('../../shared.js'));
+    const hub = portal.Odonto;
+    const offer = hub.resolveProductLpUrl(hub.productById('buco-vol-1'), 'es');
+    const url = new URL(hub.buildOfferUrl(offer,'catalogo','bucomaxilo'),portal.location.origin);
+    assert.equal(url.pathname,'/es/bucomaxilo/');
+    assert.equal(url.searchParams.has('email'),false);
+    assert.equal(url.searchParams.has('token'),false);
+    const redirects=[];
+    const w=open(undefined,undefined,url.href,redirects);
+    for (const [target,code] of [['cta-complete','dgz9cdaz'],['upgrade-accept','crhwhuol'],['upgrade-decline','voyd1nmu']]) {
+      if(target.startsWith('upgrade')) w.document.getElementById('cta-basic').click();
+      w.document.getElementById(target).click();
+      const checkout=new URL(redirects.pop());
+      for(const [k,v] of new URLSearchParams(query)) assert.equal(checkout.searchParams.get(k),v);
+      assert.equal(checkout.searchParams.get('off'),code);
+      assert.equal(checkout.searchParams.get('checkoutMode'),'10');
+      assert.equal(checkout.searchParams.has('email'),false);
+      assert.equal(checkout.searchParams.has('token'),false);
+      checkMetaES(w);
+    }
+    w.close();
+    portal.close();
+  }
+});

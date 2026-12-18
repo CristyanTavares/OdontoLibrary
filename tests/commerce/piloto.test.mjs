@@ -68,6 +68,7 @@ before(async()=>{
   await db.exec('create role service_role bypassrls; create role anon; create role authenticated;');
   await db.exec(read('supabase/migrations/20261215000100_odonto_suggestions.sql'));
   await db.exec(read('supabase/migrations/20261215000200_odonto_sales.sql'));
+  await db.exec(read('supabase/migrations/20261216000100_odonto_bucomaxilo_es.sql'));
   await db.exec('set role service_role');
   cookie=(await invoke(admin,{action:'login',password})).headers['Set-Cookie'].split(';')[0];
 });
@@ -135,7 +136,9 @@ test('Pix, compra com adicional, duplicatas, valor divergente e reembolso entre 
   assert.equal(first.rows[0].source,'facebook');
   assert.equal(first.rows[0].campaign,'Campanha 1');
   assert.doesNotMatch(JSON.stringify(calls),/telefone-privado|nao-salvar|Nome privado|livro-pago|192\.0\.2|excluir@/);
-  assert.doesNotMatch(JSON.stringify(first),/example\.invalid|email|buyer_id|sb_secret_|customer/);
+  // O indicador booleano missing_email é permitido. Endereços e identificadores não são.
+  assert.doesNotMatch(JSON.stringify(first),/example\.invalid|@|(?<!missing_)email|buyer_id|sb_secret_|customer/i);
+  assert.ok(first.rows.every(row=>row.missing_email==null||typeof row.missing_email==='boolean'));
   const returned=input('A','refunded',4080,'2026-12-17T01:59:00Z');
   assert.equal((await submit(returned)).json.status,'accepted');
   assert.equal((await submit(returned)).json.status,'duplicate');
@@ -161,7 +164,7 @@ test('ordem invertida, chargeback sem dupla dedução, desconto, pendência e re
   await submit(input('C','credit_card_declined'));
   await submit(input('D','unpaid'));
   const t=(await report()).totals;
-  assert.deepEqual(t,{orders:3,paid:1,gross:2400,buyers:1,deductions:2400,disputes:1,refunds:0,declined:1,pending:1,reviews:0});
+  assert.deepEqual(t,{orders:3,paid:1,gross:2400,buyers:1,missing_buyers:0,deductions:2400,disputes:1,refunds:0,declined:1,pending:1,reviews:0});
   assert.equal((await report({status:'chargedback'})).count,1);
   assert.equal((await db.query('select count(*)::int as n from public.odonto_suggestions')).rows[0].n,0);
   const invalid=input('E');invalid.payment.status='desconhecido';
@@ -190,6 +193,7 @@ test('a aba Vendas lê dados privados, protege a tela e separa o filtro de inscr
   for(let i=0;i<12;i++)await submit(input('F'+i));
   await submit(input('E','refunded',2790,'2026-12-16T14:00:00Z'));
   const item=input('G','paid',2790,'2026-12-19T13:00:00Z');
+  item.customer.email='';
   item.tracking.utm_campaign='<img src=x onerror=alert(1)>';
   await submit(item);
   const dom=new JSDOM(read('public/admin/index.html'),{url:origin+'/admin/',runScripts:'outside-only'});
@@ -230,6 +234,8 @@ test('a aba Vendas lê dados privados, protege a tela e separa o filtro de inscr
   assert.match(find('.sales-table').textContent,/img src=x/);
   assert.equal(find('.sales-table img'),null);
   assert.doesNotMatch(find('#content').innerHTML,/Leitor@|example\.invalid|sb_secret_|comprador@/i);
+  assert.match(find('#content').textContent,/1 aprovação sem e-mail do comprador/);
+  assert.match(find('.sales-table').textContent,/Sem e-mail do comprador/);
   const cards=find('.sales-cards').textContent;
   find('[data-action=sales-next]').click();
   await wait(()=>find('.sales-table tbody')?.rows.length===2);
@@ -360,6 +366,24 @@ test('as plataformas recusam mercados incompatíveis e não salvam outros produt
   assert.deepEqual((await catalog()).alerts,[]);
 });
 
+test('Hotmart aceita COMPLETED na conclusão e preserva a data e o valor da aprovação',async()=>{
+  const approved=Date.parse('2026-11-30T16:00:00Z');
+  const purchase={approved_date:approved,order_date:approved-1000,checkout_country:{iso:'IT'},
+    full_price:{value:10.9,currency_value:'EUR'}};
+  const complete=id=>international(id,{...purchase,status:'COMPLETED'},'PURCHASE_COMPLETE');
+  assert.equal((await submitHot(complete('HP01'))).json.status,'accepted');
+  assert.equal((await submitHot(complete('HP01'))).json.status,'duplicate');
+  assert.equal((await submitHot(international('HP02',purchase))).json.status,'accepted');
+  assert.equal((await submitHot(complete('HP02'))).json.status,'duplicate');
+  for(const [event,status] of [['PURCHASE_APPROVED','COMPLETED'],['PURCHASE_COMPLETE','PENDING']]){
+    assert.equal((await submitHot(international('HP03',{...purchase,status},event))).statusCode,400);
+  }
+  const period=await report({platform:'hotmart',currency:'EUR',from:'2026-11-30',to:'2026-11-30'});
+  assert.equal(period.count,2);
+  assert.equal(period.totals.gross,2180);
+  assert.equal((await report({platform:'hotmart',currency:'EUR',from:'2026-12-01'})).count,0);
+});
+
 test('Hotmart deduplica aprovação e conclusão, isola moedas e concilia devoluções',async()=>{
   await submit(input('HP1'));
   const parent={order_bump:{is_order_bump:true,parent_purchase_transaction:''}};
@@ -459,4 +483,154 @@ test('um novo adicional da Wiapy gera aviso e passa a aparecer na mesma venda de
   assert.equal((await submit(sale)).json.status,'accepted');
   assert.equal((await report({offer:code})).count,1);
   assert.equal((await report()).totals.gross,8160);
+});
+
+const esUcode='0000aaaa-bbbb-4ccc-8ddd-123456789000';
+function espanhol(transaction,variant='voyd1nmu',id=9284685,ucode=esUcode){
+  const data=international(transaction,{offer:{code:variant},checkout_country:{iso:'EC'},
+    full_price:{value:14.90,currency_value:'USD'}},'PURCHASE_APPROVED',ucode);
+  data.data.product.id=id;
+  return data;
+}
+test('Bucomaxilo ES vincula as três ofertas internas e registra a primeira aprovação uma vez',async()=>{
+  const e=espanhol('ES1','crhwhuol','9284685');
+  e.data.purchase.full_price={value:19.90,currency_value:'USD'};
+  assert.equal((await submitHot(e)).json.status,'accepted');
+  assert.equal((await submitHot(e)).json.status,'duplicate');
+  const ofertasES=(await catalog()).offers.filter(o=>o.checkout_id===esUcode);
+  assert.equal(ofertasES.length,3);
+  assert.deepEqual(ofertasES.map(o=>[o.variant,o.language,o.currency,o.plan,o.kind].join('/')).sort(),[
+    'crhwhuol/es/USD/Upgrade/upgrade','dgz9cdaz/es/USD/Completo/main','voyd1nmu/es/USD/Básico/main']);
+  const r=await report();
+  assert.equal(r.rows[0].language,'es');
+  assert.equal(r.rows[0].plan,'Upgrade');
+  assert.equal(r.totals.gross,1990);
+  assert.equal(r.totals.buyers,1);
+  assert.equal(r.totals.missing_buyers,0);
+  assert.deepEqual(Object.keys(calls[0].route).sort(),['checkout_id','payment_id','platform','product_id','variant']);
+  const paused=ofertasES.find(o=>o.variant==='dgz9cdaz');
+  await manage({action:'toggle',code:paused.code,active:false});
+  assert.equal((await submitHot(espanhol('ES2','dgz9cdaz'))).json.status,'ignored');
+  assert.equal((await report()).count,1);
+  assert.equal((await submitHot(espanhol('ES3','voyd1nmu',9284685,'1111aaaa-bbbb-4ccc-8ddd-123456789000'))).statusCode,409);
+});
+test('oferta nova do produto confirmado gera aviso sem dados pessoais, outros produtos ficam de fora',async()=>{
+  assert.equal((await invoke(hot,espanhol('NAO'),{})).statusCode,401);
+  assert.equal((await submitHot(espanhol('OUTRO','voyd1nmu',112233))).json.status,'ignored');
+  assert.equal((await submitHot(espanhol('COLISAO','voyd1nmu',9284685,hmProduct))).statusCode,409);
+  for(let i=0;i<2;i++)assert.equal((await submitHot(espanhol('DESCONHECIDA','novaES'))).statusCode,422);
+  assert.doesNotMatch(JSON.stringify(calls),/Reader|example.invalid|privado|source|minor_amount/);
+  const list=await catalog();
+  assert.equal(list.alerts.length,1);
+  assert.equal(list.alerts[0].checkout_id,esUcode);
+  assert.equal(list.alerts[0].variant,'novaES');
+  assert.equal(list.offers.length,35);
+  assert.equal((await report()).count,0);
+  assert.equal((await db.query('select count(*)::int as n from odonto_sales.buyers')).rows[0].n,0);
+});
+test('identifica aprovação sem e-mail, completa o vínculo em duplicata e nunca troca o comprador',async()=>{
+  const a=input('A'); a.customer.email='';
+  await submit(a);
+  await submit(input('B'));
+  await submit(input('C'));
+  const r=await report({status:'missing_buyer'});
+  assert.equal(r.count,1);
+  assert.equal(r.rows[0].reference,'A');
+  assert.equal(r.rows[0].missing_buyer,true);
+  assert.equal(r.totals.missing_buyers,1);
+  assert.equal(r.totals.buyers,1);
+  assert.equal(r.totals.paid,3);
+  assert.equal((await submit(input('A'))).json.status,'duplicate');
+  const b=input('A');b.customer.email='outro@example.invalid';
+  assert.equal((await submit(b)).json.status,'duplicate');
+  const after=await report({status:'missing_buyer'});
+  assert.equal(after.count,0);
+  assert.equal(after.totals.missing_buyers,0);
+  assert.equal(after.totals.buyers,1);
+  assert.equal(after.totals.gross,r.totals.gross);
+  assert.equal((await db.query('select count(*)::int as n from odonto_sales.buyers')).rows[0].n,1);
+});
+
+test('Cadastro ES confirmado bloqueia outro ID e completa o e-mail no PURCHASE_COMPLETE',async()=>{
+  const sale=espanhol('ES-SEM-EMAIL');
+  delete sale.data.buyer.email;
+  assert.equal((await submitHot(sale)).json.status,'accepted');
+  assert.equal((await report({status:'missing_buyer'})).count,1);
+  assert.equal((await submitHot(espanhol('OUTRO-ID','voyd1nmu',11111))).statusCode,409);
+  const complete=espanhol('ES-SEM-EMAIL');
+  complete.event='PURCHASE_COMPLETE';
+  complete.data.purchase.status='COMPLETED';
+  complete.data.purchase.full_price.value=22;
+  assert.equal((await submitHot(complete)).statusCode,409);
+  assert.equal((await report()).totals.missing_buyers,1);
+  complete.data.purchase.full_price.value=14.90;
+  assert.equal((await submitHot(complete)).json.status,'duplicate');
+  const r=await report();
+  assert.equal(r.count,1);
+  assert.equal(r.totals.missing_buyers,0);
+  assert.equal(r.totals.buyers,1);
+  assert.equal(r.totals.gross,1490);
+  assert.doesNotMatch(JSON.stringify(r),/@|example.invalid|Nome privado/);
+});
+
+test('Migração incremental preserva vendas, vínculos, pausas e permissões ao reaplicar',async()=>{
+  await submit(input('ANTES'));
+  await submitHot(espanhol('ES-ANTES'));
+  const paused=(await catalog()).offers.find(o=>o.checkout_id===esUcode && o.variant==='dgz9cdaz');
+  await manage({action:'toggle',code:paused.code,active:false});
+  const offers=await catalog(), br=await report({currency:'BRL'}), es=await report({currency:'USD'});
+  const access=async()=> (await db.query(
+    "select proname,proacl::text as acl,prosecdef from pg_proc where proname in ('odonto_apply_sale','odonto_match_offer','odonto_sales_report') order by proname"
+  )).rows;
+  const acl=await access();
+  await db.exec('reset role');
+  try { await db.exec(read('supabase/migrations/20261216000100_odonto_bucomaxilo_es.sql')); }
+  finally { await db.exec('set role service_role'); }
+  assert.deepEqual(await access(),acl);
+  assert.deepEqual(await catalog(),offers);
+  assert.deepEqual(await report({currency:'BRL'}),br);
+  assert.deepEqual(await report({currency:'USD'}),es);
+  assert.equal((await submitHot(espanhol('ES-PAUSA','dgz9cdaz'))).json.status,'ignored');
+  assert.equal((await submit(input('ANTES'))).json.status,'duplicate');
+});
+
+test('Hotmart: principal autorreferente e dois adicionais independentes em PEN',async()=>{
+  const purchase=espanhol('MAIN-DEMO','dgz9cdaz');
+  const group={is_order_bump:true,parent_purchase_transaction:'MAIN-DEMO'};
+  const country={iso:'PE'};
+  Object.assign(purchase.data.purchase,{order_bump:group,checkout_country:country,full_price:{value:73.6,currency_value:'PEN'}});
+  assert.equal((await submitHot(purchase)).json.status,'accepted');
+  assert.equal((await submitHot(purchase)).json.status,'duplicate');
+  const complete=structuredClone(purchase);
+  complete.event='PURCHASE_COMPLETE';complete.data.purchase.status='COMPLETED';
+  assert.equal((await submitHot(complete)).json.status,'duplicate');
+  for(const k of [1,2]){
+    const checkout_id='bbbb0000-bbbb-4ccc-8ddd-12345678900'+k;
+    const variant='extra'+k;
+    await manage({action:'create',platform:'hotmart',product:'Atlas',plan:'Adicional '+k,language:'es',
+      currency:'USD',kind:'bump',checkout_id,variant});
+    const extra=international('CHILD-'+k,{offer:{code:variant},order_bump:group,checkout_country:country,
+      full_price:{value:19,currency_value:'PEN'}},'PURCHASE_APPROVED',checkout_id);
+    extra.data.product.id=99000+k;
+    assert.equal((await submitHot(extra)).json.status,'accepted');
+    assert.equal((await submitHot(extra)).json.status,'duplicate');
+  }
+  const r=await report({currency:'PEN'});
+  assert.equal(r.totals.gross,11160);assert.equal(r.totals.paid,3);
+  assert.equal(r.totals.buyers,1);
+  assert.equal(r.rows.find(x=>x.reference==='MAIN-DEMO').parent_payment,null);
+  assert.equal(r.rows.filter(x=>x.parent_payment==='MAIN-DEMO').length,2);
+  purchase.data.purchase.order_bump={...group,parent_purchase_transaction:'nao valido!'};
+  assert.equal((await submitHot(purchase)).statusCode,400);
+});
+test('Hotmart: valor local de MX e CO, com os planos do mesmo produto em espanhol',async()=>{
+  for(const [iso,variant,currency,value] of [['MX','voyd1nmu','MXN',365.4],['CO','dgz9cdaz','COP',91164]]){
+    const p=espanhol('DEMO-'+iso,variant);
+    Object.assign(p.data.purchase,{checkout_country:{iso},full_price:{currency_value:currency,value}});
+    assert.equal((await submitHot(p)).json.status,'accepted');
+    assert.equal((await submitHot(p)).json.status,'duplicate');
+    const r=await report({currency});
+    assert.equal(r.rows[0].country,iso);assert.equal(r.totals.paid,1);
+    assert.equal(r.totals.gross/10**new Intl.NumberFormat('pt-BR',{style:'currency',currency}).resolvedOptions().maximumFractionDigits,value);
+  }
 });
